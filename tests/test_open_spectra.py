@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from integrations.open_spectra import massbank, msp
+from integrations.open_spectra import massbank, massbank_text, msp
 
 class TestOpenSpectra(unittest.TestCase):
     def test_massbank_explicit_ei(self):
@@ -13,6 +13,20 @@ class TestOpenSpectra(unittest.TestCase):
             self.assertEqual(r["peaks"],[[31.,100.],[45.,40.]])
             p.write_text(p.read_text().replace("IONIZATION EI","IONIZATION ESI"))
             self.assertIsNone(massbank(p))
+    def test_massbank_requires_explicit_ms1_and_ei(self):
+        header="ACCESSION: SYNTHETIC\nLICENSE: CC BY\nAC$MASS_SPECTROMETRY: "
+        peaks="\nPK$PEAK: m/z int. rel.int.\n  78 100 999\n//\n"
+        for fields in [
+            "IONIZATION_ENERGY EI 70 eV\nAC$MASS_SPECTROMETRY: MS_TYPE MS",
+            "IONIZATION EI",
+            "IONIZATION EI\nAC$MASS_SPECTROMETRY: MS_TYPE MS4",
+            "IONIZATION EI\nAC$MASS_SPECTROMETRY: MS_TYPE MSn",
+            "IONIZATION EI\nAC$MASS_SPECTROMETRY: IONIZATION CI\nAC$MASS_SPECTROMETRY: MS_TYPE MS",
+        ]:
+            with self.subTest(fields=fields):
+                self.assertIsNone(massbank_text(header+fields+peaks))
+        self.assertIsNotNone(massbank_text(header+"IONIZATION EI\nAC$MASS_SPECTROMETRY: MS_TYPE MS"+peaks))
+
     def test_msp_no_gc_inference(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"sample.msp"
