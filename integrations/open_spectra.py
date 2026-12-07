@@ -28,11 +28,11 @@ def peaks(lines):
     return result
 
 
-def massbank(path):
+def massbank_text(text, source_file=""):
     fields={}
     peak_lines=[]
     in_peaks=False
-    for line in path.read_text(encoding="utf-8",errors="replace").splitlines():
+    for line in text.splitlines():
         if line.startswith("PK$PEAK:"):
             in_peaks=True
             continue
@@ -45,14 +45,20 @@ def massbank(path):
         if ":" in line and not line.startswith((" ","\t")):
             key,value=line.split(":",1)
             fields.setdefault(key.strip(),[]).append(value.strip())
-    mode=" ".join(v for v in fields.get("AC$MASS_SPECTROMETRY",[]) if v.upper().startswith(("IONIZATION","MS_TYPE")))
-    if not EI.search(mode) or NON_EI.search(mode):
+    # Require the exact MassBank subtags, not IONIZATION_ENERGY or inferred GC.
+    modes = [v.split(maxsplit=1)[1].strip().upper() for v in fields.get("AC$MASS_SPECTROMETRY",[]) if len(v.split(maxsplit=1)) == 2 and v.split()[0].upper() == "IONIZATION"]
+    levels = [v.split(maxsplit=1)[1].strip().upper() for v in fields.get("AC$MASS_SPECTROMETRY",[]) if len(v.split(maxsplit=1)) == 2 and v.split()[0].upper() == "MS_TYPE"]
+    if set(modes) != {"EI"} or set(levels) != {"MS"}:
         return None
     p=peaks(peak_lines)
     if not p or not fields.get("ACCESSION"):
         return None
     return {"source":"MassBank","record_id":fields["ACCESSION"][0],"ionization":"EI","metadata":fields,"peaks":p,
-            "reference_type":"unreviewed","license":fields.get("LICENSE",[]),"source_file":path.name}
+            "reference_type":"unreviewed","license":fields.get("LICENSE",[]),"source_file":source_file}
+
+
+def massbank(path):
+    return massbank_text(path.read_text(encoding="utf-8",errors="replace"),path.name)
 
 
 def msp(path):
