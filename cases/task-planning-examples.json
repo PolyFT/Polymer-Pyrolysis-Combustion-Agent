@@ -75,7 +75,10 @@
           "intent": "flame_retardant_mechanism",
           "context": {
             "control_data": null
-          }
+          },
+          "depends_on_branches": [
+            "spectra"
+          ]
         }
       ]
     }
