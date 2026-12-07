@@ -60,12 +60,16 @@ def build_plan(request, registry=None):
         add(fusion_id,"fusion",branch_nodes,context)
         branch_outputs.append(fusion_id)
         completed_branches.add(bid)
-    add("review","review",branch_outputs,{"branch_ids":sorted(seen)})
+    global_context={"branch_ids":sorted(seen),"original_question":request["question"]}
+    add("assessment","assessment",branch_outputs,global_context)
+    add("review","review",["assessment",*branch_outputs],global_context)
+    add("answer","chief",["assessment","review"],global_context)
+    nodes[-1]["execution_guard"]="Require assessment and review; follow-up or revision returns control to chief before final answer."
     return {"version":cfg["version"],"request_id":request["request_id"],
             "question":request["question"],"request":request,"nodes":nodes,
             "status":"planned_only","execution_performed":False,
             "stop_conditions":["evidence_sufficient","budget_exhausted","critical_inputs_missing"],
-            "note":"Requires chief intent interpretation upstream and real role executors downstream."}
+            "note":"Plan only: chief intent interpretation, assessment, review, follow-up control and role execution require runtime adapters."}
 
 
 if __name__=="__main__":
