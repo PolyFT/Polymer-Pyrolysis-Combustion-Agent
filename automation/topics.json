@@ -4,27 +4,43 @@
       "electron ionization mass spectrum prediction",
       "EI mass spectrum structure elucidation",
       "GC-MS deconvolution spectral library",
-      "open GC-MS spectral databases"
+      "open GC-MS spectral databases",
+      "electron ionization isotope pattern molecular formula enumeration",
+      "mass spectral embedding experimental predicted EI spectra",
+      "electron ionization fragment structure annotation",
+      "GC-MS unknown compound spectral similarity search"
     ],
     [
       "infrared spectrum molecular structure prediction",
       "gas phase infrared spectral database",
       "infrared spectra mixture analysis",
-      "high temperature gas spectroscopy"
+      "high temperature gas spectroscopy",
+      "computed infrared spectral database phosphorus silicon sulfur",
+      "gas phase infrared vibrational intensity quantum chemistry",
+      "infrared gas mixture spectral fitting uncertainty",
+      "multimodal infrared mass spectrum structure elucidation"
     ],
     [
       "polymer pyrolysis mass spectrometry database",
       "polymer flame retardant evolved gas analysis",
       "combustion reaction mechanism generator",
-      "chemical kinetics flame inhibition"
+      "chemical kinetics flame inhibition",
+      "chemical space GDB molecular enumeration heteroatoms",
+      "chemical formula exact mass isotope pattern halogen sulfur phosphorus",
+      "flame inhibition phosphorus halogen sulfur kinetic mechanism",
+      "pyrolysis products polymer additives GC MS spectral library"
     ],
     [
       "multimodal chemical structure elucidation spectroscopy",
       "scientific agent chemistry tool integration",
       "chemical reaction pathway prediction software",
-      "spectral unmixing multivariate curve resolution"
+      "spectral unmixing multivariate curve resolution",
+      "scientific paper code tool integration agent chemistry",
+      "molecular spectral database approximate nearest neighbor search",
+      "open source molecular spectroscopy software benchmark",
+      "chemical reaction network atom mapping thermochemistry software"
     ]
   ],
   "per_query": 20,
-  "source": "Crossref bibliographic metadata; results require human/agent review"
+  "source": "Crossref relevance-first candidate retrieval; record DOI, citation count/date, topic and recent/all-time scope. Separate source/code discovery via GitHub."
 }
