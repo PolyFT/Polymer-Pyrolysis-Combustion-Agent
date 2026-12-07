@@ -1,0 +1,44 @@
+{
+  "project": "PPCA-Agent",
+  "architecture_version": "1.0",
+  "updated": "2026-12-07",
+  "visibility": "public",
+  "phase": "initialization",
+  "status": "architecture_and_candidate_registry",
+  "candidate_counts": {
+    "databases": 20,
+    "models": 12,
+    "software": 28,
+    "agents": 3,
+    "total": 63
+  },
+  "approved_tools": [],
+  "running_jobs": [],
+  "completed": [
+    "README",
+    "AGENTS.md",
+    "architecture documents",
+    "roadmap",
+    "source index",
+    "candidate registry",
+    "private data exclusions"
+  ],
+  "not_completed": [
+    "independent source/citation audit",
+    "license audit",
+    "installation",
+    "tool adapters",
+    "benchmark execution",
+    "real experimental validation"
+  ],
+  "next": [
+    "audit P0 source/license/weights",
+    "select accessible reference spectra and benchmark samples",
+    "implement minimal adapters and joint fitting baseline"
+  ],
+  "blockers": [
+    "original experimental spectra not supplied for this task",
+    "commercial spectra and some model weights require license review",
+    "deployment not tested"
+  ]
+}
