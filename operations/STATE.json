@@ -17,7 +17,14 @@
     "interface_extensions": 10
   },
   "approved_tools": [],
-  "running_jobs": [],
+  "running_jobs": [
+    {
+      "id": 47832569229,
+      "status": "in_progress",
+      "workflow": "Open scientific resource integration",
+      "head_sha": "7b65abc68d3907e5f15175f78ad9d3836e10fa27"
+    }
+  ],
   "completed": [
     "README",
     "AGENTS.md",
@@ -53,11 +60,11 @@
     "simple peak/structure routes shortened; review mode specified",
     "deterministic control and regression tests committed",
     "V2.2 16 CI regression tests passed (run 47826721752)",
-    "MoNA real MSP metadata and official spectrum metadata reviewed; strict adapter changes committed, tests pending"
+    "MoNA real MSP metadata and official spectrum metadata reviewed; strict adapter changes committed, tests pending",
+    "Reviewed all 10 artifacts for run 47826721752; 170 resource records, 942 deduplicated candidate DOIs, 55/64 query attempts succeeded"
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
-    "verify revised discovery and audit workflow outputs",
     "record-level measured/predicted, derivative and energy review",
     "deploy and benchmark prediction tools and IR libraries",
     "independent real identification and mixed-spectrum validation",
@@ -69,22 +76,22 @@
     "global evidence assessment runtime, follow-up/review feedback guard and scientific validation",
     "actual latency/token/cost comparisons",
     "V2.2 runtime wiring",
-    "MoNA revised adapter CI and real sample execution"
+    "MoNA revised adapter CI and real sample execution",
+    "Relevance review of candidate papers; filter task-irrelevant titles before deep reading"
   ],
   "next": [
     "verify revised MSP parser regression and run real MoNA sample locally; keep experimental/predicted/unreviewed separate",
+    "Reuse published evaluation sets and protocol rather than construct a new general benchmark; prioritize paper-linked capability gaps, verified real cases, then stop expanding equivalent tools",
     "Verify licensing/frozen IDs and holdout of a small existing publicly released civilian dataset.",
     "Connect and test shortest measured-reference → normalized query → evidence-backed answer/abstain route; report same-condition baselines.",
     "connect existing tools to shortest real end-to-end cases; avoid further speculative architecture expansion",
     "implement evidence contract and bounded assessment/review feedback runtime with small real cases",
     "connect professional role executors to verified tools and preserve raw evidence",
     "implement and verify GDB small-sample mass index and end-to-end reference/forward-spectrum matching",
-    "review expanded Actions discovery artifacts",
     "complete local download link/filename/checksum fields as sources permit",
     "prioritize actual MoNA GC-MS download and strict import, distinguish experimental vs computed spectra; investigate MSP metadata and JSON alternative",
     "review Golm and HMDB download rights and format, count actual unique standard identities",
     "cross-source full InChIKey and spectrum hash deduplication, verify low m/z and P/N/Si/B coverage",
-    "verify corrected Actions and strict-parser regression",
     "add open gas-phase IR references, then compare existing forward/inverse models"
   ],
   "blockers": [
@@ -116,19 +123,24 @@
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 47820608469,
+    "id": 47826721752,
     "status": "completed",
     "conclusion": "success",
     "artifact_contents_reviewed": true,
-    "resources": 132,
-    "reachable": 87,
-    "missing_source": 21,
-    "unavailable": 24,
-    "candidate_dois": 357,
-    "queries_successful": 25,
-    "queries_total": 32,
+    "artifacts": 10,
+    "resources": 170,
+    "reachable": 145,
+    "endpoint_reachable": 79,
+    "metadata_reachable": 66,
+    "missing_source": 17,
+    "unavailable": 8,
+    "candidate_dois": 942,
+    "candidate_rows_before_cross_shard_dedup": 963,
+    "queries_successful": 55,
+    "queries_total": 64,
     "endpoint_probes_passed": 5,
-    "note": "Historical run; high-citation retrieval included irrelevant papers; revised workflow not yet reviewed."
+    "regression_tests_passed": 16,
+    "note": "All 10 ZIPs inspected. 32 topics x 2 scopes; 942 distinct candidate DOIs, not read/approved papers. Relevance-first discovery still contains unrelated high-citation titles. Baseline fit is synthetic only. HMDB returned 403; Golm unavailable from runner; no bulk import inferred."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -146,8 +158,8 @@
     "conclusion": "success",
     "jobs_passed": 10,
     "regression_tests_passed": 16,
-    "artifact_contents_reviewed": false,
-    "note": "Regression job logs inspected; artifact contents not inspected in this round."
+    "artifact_contents_reviewed": true,
+    "note": "Regression logs and all 10 artifact ZIPs inspected; source availability is not tool integration."
   },
   "download_manifest": "resources/DOWNLOAD-MANIFEST.json",
   "discovery_topics": 32,

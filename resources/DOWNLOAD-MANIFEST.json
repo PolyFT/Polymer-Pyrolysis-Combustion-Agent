@@ -141,7 +141,7 @@
       "execution": "local",
       "direct_file_url": null,
       "downloaded": false,
-      "verification": "landing/index recorded; confirm exact file and current license before download"
+      "verification": "Official catalog verified 19,735 GC-MS records, JSON/MSP formats. Real sample MSP metadata examined; no bulk conversion. See LOCAL-INTEGRATION.md."
     },
     {
       "id": "mona-hmdb",
@@ -177,13 +177,14 @@
       "kind": "MS",
       "landing_url": "https://hmdb.ca/downloads",
       "filename": null,
-      "reported_size": null,
+      "reported_size": "16.9 MB",
       "md5": null,
       "terms": "Research access; redistribution rights restricted; XML adapter pending",
       "execution": "local",
       "direct_file_url": null,
       "downloaded": false,
-      "verification": "landing/index recorded; confirm exact file and current license before download"
+      "verification": "Official downloads list experimental GC-MS XML separately from 872 MB predicted GC-MS XML. Runner returned HTTP 403 (run 47826721752); actual file and license not verified. Local acquisition after review.",
+      "release_date": "2023-07-01"
     },
     {
       "id": "golm",
