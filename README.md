@@ -14,13 +14,14 @@
 
 ## 项目状态
 
-2026-12-07：架构 V2.1 增加开放任务规划、九类专业角色和独立全局科学研判；工具注册表含 170 条候选资源记录（含子库及别名）。结构化规划器和回归用例已提交；LLM 意图识别、专业执行器、科学研判运行时尚待接通。详见 [实际运行产物审查](operations/ACTIONS-REVIEW-2026-12-07.md) 与 [STATE.json](operations/STATE.json)。
+2026-12-07：架构 V2.2 收敛为首席调度、按需专业能力、一次全局科学研判和按复杂度审查；工具注册表含 170 条候选资源记录（含子库及别名）。精简规划器、控制函数及回归用例已提交，CI 结果待核实；LLM 意图识别、专业执行器、科学研判运行时尚待接通。详见 [实际运行产物审查](operations/ACTIONS-REVIEW-2026-12-07.md) 与 [STATE.json](operations/STATE.json)。
 
 ## 项目入口
 
 - [AGENTS.md](AGENTS.md)：项目执行规则
 - [系统架构](architecture/SYSTEM-ARCHITECTURE.md)
 - [分析流程](architecture/ANALYSIS-WORKFLOW.md)
+- [顶层控制与简洁性规范](architecture/TOP-LEVEL-CONTROL.md)
 - [开放任务编排](architecture/TASK-ORCHESTRATION.md)
 - [综合科学研判](architecture/SCIENTIFIC-ASSESSMENT.md)
 - [专业角色注册](agents/registry.json)
