@@ -56,7 +56,8 @@
     "MoNA real MSP metadata and official spectrum metadata reviewed; strict adapter changes committed, tests pending",
     "Reviewed all 10 artifacts for run 47826721752; 170 resource records, 942 deduplicated candidate DOIs, 55/64 query attempts succeeded",
     "Run 47832569229: 18 regression tests passed, all 10 artifacts audited",
-    "MSP ambiguous CI metadata and all-zero spectrum rejection guards added with synthetic regressions (new CI pending)"
+    "MSP ambiguous CI metadata and all-zero spectrum rejection guards added with synthetic regressions (new CI pending)",
+    "Run 47845830474: 20 regression tests passed, 10/10 jobs and all 10 artifacts reviewed; new integrity guards passed synthetic tests"
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -72,10 +73,9 @@
     "actual latency/token/cost comparisons",
     "V2.2 runtime wiring",
     "Relevance review of candidate papers; filter task-irrelevant titles before deep reading",
-    "MoNA revised parser actual licensed civilian sample execution and full import; new integrity guard CI pending"
+    "MoNA revised parser actual licensed civilian sample execution and full import"
   ],
   "next": [
-    "Verify new input-integrity regression tests on latest commit; retain prior successful 18-test result separately",
     "Use one licensed, already-available civilian sample and a published held-out evaluation split; do not use same-library recovery as independent validation",
     "Reuse published evaluation sets and protocol rather than construct a new general benchmark; prioritize paper-linked capability gaps, verified real cases, then stop expanding equivalent tools",
     "Verify licensing/frozen IDs and holdout of a small existing publicly released civilian dataset.",
@@ -114,31 +114,31 @@
   },
   "automation": {
     "github_actions": "every 2 hours plus relevant pushes/manual (cron verified; schedule invocation not yet verified)",
-    "chatgpt_review": "every 6 hours; active",
+    "chatgpt_review": "every 2 hours; active as configured",
     "local_execution": "pending user-side environment setup",
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 47832569229,
-    "head_sha": "7b65abc68d3907e5f15175f78ad9d3836e10fa27",
+    "id": 47845830474,
+    "head_sha": "09dd88b3c9280dc0673736eb034cecf58efa71c9",
     "status": "completed",
     "conclusion": "success",
     "jobs_passed": 10,
     "artifact_contents_reviewed": true,
     "artifacts": 10,
     "resources": 170,
-    "reachable": 144,
-    "endpoint_reachable": 78,
+    "reachable": 146,
+    "endpoint_reachable": 80,
     "metadata_reachable": 66,
     "missing_source": 17,
-    "unavailable": 9,
-    "candidate_rows_before_cross_shard_dedup": 738,
-    "candidate_dois": 717,
-    "queries_successful": 41,
+    "unavailable": 7,
+    "candidate_rows_before_cross_shard_dedup": 1054,
+    "candidate_dois": 1024,
+    "queries_successful": 60,
     "queries_total": 64,
     "endpoint_probes_passed": 5,
-    "regression_tests_passed": 18,
-    "note": "All 10 ZIPs inspected and regression log checked. MoNA quoted-comments and declared-peak-count synthetic regression tests passed. Discovery query coverage declined versus prior run (55/64), not evidence of fewer available papers. No full MoNA import, independent identification benchmark, or real mixed-spectrum validation. Baseline is synthetic. HMDB 403 and Golm unreachable from runner."
+    "regression_tests_passed": 20,
+    "note": "All 10 ZIPs opened and JSON reviewed; regression log confirms 20 tests including CI-conflict and zero-signal guards. Baseline explicitly synthetic; MoNA probe is not EI validation. No new full import or independent scientific test. Scheduled trigger not observed for this head."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -151,26 +151,26 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "last_revised_open_integration": {
-    "id": 47832569229,
-    "head_sha": "7b65abc68d3907e5f15175f78ad9d3836e10fa27",
+    "id": 47845830474,
+    "head_sha": "09dd88b3c9280dc0673736eb034cecf58efa71c9",
     "status": "completed",
     "conclusion": "success",
     "jobs_passed": 10,
     "artifact_contents_reviewed": true,
     "artifacts": 10,
     "resources": 170,
-    "reachable": 144,
-    "endpoint_reachable": 78,
+    "reachable": 146,
+    "endpoint_reachable": 80,
     "metadata_reachable": 66,
     "missing_source": 17,
-    "unavailable": 9,
-    "candidate_rows_before_cross_shard_dedup": 738,
-    "candidate_dois": 717,
-    "queries_successful": 41,
+    "unavailable": 7,
+    "candidate_rows_before_cross_shard_dedup": 1054,
+    "candidate_dois": 1024,
+    "queries_successful": 60,
     "queries_total": 64,
     "endpoint_probes_passed": 5,
-    "regression_tests_passed": 18,
-    "note": "All 10 ZIPs inspected and regression log checked. MoNA quoted-comments and declared-peak-count synthetic regression tests passed. Discovery query coverage declined versus prior run (55/64), not evidence of fewer available papers. No full MoNA import, independent identification benchmark, or real mixed-spectrum validation. Baseline is synthetic. HMDB 403 and Golm unreachable from runner."
+    "regression_tests_passed": 20,
+    "note": "All 10 ZIPs opened and JSON reviewed; regression log confirms 20 tests including CI-conflict and zero-signal guards. Baseline explicitly synthetic; MoNA probe is not EI validation. No new full import or independent scientific test. Scheduled trigger not observed for this head."
   },
   "download_manifest": "resources/DOWNLOAD-MANIFEST.json",
   "discovery_topics": 32,
@@ -180,7 +180,7 @@
     "planner": "orchestrator/planner.py",
     "tests": "tests/test_task_planner.py",
     "runtime_status": "not_deployed",
-    "ci_status": "18 regression tests passed at run 47832569229; runtime not deployed; latest input-integrity guards pending CI",
+    "ci_status": "20 regression tests passed at run 47845830474; runtime not deployed",
     "control": "orchestrator/control.py",
     "control_tests": "tests/test_control.py",
     "top_level": "architecture/TOP-LEVEL-CONTROL.md",
@@ -217,7 +217,20 @@
     "hmdb_experimental_xml_mb": 16.9,
     "hmdb_release": "2023-07-01",
     "actual_bulk_imported": false,
-    "notes": "CI verified quoted MSP comment metadata with synthetic peaks. Public matchms fixture metadata rechecked, no third-party spectra copied to repository; local network DNS blocked actual fixture download. No independent accuracy result.",
-    "latest_run": 47832569229
+    "notes": "CI verified quoted MSP comment metadata with synthetic peaks. Public matchms fixture metadata rechecked, no third-party spectra copied to repository; local network DNS blocked actual fixture download. No independent accuracy result. Latest CI verifies new guards; no full import. Golm remains unreachable from runner.",
+    "latest_run": 47845830474
+  },
+  "public_evaluation_source_review": {
+    "date": "2026-12-07",
+    "name": "ChemBench",
+    "paper_doi": "10.1038/s41557-025-01815-x",
+    "archive_doi": "10.5281/zenodo.14010212",
+    "version": "v0.2.0",
+    "archive_filename": "lamalab-org/chem-bench-v0.2.0.zip",
+    "archive_license_reported": "CC BY 4.0",
+    "software_license_reported": "MIT",
+    "paper_reported_question_pairs": 2788,
+    "status": "source_metadata_verified_only",
+    "note": "General civilian chemistry knowledge evaluation candidate only; review task scope, individual rights and contamination before any use. No archive downloaded, code executed, task subset frozen or performance measured."
   }
 }
