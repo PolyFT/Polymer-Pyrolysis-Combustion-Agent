@@ -1,0 +1,30 @@
+{
+  "type": "synthetic smoke test",
+  "executed_in": "local Python environment, not GitHub CI",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "rdkit": "2025.09.4"
+  },
+  "command": "python integrations/baseline.py",
+  "passed": true,
+  "partial_relative_residual": 0.5203666816054208,
+  "full_relative_residual": 1.2275990545832569e-16,
+  "max_coefficient_error": 2.220446049250313e-16,
+  "collinear_warning_detected": true,
+  "rdkit_identity": {
+    "smiles": "CCO",
+    "inchikey": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+    "formula": "C2H6O",
+    "charge": 0,
+    "radical_electrons": 0
+  },
+  "limitations": [
+    "no measured spectra",
+    "no noise or drift",
+    "not quantitative concentration",
+    "no cross-modal joint fitting",
+    "no autonomous candidate generation",
+    "rank flag is not comprehensive identifiability assessment"
+  ]
+}
