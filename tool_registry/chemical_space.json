@@ -1,0 +1,544 @@
+{
+  "schema_version": "1.0",
+  "note": "Counts represent structures, conformers, calculations or spectra as explicitly labeled; subsets overlap. No automatic bulk download or redistribution. GDB-21 unverified, not registered.",
+  "tools": [
+    {
+      "id": "gdb11",
+      "name": "GDB-11",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://gdb.unibe.ch/downloads/",
+      "reported_count": 26400000,
+      "count_unit": "constitutional structures",
+      "supported_elements": [
+        "C",
+        "N",
+        "O",
+        "F"
+      ],
+      "known_limitations": "generated; <=11 heavy atoms",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb13",
+      "name": "GDB-13",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://gdb.unibe.ch/downloads/",
+      "reported_count": 977468314,
+      "count_unit": "constitutional structures",
+      "supported_elements": [
+        "C",
+        "N",
+        "O",
+        "S",
+        "Cl"
+      ],
+      "known_limitations": "generated; <=13 heavy atoms",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb17",
+      "name": "GDB-17",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://gdb.unibe.ch/downloads/",
+      "reported_count": 166000000000,
+      "count_unit": "approximate enumerated structures",
+      "supported_elements": [
+        "C",
+        "N",
+        "O",
+        "S",
+        "F",
+        "Cl",
+        "Br",
+        "I"
+      ],
+      "known_limitations": "generated; <=17 heavy atoms; public sample 50M",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb20",
+      "name": "GDB-20s",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zenodo.org/records/17368725",
+      "reported_count": 12092137338,
+      "count_unit": "generated structures",
+      "supported_elements": [
+        "C",
+        "N",
+        "O",
+        "S",
+        "F",
+        "Cl",
+        "Br",
+        "I"
+      ],
+      "known_limitations": "<=20 heavy atoms; theoretical 32 trillion not downloaded; DOI 10.1039/d6dd00213g",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb20-part2",
+      "name": "GDB-20 HAC20 part",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://doi.org/10.5281/zenodo.17375415",
+      "reported_count": null,
+      "count_unit": "subset",
+      "supported_elements": null,
+      "known_limitations": "subset of GDB20s, not additive",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb17-sample",
+      "name": "GDB-17 50M sample",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zenodo.org/records/5172018",
+      "reported_count": 50000000,
+      "count_unit": "sample structures",
+      "supported_elements": null,
+      "known_limitations": "sample; not additive to full GDB17",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb20-sample",
+      "name": "GDB-20 50k/50M samples",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zenodo.org/records/17368725",
+      "reported_count": 50000000,
+      "count_unit": "larger sample structures",
+      "supported_elements": null,
+      "known_limitations": "start 50k, then 50M; not additive",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdbmedchem",
+      "name": "GDBMedChem",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zenodo.org/records/7041051",
+      "reported_count": null,
+      "count_unit": "structures",
+      "supported_elements": null,
+      "known_limitations": "druglike subset; not pyrolysis prior",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdbchembl",
+      "name": "GDBChEMBL",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zenodo.org/records/7041051",
+      "reported_count": null,
+      "count_unit": "structures",
+      "supported_elements": null,
+      "known_limitations": "generated ChEMBL-like molecules",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "fdb17",
+      "name": "FDB-17",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zenodo.org/records/7041051",
+      "reported_count": null,
+      "count_unit": "fragments",
+      "supported_elements": null,
+      "known_limitations": "fragment candidates, not measured MS ions",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb4c",
+      "name": "GDB4c/GDB4c3D",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zenodo.org/records/7041051",
+      "reported_count": null,
+      "count_unit": "structures/conformers",
+      "supported_elements": null,
+      "known_limitations": "ring systems and conformations",
+      "status": "discovered",
+      "license": "Free download; cite source; no patent use; no large redistribution without written permission (verify subset terms)",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "gdb-ml",
+      "name": "GDB-ML",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://github.com/reymond-group/GDB-ML",
+      "reported_count": null,
+      "count_unit": "generative model",
+      "supported_elements": null,
+      "known_limitations": "verify code, weights and license separately",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "qm7",
+      "name": "QM7/QM7b",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://quantum-machine.org/datasets/",
+      "reported_count": 7165,
+      "count_unit": "QM7 molecules",
+      "supported_elements": null,
+      "known_limitations": "calculated properties, not reference spectra",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "qm9",
+      "name": "QM9",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://quantum-machine.org/datasets/",
+      "reported_count": 133885,
+      "count_unit": "molecules",
+      "supported_elements": [
+        "C",
+        "N",
+        "O",
+        "F"
+      ],
+      "known_limitations": "GDB-17 subset; calculated properties",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "squirl",
+      "name": "SQuIRL",
+      "modality": "IR",
+      "capabilities": [
+        "T01",
+        "T06"
+      ],
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42000748/",
+      "reported_count": 133885,
+      "count_unit": "computed IR spectra",
+      "supported_elements": [
+        "C",
+        "N",
+        "O",
+        "F"
+      ],
+      "known_limitations": "QM9 computed frequencies/intensities, HDF5/API, not experimental",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "computed_spectrum",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "vqm24",
+      "name": "Vector-QM24",
+      "modality": "quantum/IR",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://www.nature.com/articles/s41597-025-05428-4",
+      "reported_count": 258000,
+      "count_unit": "approximate constitutional isomers",
+      "supported_elements": [
+        "C",
+        "N",
+        "O",
+        "F",
+        "Si",
+        "P",
+        "S",
+        "Cl",
+        "Br"
+      ],
+      "known_limitations": "up to 5 heavy atoms; 577k conformers; neutral closed shell; check IR intensities; not radical coverage",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "pubchemqc-pm6",
+      "name": "PubChemQC PM6",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://doi.org/10.1021/acs.jcim.0c00740",
+      "reported_count": 221000000,
+      "count_unit": "calculations across electronic states",
+      "supported_elements": null,
+      "known_limitations": "CC BY 4.0 reported; P/S subsets; not unique molecules or measured spectra",
+      "status": "discovered",
+      "license": "CC BY 4.0 reported",
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "pubchemqc-dft",
+      "name": "PubChemQC B3LYP//PM6",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890765/",
+      "reported_count": 86000000,
+      "count_unit": "approximate molecules",
+      "supported_elements": null,
+      "known_limitations": "quantum geometries and electronic properties; verify primary source",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "qm7x",
+      "name": "QM7-X",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890765/",
+      "reported_count": 4000000,
+      "count_unit": "approximate conformations",
+      "supported_elements": null,
+      "known_limitations": "quantum reference; verify primary source",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "qmugs",
+      "name": "QMugs",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890765/",
+      "reported_count": 665000,
+      "count_unit": "approximate molecules",
+      "supported_elements": null,
+      "known_limitations": "~2M conformations; verify primary source",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "ani1x",
+      "name": "ANI-1x/ANI-1ccx",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://doi.org/10.1038/s41524-024-01339-x",
+      "reported_count": null,
+      "count_unit": "conformations",
+      "supported_elements": null,
+      "known_limitations": "verify primary release and elements",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "qcml",
+      "name": "QCML",
+      "modality": "quantum",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890765/",
+      "reported_count": 33500000,
+      "count_unit": "DFT calculations",
+      "supported_elements": null,
+      "known_limitations": "also 14.7B semiempirical calculations; not unique structures",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "cccbdb",
+      "name": "NIST CCCBDB",
+      "modality": "quantum/IR",
+      "capabilities": [
+        "T06",
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://cccbdb.nist.gov/",
+      "reported_count": 2186,
+      "count_unit": "gas phase atoms and molecules",
+      "supported_elements": null,
+      "known_limitations": "experimental and calculated thermochemistry and frequencies; record provenance",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "quantum_or_mixed_reference",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "zinc22",
+      "name": "ZINC22",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://zinc22.docking.org/",
+      "reported_count": null,
+      "count_unit": "structures",
+      "supported_elements": null,
+      "known_limitations": "candidate catalog; verify licensing and current access",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "chembl",
+      "name": "ChEMBL",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://www.ebi.ac.uk/chembl/",
+      "reported_count": null,
+      "count_unit": "structures",
+      "supported_elements": null,
+      "known_limitations": "known compounds with bioactivity; not thermal evidence",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "chebi",
+      "name": "ChEBI",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://www.ebi.ac.uk/chebi/",
+      "reported_count": null,
+      "count_unit": "entities",
+      "supported_elements": null,
+      "known_limitations": "curated chemical identities, check license",
+      "status": "discovered",
+      "license": null,
+      "deployment_target": "local_or_metadata_only",
+      "reference_type": "structure_only",
+      "audit_date": "2026-12-07"
+    }
+  ]
+}
