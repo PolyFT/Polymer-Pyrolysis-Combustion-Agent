@@ -1,0 +1,30 @@
+{
+  "groups": [
+    [
+      "electron ionization mass spectrum prediction",
+      "EI mass spectrum structure elucidation",
+      "GC-MS deconvolution spectral library",
+      "open GC-MS spectral databases"
+    ],
+    [
+      "infrared spectrum molecular structure prediction",
+      "gas phase infrared spectral database",
+      "infrared spectra mixture analysis",
+      "high temperature gas spectroscopy"
+    ],
+    [
+      "polymer pyrolysis mass spectrometry database",
+      "polymer flame retardant evolved gas analysis",
+      "combustion reaction mechanism generator",
+      "chemical kinetics flame inhibition"
+    ],
+    [
+      "multimodal chemical structure elucidation spectroscopy",
+      "scientific agent chemistry tool integration",
+      "chemical reaction pathway prediction software",
+      "spectral unmixing multivariate curve resolution"
+    ]
+  ],
+  "per_query": 20,
+  "source": "Crossref bibliographic metadata; results require human/agent review"
+}
