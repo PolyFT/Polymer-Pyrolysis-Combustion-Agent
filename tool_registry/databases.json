@@ -335,7 +335,7 @@
         "T09"
       ],
       "source_url": "https://pubchem.ncbi.nlm.nih.gov/",
-      "paper_doi": null,
+      "paper_doi": "10.1093/nar/gky294",
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
@@ -343,9 +343,11 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "PUG REST; check rate limits"
+      "known_limitations": "PUG REST max 5 requests/s, dynamic throttling; source-level reuse terms; live API not tested",
+      "audit_url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest-tutorial",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "llnl",
