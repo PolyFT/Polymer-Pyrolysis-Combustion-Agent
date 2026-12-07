@@ -1,0 +1,1028 @@
+{
+  "schema_version": "1.0",
+  "note": "Open/free-access and local candidates, not all licenses verified; aliases/subsets are deliberately distinct resource records, not unique algorithms.",
+  "tools": [
+    {
+      "id": "golm-gmd",
+      "name": "Golm Metabolome Database",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://gmd.mpimp-golm.mpg.de/download/",
+      "known_limitations": "Free-access candidate; derivatization and reuse check",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "binbase",
+      "name": "BinBase",
+      "modality": "GC-MS",
+      "capabilities": [
+        "T01",
+        "T04"
+      ],
+      "source_url": "https://binbase.sourceforge.net/",
+      "known_limitations": "Verify download and terms",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "massbank-data",
+      "name": "MassBank open data releases",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://github.com/MassBank/MassBank-data",
+      "known_limitations": "2026.11 release CC BY 4.0; individual records preserve provenance",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "mona-gcms",
+      "name": "MoNA GC-MS subset",
+      "modality": "GC-MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://mona.fiehnlab.ucdavis.edu/downloads/",
+      "known_limitations": "19,735 spectra at review; verify individual ionization, license and experimental/ predicted status",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "massbank-similarity",
+      "name": "MassBank similarity API",
+      "modality": "MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/MassBank/MassBank-similarity-api",
+      "known_limitations": "MS/MS defaults not directly applicable to EI",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "fiehnlib",
+      "name": "FiehnLib",
+      "modality": "GC-MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://mona.fiehnlab.ucdavis.edu/downloads/",
+      "known_limitations": "Derivatized library and volatile subset; separate source records",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "metabolights",
+      "name": "MetaboLights",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://www.ebi.ac.uk/metabolights/",
+      "known_limitations": "Raw experimental datasets; method metadata required",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "metabolomics-workbench",
+      "name": "Metabolomics Workbench",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://www.metabolomicsworkbench.org/",
+      "known_limitations": "Raw experimental datasets, check license",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "massive",
+      "name": "MassIVE",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://massive.ucsd.edu/",
+      "known_limitations": "Public datasets; filter acquisition",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "metaspace",
+      "name": "METASPACE",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://metaspace2020.eu/",
+      "known_limitations": "Imaging MS; not default EI",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "massspecgym",
+      "name": "MassSpecGym",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T05",
+        "T06"
+      ],
+      "source_url": "https://github.com/pluskal-lab/MassSpecGym",
+      "known_limitations": "MS/MS benchmark, not EI",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "ms2deepscore",
+      "name": "MS2DeepScore",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/matchms/ms2deepscore",
+      "known_limitations": "MS/MS only unless validated",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "spec2vec",
+      "name": "Spec2Vec",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/iomega/spec2vec",
+      "known_limitations": "MS/MS embeddings",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "ms2query",
+      "name": "MS2Query",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/iomega/ms2query",
+      "known_limitations": "Analog search; MS/MS",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "ms2lda",
+      "name": "MS2LDA",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/vdhooftcompmet/MS2LDA",
+      "known_limitations": "Substructures from tandem spectra",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "massformer",
+      "name": "MassFormer",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/Roestlab/massformer",
+      "known_limitations": "Tandem spectra; domain-specific",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "massspecgym-models",
+      "name": "MassSpecGym baselines",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": "https://github.com/pluskal-lab/MassSpecGym",
+      "known_limitations": "Baseline models and benchmark",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "mzmine",
+      "name": "MZmine",
+      "modality": "MS",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://github.com/mzmine/mzmine",
+      "known_limitations": "GC/LC workflows; license check",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "xcms",
+      "name": "XCMS",
+      "modality": "MS",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://github.com/sneumann/xcms",
+      "known_limitations": "Chromatographic data",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "msnbase",
+      "name": "MSnbase",
+      "modality": "MS",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": "https://github.com/lgatto/MSnbase",
+      "known_limitations": "R processing",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "spectra-r",
+      "name": "Spectra Bioconductor",
+      "modality": "MS",
+      "capabilities": [
+        "T02",
+        "T04"
+      ],
+      "source_url": "https://github.com/RforMassSpectrometry/Spectra",
+      "known_limitations": "R spectrum containers",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "msdial-source",
+      "name": "MS-DIAL source",
+      "modality": "MS",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://github.com/systemsomicslab/MsdialWorkbench",
+      "known_limitations": "Verify build and license",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "msconvert",
+      "name": "msconvert",
+      "modality": "MS",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": "https://github.com/ProteoWizard/pwiz",
+      "known_limitations": "Vendor SDK and OS requirements",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "msentropy",
+      "name": "MSEntropy",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/YuanyueLi/MSEntropy",
+      "known_limitations": "Entropy similarity; EI needs validation",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "mspypeline",
+      "name": "pyMassSpec",
+      "modality": "GC-MS",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://github.com/PyMassSpec/PyMassSpec",
+      "known_limitations": "GC processing; verify maintenance",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "pyms-nist",
+      "name": "pyms-nist-search",
+      "modality": "GC-MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/domdfcoding/pyms-nist-search",
+      "known_limitations": "Optional licensed NIST interface only",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "jcamp-python",
+      "name": "JCAMP reader",
+      "modality": "IR/MS",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": "https://github.com/nzhagen/jcamp",
+      "known_limitations": "Parse JCAMP-DX; validate compressed encodings",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "raman-spectroscopy",
+      "name": "RamanSPy",
+      "modality": "Raman",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://github.com/barahona-research-group/RamanSPy",
+      "known_limitations": "Future modality",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "pybaselines-source",
+      "name": "pybaselines source",
+      "modality": "IR/MS",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": "https://github.com/derb12/pybaselines",
+      "known_limitations": "Baseline methods",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "tensorly",
+      "name": "TensorLy",
+      "modality": "IR/MS",
+      "capabilities": [
+        "T03"
+      ],
+      "source_url": "https://github.com/tensorly/tensorly",
+      "known_limitations": "Multiway decomposition",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "spectralpython",
+      "name": "Spectral Python",
+      "modality": "IR",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://github.com/spectralpython/spectral",
+      "known_limitations": "General spectral arrays",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "pnnl-nist-ir",
+      "name": "PNNL gas spectral collections",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://www.pnnl.gov/",
+      "known_limitations": "Find actual downloadable collection and terms",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "vpl-spectra",
+      "name": "VPL molecular spectra",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://vpl.astro.washington.edu/spectra/",
+      "known_limitations": "Gas phase; verify source data",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "theorets",
+      "name": "TheoReTS",
+      "modality": "IR",
+      "capabilities": [
+        "T01",
+        "T06"
+      ],
+      "source_url": "https://theorets.tsu.ru/",
+      "known_limitations": "Theoretical line lists",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "ss-hade",
+      "name": "SSHADE",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://www.sshade.eu/",
+      "known_limitations": "Solid spectroscopy; not gas default",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "geisa-source",
+      "name": "GEISA database",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://geisa.aeris-data.fr/",
+      "known_limitations": "Line parameters; access conditions",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "ecostress",
+      "name": "ECOSTRESS Spectral Library",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://speclib.jpl.nasa.gov/",
+      "known_limitations": "Condensed materials/remote sensing, not gas default",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "exomol-tools",
+      "name": "ExoCross",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/exomol/exocross",
+      "known_limitations": "Compute spectra from line lists",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "exojax",
+      "name": "ExoJAX",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/HajimeKawahara/exojax",
+      "known_limitations": "High-resolution line synthesis",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "hapi2",
+      "name": "HAPI2",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/hitranonline/hapi2",
+      "known_limitations": "Check access and compatibility",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "py4cats",
+      "name": "Py4CAtS",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://www.atmos.eoc.dlr.de/tools/Py4CAtS/",
+      "known_limitations": "Atmospheric spectroscopy",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "openff",
+      "name": "Open Force Field Toolkit",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://github.com/openforcefield/openff-toolkit",
+      "known_limitations": "Structure and parameterization",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "ase",
+      "name": "ASE",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://gitlab.com/ase/ase",
+      "known_limitations": "Atomic structures and calculators",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "selfies",
+      "name": "SELFIES",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://github.com/aspuru-guzik-group/selfies",
+      "known_limitations": "Molecular representation",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "openbabel-source",
+      "name": "Open Babel source",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://github.com/openbabel/openbabel",
+      "known_limitations": "Format conversions",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "crest",
+      "name": "CREST",
+      "modality": "structure",
+      "capabilities": [
+        "T09",
+        "T06"
+      ],
+      "source_url": "https://github.com/crest-lab/crest",
+      "known_limitations": "Conformer sampling",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "pyscf",
+      "name": "PySCF",
+      "modality": "IR/reaction",
+      "capabilities": [
+        "T06",
+        "T07"
+      ],
+      "source_url": "https://github.com/pyscf/pyscf",
+      "known_limitations": "Electronic structure",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "nwchem",
+      "name": "NWChem",
+      "modality": "IR/reaction",
+      "capabilities": [
+        "T06",
+        "T07"
+      ],
+      "source_url": "https://github.com/nwchemgit/nwchem",
+      "known_limitations": "Local HPC",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "cp2k",
+      "name": "CP2K",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/cp2k/cp2k",
+      "known_limitations": "Local HPC",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "lammps",
+      "name": "LAMMPS",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/lammps/lammps",
+      "known_limitations": "ReaxFF parameter applicability",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "rmg-py",
+      "name": "RMG-Py",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/ReactionMechanismGenerator/RMG-Py",
+      "known_limitations": "Check elements and phases",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "rmg-db",
+      "name": "RMG-database",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/ReactionMechanismGenerator/RMG-database",
+      "known_limitations": "Mechanism data and rules",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "kinbot-source",
+      "name": "KinBot source",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/zadorlab/KinBot",
+      "known_limitations": "Local quantum backends",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "autode",
+      "name": "autodE",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/duartegroup/autodE",
+      "known_limitations": "Reaction path workflows",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "rxnmapper",
+      "name": "RXNMapper",
+      "modality": "reaction",
+      "capabilities": [
+        "T07",
+        "T09"
+      ],
+      "source_url": "https://github.com/rxn4chemistry/rxnmapper",
+      "known_limitations": "Atom mapping; not mechanism prediction",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "open-reaction-db",
+      "name": "Open Reaction Database",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/open-reaction-database/ord-data",
+      "known_limitations": "Synthetic reactions, not combustion by default",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "chemkin-format",
+      "name": "Chemkin format support via Cantera",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://cantera.org/",
+      "known_limitations": "Requires qualified mechanism",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "chempy",
+      "name": "ChemPy",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://github.com/bjodah/chempy",
+      "known_limitations": "Stoichiometry and kinetics",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "modality": "literature",
+      "capabilities": [
+        "T08"
+      ],
+      "source_url": "https://docs.openalex.org/",
+      "known_limitations": "Metadata API; key and quota checks",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref",
+      "modality": "literature",
+      "capabilities": [
+        "T08"
+      ],
+      "source_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "known_limitations": "Metadata and DOI verification",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "semantic-scholar",
+      "name": "Semantic Scholar",
+      "modality": "literature",
+      "capabilities": [
+        "T08"
+      ],
+      "source_url": "https://api.semanticscholar.org/",
+      "known_limitations": "Metadata API and rate limits",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "openalex-ris",
+      "name": "OpenAlex data snapshots",
+      "modality": "literature",
+      "capabilities": [
+        "T08"
+      ],
+      "source_url": "https://docs.openalex.org/download-all-data/openalex-snapshot",
+      "known_limitations": "Large data, local optional",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo",
+      "modality": "literature",
+      "capabilities": [
+        "T08"
+      ],
+      "source_url": "https://zenodo.org/",
+      "known_limitations": "Datasets and model releases; license per record",
+      "status": "discovered",
+      "license": null,
+      "paper_doi": null,
+      "model_weights": null,
+      "verification": "pending",
+      "deployment_target": "auto_or_local"
+    }
+  ]
+}
