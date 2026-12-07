@@ -1,10 +1,10 @@
 {
   "project": "PPCA-Agent",
-  "architecture_version": "1.0",
+  "architecture_version": "2.1",
   "updated": "2026-12-07",
   "visibility": "public",
   "phase": "P0_P1_real_library",
-  "status": "real_library_census_and_local_resource_manifest",
+  "status": "structured_task_planner_and_global_assessment_defined",
   "candidate_counts": {
     "databases": 20,
     "models": 13,
@@ -55,7 +55,10 @@
     "32-topic scheduled literature discovery configuration",
     "26 chemical space resource records",
     "10 interface extension resource records",
-    "30-entry local download manifest and handoff"
+    "30-entry local download manifest and handoff",
+    "open research task orchestration V2.0 role registry and structured DAG planner committed",
+    "V2.1 global assessment, independent review and chief final-answer dependency committed",
+    "planner regression tests updated and Actions trigger coverage expanded"
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -66,9 +69,15 @@
     "local environment setup",
     "GDB actual sample import and indexed query",
     "end-to-end forward model connection",
-    "exact asset URLs/checksums for resources with unknown fields"
+    "exact asset URLs/checksums for resources with unknown fields",
+    "live natural-language intent interpreter and role execution adapters",
+    "global evidence assessment runtime, follow-up/review feedback guard and scientific validation",
+    "verify updated planner tests in CI"
   ],
   "next": [
+    "verify V2.1 task planner regression in GitHub Actions",
+    "implement evidence contract and bounded assessment/review feedback runtime with small real cases",
+    "connect professional role executors to verified tools and preserve raw evidence",
     "implement and verify GDB small-sample mass index and end-to-end reference/forward-spectrum matching",
     "review expanded Actions discovery artifacts",
     "complete local download link/filename/checksum fields as sources permit",
@@ -138,5 +147,13 @@
     "artifact_contents_reviewed": false
   },
   "download_manifest": "resources/DOWNLOAD-MANIFEST.json",
-  "discovery_topics": 32
+  "discovery_topics": 32,
+  "task_orchestration": {
+    "roles": "agents/registry.json",
+    "assessment": "architecture/SCIENTIFIC-ASSESSMENT.md",
+    "planner": "orchestrator/planner.py",
+    "tests": "tests/test_task_planner.py",
+    "runtime_status": "not_deployed",
+    "ci_status": "pending_verification"
+  }
 }
