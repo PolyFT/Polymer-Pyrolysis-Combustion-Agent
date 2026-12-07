@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "note": "Candidate inventory from project discussions; independent source/license/deployment verification pending. Null means unknown.",
+  "tools": [
+    {
+      "id": "paper2agent",
+      "name": "Paper2Agent",
+      "modality": "literature",
+      "capabilities": [
+        "T08"
+      ],
+      "source_url": "https://github.com/jmiao24/Paper2Agent",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify paper and execution"
+    },
+    {
+      "id": "chemcrow",
+      "name": "ChemCrow",
+      "modality": "chemistry",
+      "capabilities": [
+        "T08",
+        "T09"
+      ],
+      "source_url": "https://doi.org/10.1038/s42256-024-00832-8",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "reference architecture; verify implementation"
+    },
+    {
+      "id": "ir-agent",
+      "name": "IR-Agent",
+      "modality": "IR",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": "https://github.com/HeewoongNoh/IR-Agent",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify input and dependencies"
+    }
+  ]
+}
