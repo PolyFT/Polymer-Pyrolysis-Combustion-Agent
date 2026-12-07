@@ -232,5 +232,39 @@
     "paper_reported_question_pairs": 2788,
     "status": "source_metadata_verified_only",
     "note": "General civilian chemistry knowledge evaluation candidate only; review task scope, individual rights and contamination before any use. No archive downloaded, code executed, task subset frozen or performance measured."
+  },
+  "latest_review_2026_12_07": {
+    "scope": "civilian spectroscopy and public evaluation metadata only",
+    "main_observed": "2e0e86b099be268606097fe563d4e1b6ba9e7bf0",
+    "actions": {
+      "workflow_state": "active",
+      "latest_listed_run": 47845830474,
+      "trigger": "push",
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "artifact_contents": "previously audited per recorded state; not downloaded again this round",
+      "scheduled_main_run_count_returned": 0,
+      "scheduled_execution_verified": false,
+      "note": "Queried explicit event=schedule filter; active configuration is not evidence of schedule execution. No new run or new test result observed."
+    },
+    "public_ir_evaluation_review": {
+      "name": "Setting new benchmarks in AI-driven infrared structure elucidation",
+      "paper": "https://doi.org/10.1039/D5DD00131E",
+      "published": "2025-06-25",
+      "code_archive": "https://doi.org/10.5281/zenodo.15692638",
+      "status": "publication and code archive metadata checked; no installation, execution, or benchmark result",
+      "limitations": "Paper reports NIST database use for fine-tuning; do not assume unrestricted weights, training data, or fully open reproduction. The associated NeurIPS 2024 simulated dataset (https://doi.org/10.5281/zenodo.11611177) contains simulated IR and positive/negative MS/MS, not experimental gas-phase IR or EI-MS. Do not classify as measured gas-phase validation."
+    },
+    "additional_source_quality_note": {
+      "name": "IRexp",
+      "preprint": "https://doi.org/10.26434/chemrxiv.15009750/v2",
+      "preprint_date": "2026-11-16",
+      "dataset_card": "https://huggingface.co/datasets/ilkhamfy/IRexp/blob/9e7e656/README.md",
+      "reported_records": 230946,
+      "archive_version": "https://doi.org/10.5281/zenodo.24117617",
+      "status": "metadata reviewed only; not added to core tool inventory",
+      "limitations": "Literature-extracted peak-position lists, not digital absorbance traces; not a gas-phase reference library, mixed-spectrum fitting dataset, or a published performance benchmark. Source licences differ, including restrictions on adaptations; no record downloaded or redistributed. Dataset card versions differ in reported partition sizes; use a fixed archive before reporting subset counts."
+    },
+    "result": "No change to verified library size, validated tools, or scientific performance. No new code executed. No independent scientific validation obtained."
   }
 }
