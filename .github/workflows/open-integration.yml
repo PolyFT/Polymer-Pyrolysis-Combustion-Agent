@@ -32,6 +32,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python automation/run_batch.py audit --shard ${{ matrix.shard }}
+        env:
+          PPCA_GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -69,6 +71,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python automation/run_batch.py endpoints
+        env:
+          PPCA_GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
