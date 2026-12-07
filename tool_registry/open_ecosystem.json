@@ -9,8 +9,8 @@
       "capabilities": [
         "T01"
       ],
-      "source_url": "https://gmd.mpimp-golm.mpg.de/download/",
-      "known_limitations": "Free-access candidate; derivatization and reuse check",
+      "source_url": "https://gmd.mpimp-golm.mpg.de/",
+      "known_limitations": "Official site describes pure reference substances and unidentified mass spectral tags. Do not assume every tag is a unique known compound; bulk download and terms pending.",
       "status": "source_verified",
       "license": null,
       "paper_doi": null,
@@ -20,7 +20,8 @@
       "reported_compounds": 11000,
       "count_qualifier": "more than",
       "count_source": "https://academic.oup.com/nar/article/52/W1/W381/7680620",
-      "count_year": 2024
+      "count_year": 2024,
+      "audit_date": "2026-12-07"
     },
     {
       "id": "binbase",
@@ -49,13 +50,16 @@
         "T01"
       ],
       "source_url": "https://github.com/MassBank/MassBank-data",
-      "known_limitations": "2026.11 release CC BY 4.0; individual records preserve provenance",
-      "status": "discovered",
-      "license": null,
+      "known_limitations": "Metadata response verified; official benzene EI 70 eV source record checked. Full archive census launched; not yet counted.",
+      "status": "license_checked",
+      "license": "CC BY 4.0 release; per-record terms retained",
       "paper_doi": null,
       "model_weights": null,
       "verification": "pending",
-      "deployment_target": "auto_or_local"
+      "deployment_target": "auto_or_local",
+      "version": "2026.11",
+      "release_doi": "10.5281/zenodo.24082491",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "mona-gcms",
@@ -65,13 +69,14 @@
         "T01"
       ],
       "source_url": "https://mona.fiehnlab.ucdavis.edu/downloads/",
-      "known_limitations": "19,735 spectra at review; verify individual ionization, license and experimental/ predicted status",
-      "status": "discovered",
+      "known_limitations": "Official downloads and JSON endpoint verified; GC subset is not automatically EI or unique compounds. MSP parser still requires explicit metadata; actual bulk conversion pending.",
+      "status": "source_verified",
       "license": null,
       "paper_doi": null,
       "model_weights": null,
       "verification": "pending",
-      "deployment_target": "auto_or_local"
+      "deployment_target": "auto_or_local",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "massbank-similarity",
@@ -1117,6 +1122,20 @@
       "reported_spectra": 329,
       "count_year": 2026,
       "known_limitations": "m/z 40–500, resolution 30000; verify license, compare nominal bins and low-mass truncation"
+    },
+    {
+      "id": "icicle-pubchem",
+      "name": "ICICLE predicted PubChem library",
+      "modality": "EI-MS predicted",
+      "capabilities": [
+        "T01",
+        "T04"
+      ],
+      "source_url": "https://doi.org/10.5281/zenodo.22854374",
+      "reported_compounds": 87300000,
+      "status": "discovered",
+      "known_limitations": "Reported in 2026 paper and model card. Direct Zenodo metadata/terms not verified; no download or redistribution. Not measured spectra.",
+      "audit_date": "2026-12-07"
     }
   ]
 }
