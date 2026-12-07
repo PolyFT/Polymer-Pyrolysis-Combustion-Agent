@@ -266,5 +266,41 @@
       "limitations": "Literature-extracted peak-position lists, not digital absorbance traces; not a gas-phase reference library, mixed-spectrum fitting dataset, or a published performance benchmark. Source licences differ, including restrictions on adaptations; no record downloaded or redistributed. Dataset card versions differ in reported partition sizes; use a fixed archive before reporting subset counts."
     },
     "result": "No change to verified library size, validated tools, or scientific performance. No new code executed. No independent scientific validation obtained."
+  },
+  "latest_ir_license_audit": {
+    "date": "2026-12-07",
+    "scope": "civilian analytical spectroscopy, licensing and evidence audit only",
+    "main_before_audit": "9558287f8f4be602e9f38ad351cb03c1526789e6",
+    "registry_update_commit": "ff8fe9557b7ea0577720ac92856dbab1271170b5",
+    "actions": {
+      "latest_listed_run": 47845830474,
+      "trigger": "push",
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "artifact_contents": "previously reviewed; not downloaded again",
+      "scheduled_run_count_returned": 0,
+      "scheduled_execution_verified": false
+    },
+    "specquant": {
+      "paper_doi": "10.1177/00037028231169304",
+      "paper_first_online": "2023-04-25",
+      "license_url": "https://github.com/pnnl/SpecQuant/blob/main/LICENSE",
+      "license_blob_sha": "e6ea689af14a801533df6247e637a331eb8e649e",
+      "software_license": "MIT",
+      "status": "software license and paper verified; data, dependencies, runtime and independent benchmark not cleared",
+      "registry": "tool_registry/software.json"
+    },
+    "nist_quant_ir": {
+      "source": "https://webbook.nist.gov/chemistry/quant-ir/",
+      "reference_doi": "10.6028/jres.104.004",
+      "source_type": "measured reference absorption coefficients; not an independent identification benchmark",
+      "rights_sources": [
+        "https://www.nist.gov/system/files/documents/srd/readme.htm",
+        "https://webbook.nist.gov/chemistry/"
+      ],
+      "status": "public access verified; legacy guide and current site copyright notices do not establish open redistribution permission",
+      "decision": "Keep reference-data acquisition and redistribution pending rights clarification; do not count resolution/apodization variants as independent samples. No spectra downloaded or copied."
+    },
+    "result": "No new executable integration, no additional library count, no independent performance result. No external code executed. No new Actions artifact content observed. Do not expand resource counts."
   }
 }
