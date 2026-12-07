@@ -14,7 +14,7 @@
 
 ## 项目状态
 
-2026-12-07：项目初始化。架构 V1.0 为设计基线；候选工具尚未在本仓库部署或验证。后续以实际运行记录为准。
+2026-12-07：架构 V1.0 已建立，工具注册表含 134 条资源记录（含子库/别名，非 134 个独立算法）。两轮 GitHub Actions 已完成，合成混合谱基线及 5 项接口探针通过；真实谱库整库筛查和模型部署仍在推进。详见 [实际运行产物审查](operations/ACTIONS-REVIEW-2026-12-07.md) 与 [STATE.json](operations/STATE.json)。
 
 ## 项目入口
 
@@ -25,5 +25,8 @@
 - [调研与来源索引](research/SOURCES.md)
 - [实施路线](ROADMAP.md)
 - [状态](operations/STATE.json)
+- [本地部署队列](operations/LOCAL-INTEGRATION.md)
+- [开放 EI 资源核查](research/EI-RESOURCE-AUDIT-002.md)
+- [Actions](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions)：自动资源核查、文献候选检索、回归测试和 MassBank 发行版筛查
 
 本仓库为公开科研项目。仅提交可公开的代码、架构和来源索引；未公开的实验谱图、配方及其他科研资产保存在独立私有环境。未经许可不得上传商业谱库、受限模型权重或第三方论文全文。第三方工具保持原许可证；项目初始化不意味着授予任何第三方许可。
