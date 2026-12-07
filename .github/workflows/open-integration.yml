@@ -1,0 +1,98 @@
+name: Open scientific resource integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'automation/**'
+      - 'integrations/**'
+      - 'tool_registry/**'
+      - 'tests/**'
+      - 'requirements-baseline.txt'
+      - '.github/workflows/open-integration.yml'
+  schedule:
+    - cron: '23 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: ppca-open-integration
+  cancel-in-progress: false
+jobs:
+  resource-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python automation/run_batch.py audit --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-audit-${{ matrix.shard }}
+          path: run_reports/
+          if-no-files-found: warn
+          retention-days: 30
+  literature-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python automation/run_batch.py discover --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: literature-discovery-${{ matrix.shard }}
+          path: run_reports/
+          if-no-files-found: warn
+          retention-days: 30
+  endpoint-probes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python automation/run_batch.py endpoints
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: endpoint-probes
+          path: run_reports/
+          if-no-files-found: warn
+          retention-days: 30
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install -r requirements-baseline.txt
+      - run: |
+          mkdir -p run_reports
+          python integrations/baseline.py > run_reports/baseline.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-regression
+          path: run_reports/
+          if-no-files-found: warn
+          retention-days: 30
