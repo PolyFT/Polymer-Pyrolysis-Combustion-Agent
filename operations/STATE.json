@@ -1,10 +1,10 @@
 {
   "project": "PPCA-Agent",
-  "architecture_version": "2.1",
+  "architecture_version": "2.2",
   "updated": "2026-12-07",
   "visibility": "public",
   "phase": "P0_P1_real_library",
-  "status": "structured_task_planner_and_global_assessment_defined",
+  "status": "minimal_top_level_control_and_routing_committed",
   "candidate_counts": {
     "databases": 20,
     "models": 13,
@@ -58,7 +58,11 @@
     "30-entry local download manifest and handoff",
     "open research task orchestration V2.0 role registry and structured DAG planner committed",
     "V2.1 global assessment, independent review and chief final-answer dependency committed",
-    "planner regression tests updated and Actions trigger coverage expanded"
+    "planner regression tests updated and Actions trigger coverage expanded",
+    "V2.2 top-level control and Karpathy-inspired simplicity policy",
+    "default branch fusion nodes removed; direct evidence dependencies",
+    "simple peak/structure routes shortened; review mode specified",
+    "deterministic control and regression tests committed"
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -72,10 +76,13 @@
     "exact asset URLs/checksums for resources with unknown fields",
     "live natural-language intent interpreter and role execution adapters",
     "global evidence assessment runtime, follow-up/review feedback guard and scientific validation",
-    "verify updated planner tests in CI"
+    "verify updated planner tests in CI",
+    "V2.2 planner/control CI verification and runtime wiring",
+    "actual latency/token/cost comparisons"
   ],
   "next": [
-    "verify V2.1 task planner regression in GitHub Actions",
+    "verify latest V2.2 planner and control tests in Actions",
+    "connect existing tools to shortest real end-to-end cases; avoid further speculative architecture expansion",
     "implement evidence contract and bounded assessment/review feedback runtime with small real cases",
     "connect professional role executors to verified tools and preserve raw evidence",
     "implement and verify GDB small-sample mass index and end-to-end reference/forward-spectrum matching",
@@ -154,6 +161,11 @@
     "planner": "orchestrator/planner.py",
     "tests": "tests/test_task_planner.py",
     "runtime_status": "not_deployed",
-    "ci_status": "pending_verification"
+    "ci_status": "pending_verification",
+    "control": "orchestrator/control.py",
+    "control_tests": "tests/test_control.py",
+    "top_level": "architecture/TOP-LEVEL-CONTROL.md",
+    "default_fusion_node": false,
+    "review": "checklist_or_escalate for simple tasks; independent reasoning for complex tasks"
   }
 }
