@@ -58,4 +58,23 @@ class TestOpenSpectra(unittest.TestCase):
             p=Path(d)/"sample.msp"
             p.write_text("Name: A\nIonization: EI\nNum Peaks: 2\n31 100\n")
             self.assertEqual(list(msp(p)),[])
+    def test_msp_conflicting_ci_and_zero_signal(self):
+        # Synthetic metadata and arbitrary peaks; not a scientific validation set.
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"sample.msp"
+            for extra,signal in [
+                ("Ionization: CI\n","31 100"),
+                ("Ionization: chemical ionisation\n","31 100"),
+                ("","31 0"),
+            ]:
+                with self.subTest(extra=extra,signal=signal):
+                    p.write_text("Name: SYNTHETIC\nInstrument Type: EI-B\n"+extra+"Num Peaks: 1\n"+signal+"\n")
+                    self.assertEqual(list(msp(p)),[])
+            p.write_text("Name: SYNTHETIC\nInstrument Type: EI-B\nNum Peaks: 1\n31 100\n")
+            self.assertEqual(len(list(msp(p))),1)
+
+    def test_massbank_zero_signal(self):
+        row="ACCESSION: SYNTHETIC\nAC$MASS_SPECTROMETRY: IONIZATION EI\nAC$MASS_SPECTROMETRY: MS_TYPE MS\nPK$PEAK: m/z int. rel.int.\n  31 0 0\n//\n"
+        self.assertIsNone(massbank_text(row))
+
 if __name__=="__main__": unittest.main()

@@ -76,7 +76,7 @@
         "T01"
       ],
       "source_url": "https://mona.fiehnlab.ucdavis.edu/downloads/",
-      "known_limitations": "Official downloads list 19,735 GC-MS records (not unique or necessarily EI). Real MoNA MSP sample metadata inspected: quoted instrument type=EI-B, ms level=MS1 and license fields; public GCMS000029 metadata has Spectrum_type=Experimental EI spectrum. Adapter updated for these layouts; bulk and runtime validation pending. Experimental labels are reported, not independently verified.",
+      "known_limitations": "Official downloads list 19,735 GC-MS records (not unique or necessarily EI). Real MoNA MSP sample metadata inspected: quoted instrument type=EI-B, ms level=MS1 and license fields; public GCMS000029 metadata has Spectrum_type=Experimental EI spectrum. Adapter updated for these layouts; quoted metadata and declared peak count synthetic regression passed in run 47832569229; actual sample execution and bulk validation pending. Experimental labels are reported, not independently verified.",
       "status": "source_verified",
       "license": null,
       "paper_doi": null,
@@ -88,7 +88,8 @@
         "https://mona.fiehnlab.ucdavis.edu/spectra/display/GCMS000029",
         "https://github.com/matchms/matchms/blob/master/tests/testdata/MoNA-export-GC-MS-first10.msp"
       ],
-      "interface_status": "adapter_updated_pending_tests"
+      "interface_status": "adapter_updated_pending_tests",
+      "test_case": "tests/test_open_spectra.py (synthetic metadata regressions; run 47832569229)"
     },
     {
       "id": "massbank-similarity",

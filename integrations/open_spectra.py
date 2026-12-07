@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 EI = re.compile(r"\b(?:EI|electron[ -]ioni[sz]ation|electron[ -]impact)\b",re.I)
-NON_EI = re.compile(r"\b(?:ESI|APCI|APPI|MALDI|chemical ionization|MS/MS|MS[2-9][0-9]*|MSn)\b",re.I)
+NON_EI = re.compile(r"\b(?:ESI|APCI|APPI|MALDI|CI|chemical[ -]ioni[sz]ation|MS/MS|MS[2-9][0-9]*|MSn)\b",re.I)
 
 
 def peaks(lines):
@@ -51,7 +51,7 @@ def massbank_text(text, source_file=""):
     if set(modes) != {"EI"} or set(levels) != {"MS"}:
         return None
     p=peaks(peak_lines)
-    if not p or not fields.get("ACCESSION"):
+    if not p or not any(intensity > 0 for _, intensity in p) or not fields.get("ACCESSION"):
         return None
     return {"source":"MassBank","record_id":fields["ACCESSION"][0],"ionization":"EI","metadata":fields,"peaks":p,
             "reference_type":"unreviewed","license":fields.get("LICENSE",[]),"source_file":source_file}
@@ -90,7 +90,7 @@ def msp(path):
         counts=meta.get("num peaks",[])+meta.get("numpeaks",[])
         if len(counts)!=1 or not counts[0].isdigit() or int(counts[0])!=len(p):
             return None
-        if EI.search(mode) and not NON_EI.search(mode) and p:
+        if EI.search(mode) and not NON_EI.search(mode) and any(intensity > 0 for _, intensity in p):
             kinds={v.strip().lower() for v in meta.get("spectrum type",[])+meta.get("spectral type",[])}
             experimental=bool(kinds & {"experimental ei spectrum","experimental"})
             predicted=bool(kinds & {"predicted ei spectrum","predicted","in silico","in-silico","computed"})

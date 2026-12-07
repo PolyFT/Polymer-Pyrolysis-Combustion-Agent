@@ -27,3 +27,5 @@
 
 ## MoNA MSP 元数据审查（2026-12-07）
 公开样本 [GCMS000029](https://mona.fiehnlab.ucdavis.edu/spectra/display/GCMS000029) 的 comments 含明确实验 EI 标签；[matchms 的 MoNA MSP 测试文件](https://github.com/matchms/matchms/blob/master/tests/testdata/MoNA-export-GC-MS-first10.msp)（blob ae465de850d07bed9c33f6fdf2b5971d15f63ee6）将电离方式、MS 级别、记录 ID、许可写入带引号的 Comments 键值对。部分记录为 CC BY-NC-SA，不能假定所有 MoNA 数据均可自由再分发。仅查看元数据和文件格式，未将第三方谱图写入仓库。MSP 适配器现识别限定字段并排除矛盾 MS 级别、峰数不全的记录；experimental_reported/predicted_reported/unreviewed 是来源标签而非标准物质认证。实际全库导入、分组统计、衍生化和跨库去重待完成。Golm 样本中的 METB InChIKey 为母体身份而不一定是实际检测的 TMS 衍生物，不能直接将其用作去重键。
+
+2026-12-07 复核：Actions [47832569229](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47832569229) 共18个回归测试通过、10个产物已审查；其中 MoNA 引号 Comments 解析和峰数校验用合成数据测试通过，不是实际谱库导入。公共测试文件的元数据已复核，但本轮本地网络无法解析下载域名，未运行真实样本。新增 CI 电离方式冲突及全零信号的拒收规则，新增合成回归待 CI；不增加库规模计数。后续仅在民用、授权数据上验证真实案例及既有公开测试协议。

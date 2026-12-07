@@ -17,14 +17,7 @@
     "interface_extensions": 10
   },
   "approved_tools": [],
-  "running_jobs": [
-    {
-      "id": 47832569229,
-      "status": "in_progress",
-      "workflow": "Open scientific resource integration",
-      "head_sha": "7b65abc68d3907e5f15175f78ad9d3836e10fa27"
-    }
-  ],
+  "running_jobs": [],
   "completed": [
     "README",
     "AGENTS.md",
@@ -61,7 +54,9 @@
     "deterministic control and regression tests committed",
     "V2.2 16 CI regression tests passed (run 47826721752)",
     "MoNA real MSP metadata and official spectrum metadata reviewed; strict adapter changes committed, tests pending",
-    "Reviewed all 10 artifacts for run 47826721752; 170 resource records, 942 deduplicated candidate DOIs, 55/64 query attempts succeeded"
+    "Reviewed all 10 artifacts for run 47826721752; 170 resource records, 942 deduplicated candidate DOIs, 55/64 query attempts succeeded",
+    "Run 47832569229: 18 regression tests passed, all 10 artifacts audited",
+    "MSP ambiguous CI metadata and all-zero spectrum rejection guards added with synthetic regressions (new CI pending)"
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -76,11 +71,12 @@
     "global evidence assessment runtime, follow-up/review feedback guard and scientific validation",
     "actual latency/token/cost comparisons",
     "V2.2 runtime wiring",
-    "MoNA revised adapter CI and real sample execution",
-    "Relevance review of candidate papers; filter task-irrelevant titles before deep reading"
+    "Relevance review of candidate papers; filter task-irrelevant titles before deep reading",
+    "MoNA revised parser actual licensed civilian sample execution and full import; new integrity guard CI pending"
   ],
   "next": [
-    "verify revised MSP parser regression and run real MoNA sample locally; keep experimental/predicted/unreviewed separate",
+    "Verify new input-integrity regression tests on latest commit; retain prior successful 18-test result separately",
+    "Use one licensed, already-available civilian sample and a published held-out evaluation split; do not use same-library recovery as independent validation",
     "Reuse published evaluation sets and protocol rather than construct a new general benchmark; prioritize paper-linked capability gaps, verified real cases, then stop expanding equivalent tools",
     "Verify licensing/frozen IDs and holdout of a small existing publicly released civilian dataset.",
     "Connect and test shortest measured-reference → normalized query → evidence-backed answer/abstain route; report same-condition baselines.",
@@ -123,24 +119,26 @@
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 47826721752,
+    "id": 47832569229,
+    "head_sha": "7b65abc68d3907e5f15175f78ad9d3836e10fa27",
     "status": "completed",
     "conclusion": "success",
+    "jobs_passed": 10,
     "artifact_contents_reviewed": true,
     "artifacts": 10,
     "resources": 170,
-    "reachable": 145,
-    "endpoint_reachable": 79,
+    "reachable": 144,
+    "endpoint_reachable": 78,
     "metadata_reachable": 66,
     "missing_source": 17,
-    "unavailable": 8,
-    "candidate_dois": 942,
-    "candidate_rows_before_cross_shard_dedup": 963,
-    "queries_successful": 55,
+    "unavailable": 9,
+    "candidate_rows_before_cross_shard_dedup": 738,
+    "candidate_dois": 717,
+    "queries_successful": 41,
     "queries_total": 64,
     "endpoint_probes_passed": 5,
-    "regression_tests_passed": 16,
-    "note": "All 10 ZIPs inspected. 32 topics x 2 scopes; 942 distinct candidate DOIs, not read/approved papers. Relevance-first discovery still contains unrelated high-citation titles. Baseline fit is synthetic only. HMDB returned 403; Golm unavailable from runner; no bulk import inferred."
+    "regression_tests_passed": 18,
+    "note": "All 10 ZIPs inspected and regression log checked. MoNA quoted-comments and declared-peak-count synthetic regression tests passed. Discovery query coverage declined versus prior run (55/64), not evidence of fewer available papers. No full MoNA import, independent identification benchmark, or real mixed-spectrum validation. Baseline is synthetic. HMDB 403 and Golm unreachable from runner."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -153,13 +151,26 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "last_revised_open_integration": {
-    "id": 47826721752,
+    "id": 47832569229,
+    "head_sha": "7b65abc68d3907e5f15175f78ad9d3836e10fa27",
     "status": "completed",
     "conclusion": "success",
     "jobs_passed": 10,
-    "regression_tests_passed": 16,
     "artifact_contents_reviewed": true,
-    "note": "Regression logs and all 10 artifact ZIPs inspected; source availability is not tool integration."
+    "artifacts": 10,
+    "resources": 170,
+    "reachable": 144,
+    "endpoint_reachable": 78,
+    "metadata_reachable": 66,
+    "missing_source": 17,
+    "unavailable": 9,
+    "candidate_rows_before_cross_shard_dedup": 738,
+    "candidate_dois": 717,
+    "queries_successful": 41,
+    "queries_total": 64,
+    "endpoint_probes_passed": 5,
+    "regression_tests_passed": 18,
+    "note": "All 10 ZIPs inspected and regression log checked. MoNA quoted-comments and declared-peak-count synthetic regression tests passed. Discovery query coverage declined versus prior run (55/64), not evidence of fewer available papers. No full MoNA import, independent identification benchmark, or real mixed-spectrum validation. Baseline is synthetic. HMDB 403 and Golm unreachable from runner."
   },
   "download_manifest": "resources/DOWNLOAD-MANIFEST.json",
   "discovery_topics": 32,
@@ -169,7 +180,7 @@
     "planner": "orchestrator/planner.py",
     "tests": "tests/test_task_planner.py",
     "runtime_status": "not_deployed",
-    "ci_status": "16 regression tests passed at run 47826721752; runtime not deployed",
+    "ci_status": "18 regression tests passed at run 47832569229; runtime not deployed; latest input-integrity guards pending CI",
     "control": "orchestrator/control.py",
     "control_tests": "tests/test_control.py",
     "top_level": "architecture/TOP-LEVEL-CONTROL.md",
@@ -206,6 +217,7 @@
     "hmdb_experimental_xml_mb": 16.9,
     "hmdb_release": "2023-07-01",
     "actual_bulk_imported": false,
-    "notes": "MoNA quoted comment metadata verified in public source fixture, Golm parent vs derivatized identity concern; no third-party spectra committed"
+    "notes": "CI verified quoted MSP comment metadata with synthetic peaks. Public matchms fixture metadata rechecked, no third-party spectra copied to repository; local network DNS blocked actual fixture download. No independent accuracy result.",
+    "latest_run": 47832569229
   }
 }
