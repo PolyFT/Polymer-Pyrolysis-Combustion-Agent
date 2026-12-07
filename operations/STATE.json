@@ -4,7 +4,7 @@
   "updated": "2026-12-07",
   "visibility": "public",
   "phase": "P0_P1_real_library",
-  "status": "minimal_top_level_control_and_routing_committed",
+  "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
   "candidate_counts": {
     "databases": 20,
     "models": 13,
@@ -17,18 +17,7 @@
     "interface_extensions": 10
   },
   "approved_tools": [],
-  "running_jobs": [
-    {
-      "id": 47821848815,
-      "status": "in_progress",
-      "workflow": "Open scientific resource integration"
-    },
-    {
-      "id": 47822076399,
-      "status": "pending",
-      "workflow": "Open scientific resource integration"
-    }
-  ],
+  "running_jobs": [],
   "completed": [
     "README",
     "AGENTS.md",
@@ -81,7 +70,8 @@
     "actual latency/token/cost comparisons"
   ],
   "next": [
-    "verify latest V2.2 planner and control tests in Actions",
+    "Verify licensing/frozen IDs and holdout of a small existing publicly released civilian dataset.",
+    "Connect and test shortest measured-reference → normalized query → evidence-backed answer/abstain route; report same-condition baselines.",
     "connect existing tools to shortest real end-to-end cases; avoid further speculative architecture expansion",
     "implement evidence contract and bounded assessment/review feedback runtime with small real cases",
     "connect professional role executors to verified tools and preserve raw evidence",
@@ -167,5 +157,28 @@
     "top_level": "architecture/TOP-LEVEL-CONTROL.md",
     "default_fusion_node": false,
     "review": "checklist_or_escalate for simple tasks; independent reasoning for complex tasks"
+  },
+  "takeover": {
+    "started_on": "2026-12-07",
+    "base_sha": "2ed789069a644b8ee7763b947912a201dad2e85f",
+    "scope": "civilian polymer thermal analysis and spectroscopy only; private experimental materials remain local",
+    "goal": "reproducible local V1.0 and evidence-backed manuscript draft, then terminate concentrated feature expansion",
+    "reviewed_ci": {
+      "run_id": 47826721752,
+      "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47826721752",
+      "head_sha": "2ed789069a644b8ee7763b947912a201dad2e85f",
+      "trigger": "push",
+      "successful_jobs": 10,
+      "regression_tests": 16,
+      "artifacts_listed": 10,
+      "artifact_contents_audited": false,
+      "current_main_covered_by_that_run": true
+    },
+    "two_hour_actions_cron": "23 */2 * * *",
+    "scheduled_branch_execution_verified": false,
+    "verified_source_reference_identity_count": 521,
+    "source_census_not_accuracy": true,
+    "synthetic_smoke_not_real_validation": true,
+    "next": "Freeze one already-available licensed civilian GC-MS held-out microbenchmark and an open same-phase IR check; verify end-to-end chain and proper abstention before extending tools or drafting."
   }
 }
