@@ -1,0 +1,521 @@
+{
+  "version": "2.0",
+  "status": "design_and_structured_routing_baseline",
+  "note": "Role specifications, not live model agents. Tool candidates are not verified callable. Chief Agent interprets natural language into one or more intent branches; the deterministic planner validates and builds DAGs from those intents.",
+  "roles": [
+    {
+      "id": "chief",
+      "name": "首席科研智能体",
+      "responsibility": "Interpret intent, decompose, route, replan, synthesize; never replace missing data with assumptions.",
+      "inputs": [
+        "TaskRequest"
+      ],
+      "outputs": [
+        "TaskPlan",
+        "ScientificAnswer"
+      ],
+      "tool_candidates": [],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "ir",
+      "name": "红外分析智能体",
+      "responsibility": "Single band/group assignments; gas/solid/liquid phase; full and mixed IR, reference retrieval, forward and inverse spectra.",
+      "inputs": [
+        "TaskRequest",
+        "Spectrum",
+        "CandidateSet",
+        "EvidenceSet"
+      ],
+      "outputs": [
+        "SpectralEvidence",
+        "CandidateSet"
+      ],
+      "tool_candidates": [
+        "nist-quant-ir",
+        "pnnl",
+        "hitran",
+        "hitemp",
+        "specquant",
+        "pymcr",
+        "radis",
+        "chemprop-ir",
+        "ibm-ir",
+        "ir-agent"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "ms",
+      "name": "质谱分析智能体",
+      "responsibility": "Ion source, molecular ion vs fragment, isotope peaks, mass spectra retrieval, deconvolution and prediction.",
+      "inputs": [
+        "TaskRequest",
+        "Spectrum",
+        "CandidateSet",
+        "EvidenceSet"
+      ],
+      "outputs": [
+        "SpectralEvidence",
+        "CandidateSet"
+      ],
+      "tool_candidates": [
+        "massbank",
+        "mona",
+        "amdis",
+        "matchms",
+        "rassp",
+        "neims",
+        "spectus",
+        "molmass"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "structure",
+      "name": "化学结构智能体",
+      "responsibility": "Identity resolution; formula/exact mass search; enumerate/deduplicate candidates, preserve ions and radicals separately.",
+      "inputs": [
+        "TaskRequest",
+        "CandidateSet",
+        "SpectralEvidence",
+        "EvidenceSet"
+      ],
+      "outputs": [
+        "CandidateSet"
+      ],
+      "tool_candidates": [
+        "rdkit",
+        "pubchem",
+        "gdb13",
+        "gdb17",
+        "gdb20",
+        "vqm24",
+        "molmass"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "literature",
+      "name": "文献研究智能体",
+      "responsibility": "Search by material, substituent, conditions, method; extract measured facts and author hypotheses separately with DOI and figure/table anchors.",
+      "inputs": [
+        "TaskRequest",
+        "CandidateSet"
+      ],
+      "outputs": [
+        "EvidenceSet"
+      ],
+      "tool_candidates": [
+        "paper2agent",
+        "crossref",
+        "openalex",
+        "semantic-scholar"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "pyrolysis",
+      "name": "热解化学智能体",
+      "responsibility": "Predict/retrieve primary thermal decomposition and secondary products, distinguish conditions and material classes.",
+      "inputs": [
+        "TaskRequest",
+        "CandidateSet",
+        "EvidenceSet",
+        "SpectralEvidence"
+      ],
+      "outputs": [
+        "ReactionHypotheses",
+        "CandidateSet"
+      ],
+      "tool_candidates": [
+        "nist-pps",
+        "f-search",
+        "rmg",
+        "kinbot",
+        "automekin",
+        "rdkit"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "combustion",
+      "name": "气相燃烧化学智能体",
+      "responsibility": "Gas-phase oxidation and flame inhibition; species, reaction pathways and kinetic model suitability.",
+      "inputs": [
+        "TaskRequest",
+        "CandidateSet",
+        "EvidenceSet",
+        "ReactionHypotheses",
+        "SpectralEvidence"
+      ],
+      "outputs": [
+        "ReactionHypotheses",
+        "CandidateSet"
+      ],
+      "tool_candidates": [
+        "llnl",
+        "creck",
+        "cantera",
+        "rmg",
+        "atct"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "condensed",
+      "name": "凝聚相与成炭智能体",
+      "responsibility": "Solid/residue reactions, crosslinking, char evolution, complementary residue characterization.",
+      "inputs": [
+        "TaskRequest",
+        "CandidateSet",
+        "EvidenceSet",
+        "ReactionHypotheses",
+        "SpectralEvidence"
+      ],
+      "outputs": [
+        "ReactionHypotheses",
+        "CandidateSet"
+      ],
+      "tool_candidates": [
+        "rdkit",
+        "xtb",
+        "orca",
+        "lammps"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "ablation",
+      "name": "高温烧蚀智能体",
+      "responsibility": "Thermochemical decomposition, oxidation, material recession, heat/mass transfer; separate chemical hypotheses from transport.",
+      "inputs": [
+        "TaskRequest",
+        "EvidenceSet",
+        "ReactionHypotheses",
+        "SpectralEvidence"
+      ],
+      "outputs": [
+        "ReactionHypotheses",
+        "EvidenceSet"
+      ],
+      "tool_candidates": [
+        "cantera",
+        "lammps",
+        "cp2k"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "flame_retardancy",
+      "name": "阻燃机理智能体",
+      "responsibility": "Compare material/control, gas-phase/condensed-phase hypotheses, property and chemical evidence; don't infer mechanism from single product.",
+      "inputs": [
+        "TaskRequest",
+        "EvidenceSet",
+        "ReactionHypotheses",
+        "SpectralEvidence",
+        "CandidateSet"
+      ],
+      "outputs": [
+        "ReactionHypotheses",
+        "EvidenceSet"
+      ],
+      "tool_candidates": [],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "fusion",
+      "name": "综合证据智能体",
+      "responsibility": "Reconcile structures and spectra, compare alternatives, residuals and missing evidence; no calibrated probability without calibration.",
+      "inputs": [
+        "TaskRequest",
+        "EvidenceSet",
+        "ReactionHypotheses",
+        "SpectralEvidence",
+        "CandidateSet"
+      ],
+      "outputs": [
+        "EvidenceSet",
+        "CandidateSet",
+        "ReactionHypotheses"
+      ],
+      "tool_candidates": [
+        "rdkit",
+        "scipy",
+        "pymcr"
+      ],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "review",
+      "name": "独立科学审查智能体",
+      "responsibility": "Audit provenance, alternative explanations, limitations, condition mismatch and missing evidence; no unsupported identification.",
+      "inputs": [
+        "TaskRequest",
+        "EvidenceSet",
+        "ReactionHypotheses",
+        "SpectralEvidence",
+        "CandidateSet"
+      ],
+      "outputs": [
+        "ReviewReport"
+      ],
+      "tool_candidates": [],
+      "status": "role_defined_not_deployed"
+    }
+  ],
+  "routes": {
+    "ir_peak": [
+      [
+        "literature",
+        []
+      ],
+      [
+        "ir",
+        [
+          "literature"
+        ]
+      ]
+    ],
+    "ir_spectrum": [
+      [
+        "ir",
+        []
+      ],
+      [
+        "literature",
+        []
+      ],
+      [
+        "structure",
+        [
+          "ir",
+          "literature"
+        ]
+      ]
+    ],
+    "mass_peak": [
+      [
+        "structure",
+        []
+      ],
+      [
+        "ms",
+        [
+          "structure"
+        ]
+      ],
+      [
+        "literature",
+        []
+      ]
+    ],
+    "ms_spectrum": [
+      [
+        "ms",
+        []
+      ],
+      [
+        "literature",
+        []
+      ],
+      [
+        "structure",
+        [
+          "ms",
+          "literature"
+        ]
+      ]
+    ],
+    "structure_search": [
+      [
+        "structure",
+        []
+      ],
+      [
+        "literature",
+        []
+      ]
+    ],
+    "pyrolysis_products": [
+      [
+        "structure",
+        []
+      ],
+      [
+        "literature",
+        [
+          "structure"
+        ]
+      ],
+      [
+        "pyrolysis",
+        [
+          "structure",
+          "literature"
+        ]
+      ]
+    ],
+    "combustion_products": [
+      [
+        "structure",
+        []
+      ],
+      [
+        "literature",
+        [
+          "structure"
+        ]
+      ],
+      [
+        "pyrolysis",
+        [
+          "structure",
+          "literature"
+        ]
+      ],
+      [
+        "combustion",
+        [
+          "pyrolysis",
+          "literature"
+        ]
+      ]
+    ],
+    "condensed_phase": [
+      [
+        "structure",
+        []
+      ],
+      [
+        "literature",
+        [
+          "structure"
+        ]
+      ],
+      [
+        "pyrolysis",
+        [
+          "structure",
+          "literature"
+        ]
+      ],
+      [
+        "condensed",
+        [
+          "pyrolysis",
+          "literature"
+        ]
+      ]
+    ],
+    "flame_retardant_mechanism": [
+      [
+        "structure",
+        []
+      ],
+      [
+        "literature",
+        [
+          "structure"
+        ]
+      ],
+      [
+        "pyrolysis",
+        [
+          "structure",
+          "literature"
+        ]
+      ],
+      [
+        "combustion",
+        [
+          "pyrolysis",
+          "literature"
+        ]
+      ],
+      [
+        "condensed",
+        [
+          "pyrolysis",
+          "literature"
+        ]
+      ],
+      [
+        "flame_retardancy",
+        [
+          "combustion",
+          "condensed",
+          "literature"
+        ]
+      ]
+    ],
+    "ablation": [
+      [
+        "literature",
+        []
+      ],
+      [
+        "structure",
+        []
+      ],
+      [
+        "pyrolysis",
+        [
+          "structure",
+          "literature"
+        ]
+      ],
+      [
+        "combustion",
+        [
+          "pyrolysis",
+          "literature"
+        ]
+      ],
+      [
+        "condensed",
+        [
+          "pyrolysis",
+          "literature"
+        ]
+      ],
+      [
+        "ablation",
+        [
+          "combustion",
+          "condensed",
+          "literature"
+        ]
+      ]
+    ],
+    "multimodal_spectra": [
+      [
+        "ir",
+        []
+      ],
+      [
+        "ms",
+        []
+      ],
+      [
+        "literature",
+        []
+      ],
+      [
+        "structure",
+        [
+          "ir",
+          "ms",
+          "literature"
+        ]
+      ]
+    ],
+    "open_research": [
+      [
+        "literature",
+        []
+      ]
+    ]
+  }
+}
