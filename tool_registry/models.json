@@ -49,8 +49,8 @@
       "capabilities": [
         "T05"
       ],
-      "source_url": null,
-      "paper_doi": null,
+      "source_url": "https://github.com/hcji/DeepEI",
+      "paper_doi": "10.1021/acs.analchem.0c01450",
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
@@ -58,9 +58,10 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "fingerprint prediction"
+      "known_limitations": "Official README explicitly states data and pretrained models are not included because trained on NIST. Train on licensed open EI data or use alternative; source only.",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "fastei",
@@ -149,18 +150,19 @@
       "capabilities": [
         "T06"
       ],
-      "source_url": null,
-      "paper_doi": null,
+      "source_url": "https://github.com/brain-research/deep-molecular-massspec",
+      "paper_doi": "10.1021/acscentsci.9b00085",
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
-      "license": null,
+      "license": "Apache-2.0 (source code only)",
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "verify weights and supported elements"
+      "known_limitations": "Archived 2026-04-19. Legacy environment and checkpoint terms need verification.",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "cfm-ei",
@@ -169,7 +171,7 @@
       "capabilities": [
         "T06"
       ],
-      "source_url": null,
+      "source_url": "https://cfmid.wishartlab.com/data",
       "paper_doi": null,
       "citation_count": null,
       "citation_source": null,
@@ -178,9 +180,10 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "distinguish EI and ESI model"
+      "known_limitations": "2016 EI model and trained models listed separately from ESI; legacy CLI/model permissions pending. Do not assume current ESI API is EI.",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "ibm-ir",
@@ -241,6 +244,23 @@
       "status": "discovered",
       "test_case": null,
       "known_limitations": "phase-dependent; verify weights"
+    },
+    {
+      "id": "icicle",
+      "name": "ICICLE fragment-grounded EI prediction",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T06",
+        "T04"
+      ],
+      "source_url": "https://github.com/coleygroup/icicle",
+      "paper_doi": "10.1021/acs.analchem.6c06136",
+      "published_online": "2026-10-30",
+      "status": "source_verified",
+      "model_weights": "https://huggingface.co/CRG-MIT/ICICLE",
+      "license": "Code and checkpoints separate; checkpoint distribution limited to valid NIST23 license holders, gated access",
+      "known_limitations": "70 eV; paper uses NIST spectra. Cannot distribute weights to unlicensed users; do not automate gated download. Skeletal rearrangements not enumerated; cross-instrument validation absent.",
+      "audit_date": "2026-12-07"
     }
   ]
 }
