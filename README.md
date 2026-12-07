@@ -14,13 +14,17 @@
 
 ## 项目状态
 
-2026-12-07：架构 V1.0 已建立，工具注册表含 134 条资源记录（含子库/别名，非 134 个独立算法）。两轮 GitHub Actions 已完成，合成混合谱基线及 5 项接口探针通过；真实谱库整库筛查和模型部署仍在推进。详见 [实际运行产物审查](operations/ACTIONS-REVIEW-2026-12-07.md) 与 [STATE.json](operations/STATE.json)。
+2026-12-07：架构 V2.1 增加开放任务规划、九类专业角色和独立全局科学研判；工具注册表含 170 条候选资源记录（含子库及别名）。结构化规划器和回归用例已提交；LLM 意图识别、专业执行器、科学研判运行时尚待接通。详见 [实际运行产物审查](operations/ACTIONS-REVIEW-2026-12-07.md) 与 [STATE.json](operations/STATE.json)。
 
 ## 项目入口
 
 - [AGENTS.md](AGENTS.md)：项目执行规则
 - [系统架构](architecture/SYSTEM-ARCHITECTURE.md)
 - [分析流程](architecture/ANALYSIS-WORKFLOW.md)
+- [开放任务编排](architecture/TASK-ORCHESTRATION.md)
+- [综合科学研判](architecture/SCIENTIFIC-ASSESSMENT.md)
+- [专业角色注册](agents/registry.json)
+- [本地下载清单](resources/DOWNLOAD-MANIFEST.json)
 - [工具集成与准入](architecture/TOOL-INTEGRATION.md)
 - [调研与来源索引](research/SOURCES.md)
 - [实施路线](ROADMAP.md)
