@@ -141,7 +141,15 @@
       "execution": "local",
       "direct_file_url": null,
       "downloaded": false,
-      "verification": "Official catalog verified 19,735 GC-MS records, JSON/MSP formats. Real sample MSP metadata examined; no bulk conversion. See LOCAL-INTEGRATION.md."
+      "verification": "Official catalog verified 19,735 GC-MS records, JSON/MSP formats. Real sample MSP metadata examined; no bulk conversion. See LOCAL-INTEGRATION.md.",
+      "rights_review": {
+        "date": "2026-12-07",
+        "sources": [
+          "https://pubchem.ncbi.nlm.nih.gov/source/MassBank%20of%20North%20America%20%28MoNA%29",
+          "https://mona.fiehnlab.ucdavis.edu/documentation/license"
+        ],
+        "status": "PubChem source profile reports CC BY 4.0; primary license text not readable in review; existing record-level restrictions remain unresolved. Do not override source-specific rights or authorize public redistribution."
+      }
     },
     {
       "id": "mona-hmdb",
@@ -155,7 +163,15 @@
       "execution": "local",
       "direct_file_url": null,
       "downloaded": false,
-      "verification": "landing/index recorded; confirm exact file and current license before download"
+      "verification": "landing/index recorded; confirm exact file and current license before download",
+      "rights_review": {
+        "date": "2026-12-07",
+        "sources": [
+          "https://pubchem.ncbi.nlm.nih.gov/source/MassBank%20of%20North%20America%20%28MoNA%29",
+          "https://mona.fiehnlab.ucdavis.edu/documentation/license"
+        ],
+        "status": "PubChem source profile reports CC BY 4.0; primary license text not readable in review; existing record-level restrictions remain unresolved. Do not override source-specific rights or authorize public redistribution."
+      }
     },
     {
       "id": "mona-volatile",
@@ -179,12 +195,21 @@
       "filename": null,
       "reported_size": "16.9 MB",
       "md5": null,
-      "terms": "Research access; redistribution rights restricted; XML adapter pending",
+      "terms": "HMDB 5.0 paper reports CC BY-NC 4.0; current HMDB site requires explicit permission for commercial use/redistribution. Preserve citations and record-level third-party provenance. No public data upload.",
       "execution": "local",
       "direct_file_url": null,
       "downloaded": false,
       "verification": "Official downloads list experimental GC-MS XML separately from 872 MB predicted GC-MS XML. Runner returned HTTP 403 (run 47826721752); actual file and license not verified. Local acquisition after review.",
-      "release_date": "2023-07-01"
+      "release_date": "2023-07-01",
+      "rights_review": {
+        "date": "2026-12-07",
+        "sources": [
+          "https://doi.org/10.1093/nar/gkab1062",
+          "https://hmdb.ca/about",
+          "https://www.hmdb.ca/citing"
+        ],
+        "status": "database-level terms documented; individual file rights and access not verified"
+      }
     },
     {
       "id": "golm",
@@ -194,11 +219,21 @@
       "filename": null,
       "reported_size": null,
       "md5": null,
-      "terms": "Confirm download availability, derivatization and terms",
+      "terms": "Historical catalog describes academic non-commercial use with notices retained; commercial download requires agreement. Current primary terms not retrievable in this review; no redistribution clearance.",
       "execution": "local",
       "direct_file_url": null,
       "downloaded": false,
-      "verification": "landing/index recorded; confirm exact file and current license before download"
+      "verification": "landing/index recorded; confirm exact file and current license before download",
+      "rights_review": {
+        "date": "2026-12-07",
+        "sources": [
+          "https://gmd.mpimp-golm.mpg.de/termsconditions.aspx",
+          "https://www.re3data.org/repository/r3d100011046",
+          "https://old.datahub.io/@global/gmd/",
+          "https://doi.org/10.1093/bioinformatics/bti236"
+        ],
+        "status": "secondary/historical evidence only; current primary terms inaccessible"
+      }
     },
     {
       "id": "gcms-id",
