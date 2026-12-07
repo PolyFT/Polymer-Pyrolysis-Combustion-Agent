@@ -19,7 +19,7 @@ def build_plan(request, registry=None):
     if not isinstance(branches, list) or not branches:
         raise ValueError("one or more explicit intent branches required")
     nodes, branch_outputs, seen = [], [], set()
-    completed_branches = set()
+    completed_branches = {}
     def add(node_id, role, deps, context):
         if role not in roles:
             raise ValueError("unknown role: " + role)
@@ -36,9 +36,9 @@ def build_plan(request, registry=None):
             raise ValueError("unique branch_id without colon required")
         seen.add(bid)
         upstream = branch.get("depends_on_branches",[])
-        if not isinstance(upstream,list) or len(upstream)!=len(set(upstream)) or not set(upstream)<=completed_branches:
+        if not isinstance(upstream,list) or len(upstream)!=len(set(upstream)) or not set(upstream)<=set(completed_branches):
             raise ValueError("branch dependencies must refer to earlier, distinct branches")
-        upstream_nodes = [b+":fusion" for b in upstream]
+        upstream_nodes = [node for b in upstream for node in completed_branches[b]]
         if intent not in cfg["routes"]:
             raise ValueError("unknown intent: " + str(intent))
         context = dict(branch.get("context",{}))
@@ -56,14 +56,16 @@ def build_plan(request, registry=None):
             node_id=bid+":"+role
             add(node_id,role,[bid+":"+d for d in deps] + (upstream_nodes if not deps else []),context)
             branch_nodes.append(node_id)
-        fusion_id=bid+":fusion"
-        add(fusion_id,"fusion",branch_nodes,context)
-        branch_outputs.append(fusion_id)
-        completed_branches.add(bid)
+        # Pass evidence directly; no additional model call just to merge a branch.
+        branch_outputs.extend(branch_nodes)
+        completed_branches[bid]=branch_nodes
     global_context={"branch_ids":sorted(seen),"original_question":request["question"]}
     add("assessment","assessment",branch_outputs,global_context)
+    simple = len(branches)==1 and branches[0]["intent"] in {"ir_peak","mass_peak","structure_search"}
     add("review","review",["assessment",*branch_outputs],global_context)
+    nodes[-1]["execution_mode"]="checklist_or_escalate" if simple else "independent_reasoning"
     add("answer","chief",["assessment","review"],global_context)
+    nodes[-1]["execution_mode"]="render_reviewed_assessment"
     nodes[-1]["execution_guard"]="Require assessment and review; follow-up or revision returns control to chief before final answer."
     return {"version":cfg["version"],"request_id":request["request_id"],
             "question":request["question"],"request":request,"nodes":nodes,
