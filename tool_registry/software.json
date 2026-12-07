@@ -35,13 +35,16 @@
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
-      "license": null,
+      "license": "BSD",
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
-      "test_case": null,
-      "known_limitations": "joint fitting; identifiability"
+      "status": "smoke_tested",
+      "test_case": "benchmarks/synthetic-smoke-2026-12-07.json",
+      "known_limitations": "joint fitting; identifiability",
+      "version_tested": "1.17.0",
+      "audit_url": "https://scipy.org/faq/",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "pymcr",
@@ -51,17 +54,19 @@
         "T03"
       ],
       "source_url": "https://github.com/usnistgov/pyMCR",
-      "paper_doi": null,
+      "paper_doi": "10.6028/jres.124.018",
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
-      "license": null,
+      "license": "NIST public-domain / permission notice; retain notice",
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "license_checked",
       "test_case": null,
-      "known_limitations": "validate mixed spectra"
+      "known_limitations": "validate mixed spectra",
+      "audit_url": "https://pages.nist.gov/pyMCR/",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "nmf",
@@ -303,9 +308,11 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "gas mixtures; check reference access"
+      "known_limitations": "Interactive distributed ZIP; license terms, programmatic interface, and runtime not yet verified",
+      "audit_url": "https://github.com/pnnl/SPECQUANT",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "hapi",
@@ -380,13 +387,16 @@
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
-      "license": null,
+      "license": "BSD",
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
-      "test_case": null,
-      "known_limitations": "radical and ionic representations"
+      "status": "smoke_tested",
+      "test_case": "benchmarks/synthetic-smoke-2026-12-07.json",
+      "known_limitations": "radical and ionic representations",
+      "version_tested": "2025.09.4",
+      "audit_url": "https://github.com/rdkit/rdkit",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "openbabel",
