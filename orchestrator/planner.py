@@ -1,0 +1,70 @@
+"""Structured-intent DAG compiler. No LLM or scientific tool execution."""
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "agents" / "registry.json"
+MASS_SEMANTICS = {"neutral_exact", "neutral_nominal", "ion_mz", "unknown"}
+
+
+def build_plan(request, registry=None):
+    cfg = registry if registry is not None else json.loads(REGISTRY.read_text(encoding="utf-8"))
+    roles = {r["id"]: r for r in cfg["roles"]}
+    if not isinstance(request, dict) or not isinstance(request.get("request_id"), str) or not request["request_id"].strip():
+        raise ValueError("request_id required")
+    if not isinstance(request.get("question"), str) or not request["question"].strip():
+        raise ValueError("original question required")
+    branches = request.get("branches")
+    if not isinstance(branches, list) or not branches:
+        raise ValueError("one or more explicit intent branches required")
+    nodes, branch_outputs, seen = [], [], set()
+    def add(node_id, role, deps, context):
+        if role not in roles:
+            raise ValueError("unknown role: " + role)
+        known = {n["node_id"] for n in nodes}
+        if node_id in known or not set(deps) <= known:
+            raise ValueError("duplicate node or invalid dependency: " + node_id)
+        nodes.append({"node_id":node_id,"role":role,"depends_on":deps,
+                      "input_types":roles[role]["inputs"],"output_types":roles[role]["outputs"],
+                      "context":context,"status":"planned"})
+    for branch in branches:
+        bid = branch.get("branch_id")
+        intent = branch.get("intent")
+        if not isinstance(bid,str) or not bid or ":" in bid or bid in seen:
+            raise ValueError("unique branch_id without colon required")
+        seen.add(bid)
+        if intent not in cfg["routes"]:
+            raise ValueError("unknown intent: " + str(intent))
+        context = dict(branch.get("context",{}))
+        if intent=="mass_peak":
+            semantic = context.get("mass_semantics","unknown")
+            if semantic not in MASS_SEMANTICS:
+                raise ValueError("invalid mass semantics")
+            context["mass_semantics"]=semantic
+            context["allow_hard_neutral_mass_filter"]=semantic in {"neutral_exact","neutral_nominal"}
+        context["intent"]=intent
+        context["branch_id"]=bid
+        # Distinct branches retain their own material, conditions, and artifacts.
+        branch_nodes=[]
+        for role, deps in cfg["routes"][intent]:
+            node_id=bid+":"+role
+            add(node_id,role,[bid+":"+d for d in deps],context)
+            branch_nodes.append(node_id)
+        fusion_id=bid+":fusion"
+        add(fusion_id,"fusion",branch_nodes,context)
+        branch_outputs.append(fusion_id)
+    add("review","review",branch_outputs,{"branch_ids":sorted(seen)})
+    return {"version":cfg["version"],"request_id":request["request_id"],
+            "question":request["question"],"request":request,"nodes":nodes,
+            "status":"planned_only","execution_performed":False,
+            "stop_conditions":["evidence_sufficient","budget_exhausted","critical_inputs_missing"],
+            "note":"Requires chief intent interpretation upstream and real role executors downstream."}
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("request",type=Path)
+    args=parser.parse_args()
+    print(json.dumps(build_plan(json.loads(args.request.read_text(encoding="utf-8"))),
+                     ensure_ascii=False,indent=2))
