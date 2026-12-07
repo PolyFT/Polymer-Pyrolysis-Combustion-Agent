@@ -3,13 +3,16 @@
   "architecture_version": "1.0",
   "updated": "2026-12-07",
   "visibility": "public",
-  "phase": "P0_P1_automated",
-  "status": "first_actions_run_completed",
+  "phase": "P0_P1_real_library",
+  "status": "massbank_real_record_and_release_census_passed",
   "candidate_counts": {
-    "initial": 63,
-    "expanded_resource_records": 69,
-    "total": 132,
-    "note": "resource records include aliases and subcollections; not 132 distinct algorithms"
+    "databases": 20,
+    "models": 13,
+    "software": 28,
+    "agents": 3,
+    "expanded_resource_records": 70,
+    "total": 134,
+    "note": "Includes aliases and subcollections, not unique algorithms."
   },
   "approved_tools": [],
   "running_jobs": [],
@@ -28,45 +31,80 @@
     "local explicit EI MassBank/MSP import and regression tests",
     "scheduled GitHub Actions workflow",
     "first Actions run: ten jobs succeeded; ten artifacts listed",
-    "persistent ChatGPT review task configured"
+    "persistent ChatGPT review task configured",
+    "two completed Actions runs inspected: 20 downloaded artifacts",
+    "MassBank 2026.11 249795019-byte archive checksum verified and fully scanned",
+    "first real reference parser verification: benzene EI 70 eV, 62 peaks",
+    "567 strict EI/MS1 records with 521 unique standard InChIKeys",
+    "fixed literature discovery to relevance-first and added read-only token to API audit",
+    "NEIMS/DeepEI/CFM-EI/ICICLE and free NIST PPS source and restrictions checked"
   ],
   "not_completed": [
-    "individual artifact review",
-    "complete license/source audit",
-    "bulk spectral data import and deduplication",
-    "model deployment",
-    "real experimental benchmark",
-    "local runner connection"
+    "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
+    "verify revised discovery and audit workflow outputs",
+    "record-level measured/predicted, derivative and energy review",
+    "deploy and benchmark prediction tools and IR libraries",
+    "independent real identification and mixed-spectrum validation",
+    "local environment setup"
   ],
   "next": [
-    "review first Actions artifacts and actual failed endpoints",
-    "integrate permitted MassBank/MoNA/Golm/HMDB experimental EI sources and report unique structure counts",
-    "test real reference spectra, unknown rejection and cross-modal fit",
-    "implement predicted-library adapter for GCMS-ID separately",
-    "verify open IR libraries and forward/inverse tools, queue specialized environments locally"
+    "prioritize actual MoNA GC-MS download and strict import, distinguish experimental vs computed spectra; investigate MSP metadata and JSON alternative",
+    "review Golm and HMDB download rights and format, count actual unique standard identities",
+    "cross-source full InChIKey and spectrum hash deduplication, verify low m/z and P/N/Si/B coverage",
+    "verify corrected Actions and strict-parser regression",
+    "add open gas-phase IR references, then compare existing forward/inverse models"
   ],
   "blockers": [
-    "commercial resources optional, not a prerequisite",
-    "record-level licenses and model weights require checking",
-    "no local execution environment or original experimental data connected"
+    "MassBank strict coverage 521 identities alone insufficient for requested thousands of standard compounds",
+    "MoNA/Golm/HMDB bulk acquisition and rights not yet verified",
+    "ICICLE checkpoints gated and restricted to valid NIST23 license holders; DeepEI weights not provided",
+    "no user-side experimental dataset or local environment connected"
   ],
   "smoke_tested_tools": [
     "scipy",
-    "rdkit"
+    "rdkit",
+    "pubchem",
+    "massbank-data (strict parser and full release census)"
   ],
-  "latest_benchmark": "benchmarks/synthetic-smoke-2026-12-07.json",
+  "latest_benchmark": "benchmarks/massbank-2026.11-census.json",
   "last_actions_run": {
-    "id": 47820437531,
+    "id": 47821411453,
+    "workflow": "MassBank EI-MS release census",
     "status": "completed",
     "conclusion": "success",
-    "jobs": 10,
-    "artifacts": 10,
-    "artifact_contents_reviewed": false
+    "artifacts": 1,
+    "artifact_contents_reviewed": true,
+    "evidence": "benchmarks/massbank-2026.11-census.json"
   },
-  "last_observed_queued_run": 47820608469,
   "automation": {
     "github_actions": "every 6 hours plus relevant pushes/manual",
     "chatgpt_review": "every 6 hours; active",
-    "local_execution": "pending user-side environment setup"
+    "local_execution": "pending user-side environment setup",
+    "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
+  },
+  "last_open_integration_review": {
+    "id": 47820608469,
+    "status": "completed",
+    "conclusion": "success",
+    "artifact_contents_reviewed": true,
+    "resources": 132,
+    "reachable": 87,
+    "missing_source": 21,
+    "unavailable": 24,
+    "candidate_dois": 357,
+    "queries_successful": 25,
+    "queries_total": 32,
+    "endpoint_probes_passed": 5,
+    "note": "Historical run; high-citation retrieval included irrelevant papers; revised workflow not yet reviewed."
+  },
+  "massbank_census": {
+    "release": "2026.11",
+    "all_records": 144947,
+    "strict_ei_ms1_records": 567,
+    "unique_standard_inchikeys": 521,
+    "explicit_70eV_records": 107,
+    "real_sample_parser_passed": true,
+    "measured_or_standard_status": "not independently verified for every record",
+    "evidence": "benchmarks/massbank-2026.11-census.json"
   }
 }
