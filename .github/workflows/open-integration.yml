@@ -14,7 +14,7 @@ on:
       - 'requirements-baseline.txt'
       - '.github/workflows/open-integration.yml'
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 */2 * * *'
 permissions:
   contents: read
 concurrency:
