@@ -1,0 +1,83 @@
+{
+  "note": "Planning examples only, no scientific analysis or measurements performed.",
+  "requests": [
+    {
+      "request_id": "ir-2200",
+      "question": "2200 cm−1 对应什么官能团？",
+      "branches": [
+        {
+          "branch_id": "ir",
+          "intent": "ir_peak",
+          "context": {
+            "wavenumber_cm1": 2200,
+            "phase": null
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "mass-80",
+      "question": "m/z 80 可能是什么？",
+      "branches": [
+        {
+          "branch_id": "ms",
+          "intent": "mass_peak",
+          "context": {
+            "value": 80,
+            "mass_semantics": "ion_mz",
+            "ion_source": null
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "dopo",
+      "question": "DOPO 热解会产生什么化合物？",
+      "branches": [
+        {
+          "branch_id": "chem",
+          "intent": "pyrolysis_products",
+          "context": {
+            "material": "DOPO",
+            "temperature": null,
+            "atmosphere": null
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "phosphate",
+      "question": "磷酸酯热分解产生什么？",
+      "branches": [
+        {
+          "branch_id": "chem",
+          "intent": "pyrolysis_products",
+          "context": {
+            "material_class": "phosphate ester",
+            "specific_structure": null
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "mixed",
+      "question": "联合分析 FTIR、MS 并提出阻燃机理",
+      "branches": [
+        {
+          "branch_id": "spectra",
+          "intent": "multimodal_spectra",
+          "context": {
+            "artifact_ids": []
+          }
+        },
+        {
+          "branch_id": "mechanism",
+          "intent": "flame_retardant_mechanism",
+          "context": {
+            "control_data": null
+          }
+        }
+      ]
+    }
+  ]
+}
