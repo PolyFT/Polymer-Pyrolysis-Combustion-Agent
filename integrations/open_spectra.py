@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 EI = re.compile(r"\b(?:EI|electron[ -]ioni[sz]ation|electron[ -]impact)\b",re.I)
-NON_EI = re.compile(r"\b(?:ESI|APCI|APPI|MALDI|chemical ionization|MS/MS|MS2|MS3)\b",re.I)
+NON_EI = re.compile(r"\b(?:ESI|APCI|APPI|MALDI|chemical ionization|MS/MS|MS[2-9][0-9]*|MSn)\b",re.I)
 
 
 def peaks(lines):
@@ -66,11 +66,37 @@ def msp(path):
     peak_lines=[]
     remaining=0
     def finish():
-        mode=" ".join(v for k,vs in fields.items() if k.lower().replace("_"," ") in {"ionization","ionization mode","ionization type","spectrum type","spectral type","instrument type","ms type"} for v in vs)
+        # MoNA MSP exports put key=value metadata in quoted Comments fields.
+        # Read exact keys only, never infer EI from GC, polarity, energy or arbitrary prose.
+        meta={}
+        for k,values in fields.items():
+            key=k.lower().replace("_"," ").strip()
+            meta.setdefault(key,[]).extend(values)
+            if key in {"comment","comments"}:
+                for value in values:
+                    pairs=re.findall(r'"([^"=]+)=([^"]*)"',value)
+                    if not pairs:
+                        single=re.fullmatch(r'\s*(Spectrum_type)\s*=\s*([^";]+)\s*',value,re.I)
+                        if single:
+                            pairs=[single.groups()]
+                    for name,val in pairs:
+                        meta.setdefault(name.lower().replace("_"," ").strip(),[]).append(val.strip())
+        mode=" ".join(v for k in ("ionization","ionization mode","ionization type","spectrum type","spectral type","instrument type","ms type","ms level") for v in meta.get(k,[]))
+        levels=[v.strip().lower().replace(" ","") for k in ("ms level","ms type") for v in meta.get(k,[])]
+        if any(v not in {"ms","ms1","1"} for v in levels):
+            return None
         p=peaks(peak_lines)
+        # Reject incomplete records rather than silently accepting a partial spectrum.
+        counts=meta.get("num peaks",[])+meta.get("numpeaks",[])
+        if len(counts)!=1 or not counts[0].isdigit() or int(counts[0])!=len(p):
+            return None
         if EI.search(mode) and not NON_EI.search(mode) and p:
-            return {"source":"MSP","record_id":(fields.get("Name") or fields.get("NAME") or ["unknown"])[0],"ionization":"EI","metadata":fields.copy(),"peaks":p,
-                    "reference_type":"unreviewed","license":fields.get("License",fields.get("LICENSE",[])),"source_file":path.name}
+            kinds={v.strip().lower() for v in meta.get("spectrum type",[])+meta.get("spectral type",[])}
+            experimental=bool(kinds & {"experimental ei spectrum","experimental"})
+            predicted=bool(kinds & {"predicted ei spectrum","predicted","in silico","in-silico","computed"})
+            ref="experimental_reported" if experimental and not predicted else "predicted_reported" if predicted and not experimental else "unreviewed"
+            return {"source":"MSP","record_id":(meta.get("accession") or meta.get("db#") or meta.get("name") or ["unknown"])[0],"ionization":"EI","metadata":fields.copy(),"normalized_metadata":meta,"peaks":p,
+                    "reference_type":ref,"license":meta.get("license",[]),"source_file":path.name}
     with path.open(encoding="utf-8",errors="replace") as file:
         for line in file:
             line=line.strip()

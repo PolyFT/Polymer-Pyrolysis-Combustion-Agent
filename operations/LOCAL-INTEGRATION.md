@@ -24,3 +24,6 @@
 - 如需生成本地逐条缓存，先创建 local_data 目录，在命令中加 `--local-output local_data/massbank-2026.11-ei.jsonl`。原始记录和逐条缓存禁止提交，保留 DOI、原文件校验值及结构身份。此步骤的筛查对象是明确 EI/MS1 的记录，并不意味着全部为独立标准品；许可、实验/预测来源须继续审查。
 - 将免费 NIST PPS（13 种聚合物、168 个热解产物，论文 DOI 10.1021/acs.est.5c18872）纳入 Q1 专项热解先验；Windows/R/AMDIS 本地验证。
 - ICICLE、NEIMS、CFM-EI 进入 Q4 但先审查权重许可；ICICLE 权重模型卡明确仅向 NIST23 合法许可证持有者分发，DeepEI 官方源码不提供预训练权重，均不作为默认无授权运行链路。ICICLE 的 87.3M 预测谱另行核查许可，不计入实测库。
+
+## MoNA MSP 元数据审查（2026-12-07）
+公开样本 [GCMS000029](https://mona.fiehnlab.ucdavis.edu/spectra/display/GCMS000029) 的 comments 含明确实验 EI 标签；[matchms 的 MoNA MSP 测试文件](https://github.com/matchms/matchms/blob/master/tests/testdata/MoNA-export-GC-MS-first10.msp)（blob ae465de850d07bed9c33f6fdf2b5971d15f63ee6）将电离方式、MS 级别、记录 ID、许可写入带引号的 Comments 键值对。部分记录为 CC BY-NC-SA，不能假定所有 MoNA 数据均可自由再分发。仅查看元数据和文件格式，未将第三方谱图写入仓库。MSP 适配器现识别限定字段并排除矛盾 MS 级别、峰数不全的记录；experimental_reported/predicted_reported/unreviewed 是来源标签而非标准物质认证。实际全库导入、分组统计、衍生化和跨库去重待完成。Golm 样本中的 METB InChIKey 为母体身份而不一定是实际检测的 TMS 衍生物，不能直接将其用作去重键。

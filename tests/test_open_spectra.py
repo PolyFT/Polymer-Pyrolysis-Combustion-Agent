@@ -35,4 +35,27 @@ class TestOpenSpectra(unittest.TestCase):
             self.assertEqual(len(rows),1)
             self.assertEqual(rows[0]["record_id"],"A")
             self.assertEqual(rows[0]["peaks"],[[31.,100.],[45.,40.]])
+    def test_mona_quoted_comments_and_reference_class(self):
+        # Synthetic peak data, metadata layout observed in public MoNA MSP exports.
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"sample.msp"
+            def record(name,comment,extra=""):
+                return f'Name: {name}\nComments: {comment}\n{extra}Num Peaks: 2\n31 100; 45 40\n\n'
+            p.write_text(
+                record("A",'"accession=TEST-A" "instrument type=EI-B" "ms level=MS1" "license=CC BY-NC-SA" "ionization mode=positive"')+
+                record("B","Spectrum_type=Experimental EI spectrum")+
+                record("C",'"Spectrum_type=Predicted EI spectrum"')+
+                record("D",'"instrument type=EI-B" "ms level=MS4"')+
+                record("E","EI was considered but not established","Instrument Type: GC-MS\n")+
+                record("F",'"Spectrum_type=Experimental EI spectrum" "Spectrum_type=Predicted EI spectrum"')+
+                record("G",'"instrument type=EI-B" "ms level=MS1"',"Ionization: ESI\n"))
+            rows=list(msp(p))
+            self.assertEqual([r["record_id"] for r in rows],["TEST-A","B","C","F"])
+            self.assertEqual([r["reference_type"] for r in rows],["unreviewed","experimental_reported","predicted_reported","unreviewed"])
+            self.assertEqual(rows[0]["license"],["CC BY-NC-SA"])
+    def test_msp_declared_peak_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"sample.msp"
+            p.write_text("Name: A\nIonization: EI\nNum Peaks: 2\n31 100\n")
+            self.assertEqual(list(msp(p)),[])
 if __name__=="__main__": unittest.main()

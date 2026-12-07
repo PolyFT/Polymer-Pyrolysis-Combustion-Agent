@@ -51,7 +51,9 @@
     "V2.2 top-level control and Karpathy-inspired simplicity policy",
     "default branch fusion nodes removed; direct evidence dependencies",
     "simple peak/structure routes shortened; review mode specified",
-    "deterministic control and regression tests committed"
+    "deterministic control and regression tests committed",
+    "V2.2 16 CI regression tests passed (run 47826721752)",
+    "MoNA real MSP metadata and official spectrum metadata reviewed; strict adapter changes committed, tests pending"
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -65,11 +67,12 @@
     "exact asset URLs/checksums for resources with unknown fields",
     "live natural-language intent interpreter and role execution adapters",
     "global evidence assessment runtime, follow-up/review feedback guard and scientific validation",
-    "verify updated planner tests in CI",
-    "V2.2 planner/control CI verification and runtime wiring",
-    "actual latency/token/cost comparisons"
+    "actual latency/token/cost comparisons",
+    "V2.2 runtime wiring",
+    "MoNA revised adapter CI and real sample execution"
   ],
   "next": [
+    "verify revised MSP parser regression and run real MoNA sample locally; keep experimental/predicted/unreviewed separate",
     "Verify licensing/frozen IDs and holdout of a small existing publicly released civilian dataset.",
     "Connect and test shortest measured-reference → normalized query → evidence-backed answer/abstain route; report same-condition baselines.",
     "connect existing tools to shortest real end-to-end cases; avoid further speculative architecture expansion",
@@ -107,7 +110,7 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "automation": {
-    "github_actions": "every 6 hours plus relevant pushes/manual",
+    "github_actions": "every 2 hours plus relevant pushes/manual (cron verified; schedule invocation not yet verified)",
     "chatgpt_review": "every 6 hours; active",
     "local_execution": "pending user-side environment setup",
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
@@ -138,10 +141,13 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "last_revised_open_integration": {
-    "id": 47821551137,
+    "id": 47826721752,
     "status": "completed",
     "conclusion": "success",
-    "artifact_contents_reviewed": false
+    "jobs_passed": 10,
+    "regression_tests_passed": 16,
+    "artifact_contents_reviewed": false,
+    "note": "Regression job logs inspected; artifact contents not inspected in this round."
   },
   "download_manifest": "resources/DOWNLOAD-MANIFEST.json",
   "discovery_topics": 32,
@@ -151,7 +157,7 @@
     "planner": "orchestrator/planner.py",
     "tests": "tests/test_task_planner.py",
     "runtime_status": "not_deployed",
-    "ci_status": "pending_verification",
+    "ci_status": "16 regression tests passed at run 47826721752; runtime not deployed",
     "control": "orchestrator/control.py",
     "control_tests": "tests/test_control.py",
     "top_level": "architecture/TOP-LEVEL-CONTROL.md",
@@ -180,5 +186,14 @@
     "source_census_not_accuracy": true,
     "synthetic_smoke_not_real_validation": true,
     "next": "Freeze one already-available licensed civilian GC-MS held-out microbenchmark and an open same-phase IR check; verify end-to-end chain and proper abstention before extending tools or drafting."
+  },
+  "latest_resource_audit": {
+    "date": "2026-12-07",
+    "mona_gcms_reported_records": 19735,
+    "mona_hmdb_reported_records": 7415,
+    "hmdb_experimental_xml_mb": 16.9,
+    "hmdb_release": "2023-07-01",
+    "actual_bulk_imported": false,
+    "notes": "MoNA quoted comment metadata verified in public source fixture, Golm parent vs derivatized identity concern; no third-party spectra committed"
   }
 }

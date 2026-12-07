@@ -76,14 +76,19 @@
         "T01"
       ],
       "source_url": "https://mona.fiehnlab.ucdavis.edu/downloads/",
-      "known_limitations": "Official downloads and JSON endpoint verified; GC subset is not automatically EI or unique compounds. MSP parser still requires explicit metadata; actual bulk conversion pending.",
+      "known_limitations": "Official downloads list 19,735 GC-MS records (not unique or necessarily EI). Real MoNA MSP sample metadata inspected: quoted instrument type=EI-B, ms level=MS1 and license fields; public GCMS000029 metadata has Spectrum_type=Experimental EI spectrum. Adapter updated for these layouts; bulk and runtime validation pending. Experimental labels are reported, not independently verified.",
       "status": "source_verified",
       "license": null,
       "paper_doi": null,
       "model_weights": null,
       "verification": "pending",
       "deployment_target": "auto_or_local",
-      "audit_date": "2026-12-07"
+      "audit_date": "2026-12-07",
+      "metadata_evidence": [
+        "https://mona.fiehnlab.ucdavis.edu/spectra/display/GCMS000029",
+        "https://github.com/matchms/matchms/blob/master/tests/testdata/MoNA-export-GC-MS-first10.msp"
+      ],
+      "interface_status": "adapter_updated_pending_tests"
     },
     {
       "id": "massbank-similarity",
