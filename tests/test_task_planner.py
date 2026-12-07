@@ -33,6 +33,14 @@ class PlannerTest(unittest.TestCase):
         self.assertEqual(n["a:ms"]["depends_on"],[])
         self.assertEqual(n["review"]["depends_on"],["a:fusion","b:fusion"])
         self.assertEqual(n["b:structure"]["context"]["material"],"DOPO")
+    def test_cross_branch_evidence_flow(self):
+        second=branch("flame_retardant_mechanism","b")
+        second["depends_on_branches"]=["a"]
+        p=plan(branch("multimodal_spectra","a"),second)
+        n={x["node_id"]:x for x in p["nodes"]}
+        self.assertIn("a:fusion",n["b:structure"]["depends_on"])
+        with self.assertRaises(ValueError): plan(second,branch("multimodal_spectra","a"))
+
     def test_invalid(self):
         for branches in [(branch("unrecognized"),),(branch("ir_peak"),branch("mass_peak")),(branch("mass_peak",mass_semantics="bad"),)]:
             with self.assertRaises(ValueError): plan(*branches)
