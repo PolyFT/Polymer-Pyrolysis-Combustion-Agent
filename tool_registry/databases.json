@@ -51,7 +51,7 @@
         "T07"
       ],
       "source_url": "https://chemdata.nist.gov/dokuwiki/doku.php?id=chemdata:polymersearch",
-      "paper_doi": null,
+      "paper_doi": "10.1021/acs.est.5c18872",
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
@@ -59,9 +59,11 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "Py-GC/MS; verify version and interface"
+      "known_limitations": "Free standalone R Shiny / AMDIS Windows ZIP (250 MB), 168 pyrolyzates from 13 polymers reported in 2026 paper; not the commercial general library. Programmatic data extraction and bundle license review pending.",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374098/",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "mona",
@@ -70,7 +72,7 @@
       "capabilities": [
         "T01"
       ],
-      "source_url": "https://massbank.us/",
+      "source_url": "https://mona.fiehnlab.ucdavis.edu/",
       "paper_doi": null,
       "citation_count": null,
       "citation_source": null,
@@ -79,9 +81,10 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "filter by ionization"
+      "known_limitations": "MoNA API sample responded HTTP 200; not an EI validation. Subsets overlap; license and experimental status per record.",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "massbank",
@@ -99,9 +102,10 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "filter by ionization and license"
+      "known_limitations": "Official releases on Zenodo; MassBank 2026.11 CC BY 4.0 release confirmed, per-record metadata retained; census pending.",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "wiley",
@@ -192,7 +196,7 @@
       "capabilities": [
         "T01"
       ],
-      "source_url": null,
+      "source_url": "https://www.pnnl.gov/publications/gas-phase-database-quantitative-infrared-spectroscopy",
       "paper_doi": null,
       "citation_count": null,
       "citation_source": null,
@@ -201,9 +205,10 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "check access and conditions"
+      "known_limitations": "2004 quantitative gas-phase library paper verified; actual file access/license unresolved.",
+      "audit_date": "2026-12-07"
     },
     {
       "id": "hitran",
@@ -343,9 +348,9 @@
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
-      "status": "source_verified",
-      "test_case": null,
-      "known_limitations": "PUG REST max 5 requests/s, dynamic throttling; source-level reuse terms; live API not tested",
+      "status": "smoke_tested",
+      "test_case": "operations/ACTIONS-REVIEW-2026-12-07.md",
+      "known_limitations": "PUG REST ethanol formula confirmed in two Actions runs; other properties and scale not tested.",
       "audit_url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest-tutorial",
       "audit_date": "2026-12-07"
     },
