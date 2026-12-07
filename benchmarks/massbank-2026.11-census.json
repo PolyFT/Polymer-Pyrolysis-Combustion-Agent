@@ -1,0 +1,53 @@
+{
+  "source_workflow_run": 47821411453,
+  "source_artifact": 16060436376,
+  "reviewed_date": "2026-12-07",
+  "sample": {
+    "status": "real_record_parser_passed",
+    "record_id": "MSBNK-Empa_Air_Pollution-EAP__BENZENE",
+    "peak_count": 62,
+    "base_peak_mz": 78.04651,
+    "sha256": "21a5bf748d08c74f393e219e94be9ed56994011aba77c967a02e8f5d043db479",
+    "source_url": "https://raw.githubusercontent.com/MassBank/MassBank-data/2026.11/Empa_Air_Pollution/MSBNK-Empa_Air_Pollution-EAP__BENZENE.txt",
+    "record_license": [
+      "CC BY"
+    ],
+    "note": "One measured reference parser test, not independent identification accuracy."
+  },
+  "census": {
+    "status": "census_completed",
+    "doi": "10.5281/zenodo.24082491",
+    "release": "2026.11",
+    "archive_md5": "d82fe03140b1d86f1cddf59577ef5bad",
+    "stats": {
+      "text_entries": 144947,
+      "record_entries": 144947,
+      "parsed_explicit_EI_MS1": 567,
+      "valid_EI_MS1_records": 567,
+      "records_with_standard_identity": 567,
+      "explicit_70_eV_records": 107,
+      "min_reported_peak_mz_le_15": 6
+    },
+    "unique_standard_inchikeys": 521,
+    "record_license_counts": {
+      "CC BY": 555,
+      "CC BY-SA": 12
+    },
+    "formula_element_record_counts": {
+      "Cl": 115,
+      "H": 535,
+      "C": 566,
+      "F": 119,
+      "Br": 41,
+      "O": 263,
+      "I": 2,
+      "S": 93,
+      "N": 94,
+      "Si": 97,
+      "P": 11,
+      "B": 2,
+      "Se": 1
+    },
+    "note": "Explicit EI/MS1 records, not all independently confirmed standards. Full InChIKey dedup only when standard InChI provided. Missing identities excluded, derivatives/measurement conditions not merged. Peak minima are not instrument acquisition limits."
+  }
+}
