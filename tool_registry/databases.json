@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "note": "Candidate inventory from project discussions; independent source/license/deployment verification pending. Null means unknown.",
+  "tools": [
+    {
+      "id": "nist-ei",
+      "name": "NIST EI-MS Library",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://www.nist.gov/srd/nist-standard-reference-database-1a",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "commercial; verify license and automation"
+    },
+    {
+      "id": "nist-webbook",
+      "name": "NIST Chemistry WebBook",
+      "modality": "MS/IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://webbook.nist.gov/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "check reuse terms and phase"
+    },
+    {
+      "id": "nist-pps",
+      "name": "NIST Polymer Pyrolysis Search",
+      "modality": "MS",
+      "capabilities": [
+        "T01",
+        "T07"
+      ],
+      "source_url": "https://chemdata.nist.gov/dokuwiki/doku.php?id=chemdata:polymersearch",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "Py-GC/MS; verify version and interface"
+    },
+    {
+      "id": "mona",
+      "name": "MoNA",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://massbank.us/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "filter by ionization"
+    },
+    {
+      "id": "massbank",
+      "name": "MassBank",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://massbank.eu/MassBank/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "filter by ionization and license"
+    },
+    {
+      "id": "wiley",
+      "name": "Wiley Registry",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "commercial"
+    },
+    {
+      "id": "f-search",
+      "name": "F-Search",
+      "modality": "MS",
+      "capabilities": [
+        "T01",
+        "T07"
+      ],
+      "source_url": "https://www.frontier-lab.com/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "commercial; pyrolysis"
+    },
+    {
+      "id": "gnps",
+      "name": "GNPS",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T01",
+        "T04"
+      ],
+      "source_url": "https://gnps.ucsd.edu/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "not default EI"
+    },
+    {
+      "id": "nist-quant-ir",
+      "name": "NIST Quantitative IR",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://webbook.nist.gov/chemistry/quant-ir/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "gas phase"
+    },
+    {
+      "id": "pnnl",
+      "name": "PNNL Gas-Phase IR",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "check access and conditions"
+    },
+    {
+      "id": "hitran",
+      "name": "HITRAN",
+      "modality": "IR",
+      "capabilities": [
+        "T01",
+        "T06"
+      ],
+      "source_url": "https://hitran.org/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "line parameters; temperature and pressure"
+    },
+    {
+      "id": "hitemp",
+      "name": "HITEMP",
+      "modality": "IR",
+      "capabilities": [
+        "T01",
+        "T06"
+      ],
+      "source_url": "https://hitran.org/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "high-temperature line parameters"
+    },
+    {
+      "id": "geisa",
+      "name": "GEISA",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "line parameters"
+    },
+    {
+      "id": "exomol",
+      "name": "ExoMol",
+      "modality": "IR",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://exomol.com/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "theoretical line lists"
+    },
+    {
+      "id": "sdbs",
+      "name": "SDBS",
+      "modality": "IR/MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://sdbs.db.aist.go.jp/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "phase and reuse"
+    },
+    {
+      "id": "spectrabase",
+      "name": "SpectraBase",
+      "modality": "IR/MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://spectrabase.com/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "check license"
+    },
+    {
+      "id": "pubchem",
+      "name": "PubChem",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "PUG REST; check rate limits"
+    },
+    {
+      "id": "llnl",
+      "name": "LLNL combustion mechanisms",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://combustion.llnl.gov/mechanisms",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify phosphorus species coverage"
+    },
+    {
+      "id": "creck",
+      "name": "CRECK Modeling",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify mechanism scope"
+    },
+    {
+      "id": "atct",
+      "name": "Active Thermochemical Tables",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "thermochemistry"
+    }
+  ]
+}
