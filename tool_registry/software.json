@@ -1,0 +1,575 @@
+{
+  "schema_version": "1.0",
+  "note": "Candidate inventory from project discussions; independent source/license/deployment verification pending. Null means unknown.",
+  "tools": [
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "modality": "general",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": "https://numpy.org/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "numerical arrays"
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy NNLS",
+      "modality": "MS/IR",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://scipy.org/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "joint fitting; identifiability"
+    },
+    {
+      "id": "pymcr",
+      "name": "pyMCR",
+      "modality": "MS/IR",
+      "capabilities": [
+        "T03"
+      ],
+      "source_url": "https://github.com/usnistgov/pyMCR",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "validate mixed spectra"
+    },
+    {
+      "id": "nmf",
+      "name": "scikit-learn NMF",
+      "modality": "MS/IR",
+      "capabilities": [
+        "T03"
+      ],
+      "source_url": "https://scikit-learn.org/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "non-unique solutions"
+    },
+    {
+      "id": "amdis",
+      "name": "AMDIS",
+      "modality": "GC-MS",
+      "capabilities": [
+        "T03"
+      ],
+      "source_url": "https://chemdata.nist.gov/dokuwiki/doku.php?id=chemdata:amdis",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "chromatographic separation required"
+    },
+    {
+      "id": "msdial",
+      "name": "MS-DIAL",
+      "modality": "GC-MS/MS",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify acquisition type"
+    },
+    {
+      "id": "matchms",
+      "name": "matchms",
+      "modality": "MS",
+      "capabilities": [
+        "T02",
+        "T04"
+      ],
+      "source_url": "https://github.com/matchms/matchms",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "MS/MS defaults need EI validation"
+    },
+    {
+      "id": "gcms-id",
+      "name": "GCMS-ID",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://www.gcms-id.ca/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "check API availability"
+    },
+    {
+      "id": "hybrid",
+      "name": "NIST Hybrid Search",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "check commercial interface"
+    },
+    {
+      "id": "pyteomics",
+      "name": "Pyteomics",
+      "modality": "MS",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "file format compatibility"
+    },
+    {
+      "id": "pyopenms",
+      "name": "pyOpenMS",
+      "modality": "MS",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify acquisition type"
+    },
+    {
+      "id": "proteowizard",
+      "name": "ProteoWizard",
+      "modality": "MS",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "vendor converter availability"
+    },
+    {
+      "id": "spectrochempy",
+      "name": "SpectroChemPy",
+      "modality": "IR",
+      "capabilities": [
+        "T02",
+        "T03"
+      ],
+      "source_url": "https://www.spectrochempy.fr/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "data format compatibility"
+    },
+    {
+      "id": "pybaselines",
+      "name": "pybaselines",
+      "modality": "MS/IR",
+      "capabilities": [
+        "T02"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "avoid baseline signal loss"
+    },
+    {
+      "id": "specquant",
+      "name": "SpecQuant",
+      "modality": "IR",
+      "capabilities": [
+        "T03",
+        "T04"
+      ],
+      "source_url": "https://github.com/pnnl/SpecQuant",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "gas mixtures; check reference access"
+    },
+    {
+      "id": "hapi",
+      "name": "HAPI",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/hitranonline/hapi",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "line-based spectra"
+    },
+    {
+      "id": "radis",
+      "name": "RADIS",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/radis/radis",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "actual optical cell conditions"
+    },
+    {
+      "id": "qcxms",
+      "name": "QCxMS",
+      "modality": "MS",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/qcxms/QCxMS",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "compute-intensive"
+    },
+    {
+      "id": "rdkit",
+      "name": "RDKit",
+      "modality": "structure",
+      "capabilities": [
+        "T09",
+        "T07"
+      ],
+      "source_url": "https://github.com/rdkit/rdkit",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "radical and ionic representations"
+    },
+    {
+      "id": "openbabel",
+      "name": "Open Babel",
+      "modality": "structure",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "structure conversion"
+    },
+    {
+      "id": "rmg",
+      "name": "RMG",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://rmg.mit.edu/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "check supported elements and phases"
+    },
+    {
+      "id": "cantera",
+      "name": "Cantera",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": "https://cantera.org/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "requires validated mechanism"
+    },
+    {
+      "id": "arkane",
+      "name": "Arkane",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "thermochemistry and kinetics"
+    },
+    {
+      "id": "kinbot",
+      "name": "KinBot",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "reaction path search"
+    },
+    {
+      "id": "automekin",
+      "name": "AutoMeKin",
+      "modality": "reaction",
+      "capabilities": [
+        "T07"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "reaction path search"
+    },
+    {
+      "id": "xtb",
+      "name": "xTB",
+      "modality": "IR/reaction",
+      "capabilities": [
+        "T06",
+        "T07"
+      ],
+      "source_url": "https://github.com/grimme-lab/xtb",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "method and element scope"
+    },
+    {
+      "id": "orca",
+      "name": "ORCA",
+      "modality": "IR/reaction",
+      "capabilities": [
+        "T06",
+        "T07"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "license and compute"
+    },
+    {
+      "id": "psi4",
+      "name": "Psi4",
+      "modality": "IR/reaction",
+      "capabilities": [
+        "T06",
+        "T07"
+      ],
+      "source_url": "https://psicode.org/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "compute"
+    }
+  ]
+}
