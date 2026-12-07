@@ -1,7 +1,7 @@
 {
-  "version": "2.1",
+  "version": "2.2",
   "status": "design_and_structured_routing_baseline",
-  "note": "Role specifications, not live model agents. Tool candidates are not verified callable. Chief Agent interprets natural language into one or more intent branches; the deterministic planner validates and builds DAGs from those intents. Global assessment precedes independent review and chief answer; feedback and execution are not implemented by the DAG compiler.",
+  "note": "Minimal default routes; nine domain roles are capabilities, not resident agents. Simple tasks use one domain role where possible; literature lookup may be a direct tool call. Assessment remains one global scientific synthesis; review is a checklist for simple cases and an independent reasoning pass for complex or disputed cases. No default branch-fusion model call.",
   "roles": [
     {
       "id": "chief",
@@ -23,7 +23,7 @@
     {
       "id": "ir",
       "name": "红外分析智能体",
-      "responsibility": "Single band/group assignments; gas/solid/liquid phase; full and mixed IR, reference retrieval, forward and inverse spectra.",
+      "responsibility": "Single band/group assignments; gas/solid/liquid phase; full and mixed IR, reference retrieval, forward and inverse spectra. For simple peak queries, retrieve relevant references directly; request literature specialist only when needed.",
       "inputs": [
         "TaskRequest",
         "Spectrum",
@@ -77,7 +77,7 @@
     {
       "id": "structure",
       "name": "化学结构智能体",
-      "responsibility": "Identity resolution; formula/exact mass search; enumerate/deduplicate candidates, preserve ions and radicals separately.",
+      "responsibility": "Identity resolution; formula/exact mass search; enumerate/deduplicate candidates, preserve ions and radicals separately. Use direct database lookup when enough; request literature specialist only when needed.",
       "inputs": [
         "TaskRequest",
         "CandidateSet",
@@ -230,7 +230,7 @@
     {
       "id": "fusion",
       "name": "分支证据融合智能体",
-      "responsibility": "Normalize and reconcile evidence within one task branch; preserve alternatives, condition mismatches and failed inputs for global assessment.",
+      "responsibility": "Normalize evidence in code when needed; not a separate default LLM invocation.",
       "inputs": [
         "TaskRequest",
         "EvidenceSet",
@@ -248,7 +248,7 @@
         "scipy",
         "pymcr"
       ],
-      "status": "role_defined_not_deployed"
+      "status": "legacy_optional_no_default_node"
     },
     {
       "id": "review",
@@ -271,7 +271,7 @@
     {
       "id": "assessment",
       "name": "综合科学研判智能体",
-      "responsibility": "Assess all branches against original request, evaluate evidence quality and independence, distinguish genuine conflicts from condition differences, rank only supported hypotheses, request discriminating follow-up tasks, and produce a unified assessment without cross-model score averaging.",
+      "responsibility": "Assess all branches against original request, evaluate evidence quality and independence, distinguish genuine conflicts from condition differences, rank only supported hypotheses, request discriminating follow-up tasks, and produce a unified assessment without cross-model score averaging. Be the only default scientific synthesis; chief renders the reviewed result without repeating scientific analysis.",
       "inputs": [
         "TaskRequest",
         "EvidenceSet",
@@ -294,14 +294,8 @@
   "routes": {
     "ir_peak": [
       [
-        "literature",
-        []
-      ],
-      [
         "ir",
-        [
-          "literature"
-        ]
+        []
       ]
     ],
     "ir_spectrum": [
@@ -331,10 +325,6 @@
         [
           "structure"
         ]
-      ],
-      [
-        "literature",
-        []
       ]
     ],
     "ms_spectrum": [
@@ -357,10 +347,6 @@
     "structure_search": [
       [
         "structure",
-        []
-      ],
-      [
-        "literature",
         []
       ]
     ],
