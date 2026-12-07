@@ -3,8 +3,8 @@
   "architecture_version": "1.0",
   "updated": "2026-12-07",
   "visibility": "public",
-  "phase": "initialization",
-  "status": "architecture_and_candidate_registry",
+  "phase": "P0_P1",
+  "status": "first_synthetic_baseline_passed",
   "candidate_counts": {
     "databases": 20,
     "models": 12,
@@ -21,24 +21,33 @@
     "roadmap",
     "source index",
     "candidate registry",
-    "private data exclusions"
+    "private data exclusions",
+    "five candidate source checks",
+    "SciPy NNLS and RDKit local synthetic smoke test",
+    "baseline code and reproducible environment pins"
   ],
   "not_completed": [
-    "independent source/citation audit",
-    "license audit",
-    "installation",
-    "tool adapters",
-    "benchmark execution",
-    "real experimental validation"
+    "remaining source/citation/license audit",
+    "real reference spectrum access and reuse checks",
+    "pyMCR/SpecQuant/PubChem live tests",
+    "autonomous orchestration",
+    "cross-modal joint fit",
+    "real experimental benchmark"
   ],
   "next": [
-    "audit P0 source/license/weights",
-    "select accessible reference spectra and benchmark samples",
-    "implement minimal adapters and joint fitting baseline"
+    "obtain permitted real gas-phase IR and EI reference spectra",
+    "test noisy and overlapping mixed spectra and unknown rejection",
+    "audit and test pyMCR/SpecQuant and forward/inverse models",
+    "implement real-data adapters and joint modality fitting"
   ],
   "blockers": [
-    "original experimental spectra not supplied for this task",
-    "commercial spectra and some model weights require license review",
-    "deployment not tested"
-  ]
+    "no original experimental spectra supplied",
+    "data and model license checks pending",
+    "no real-spectrum validation"
+  ],
+  "smoke_tested_tools": [
+    "scipy",
+    "rdkit"
+  ],
+  "latest_benchmark": "benchmarks/synthetic-smoke-2026-12-07.json"
 }
