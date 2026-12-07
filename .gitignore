@@ -1,0 +1,14 @@
+# Private data and credentials
+.env
+.env.*
+!.env.example
+private/
+local_data/
+experimental_data/
+raw_data/
+weights/
+*.key
+*.pem
+__pycache__/
+.venv/
+.ipynb_checkpoints/
