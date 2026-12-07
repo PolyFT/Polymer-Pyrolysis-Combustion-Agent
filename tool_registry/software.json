@@ -300,18 +300,18 @@
         "T04"
       ],
       "source_url": "https://github.com/pnnl/SpecQuant",
-      "paper_doi": null,
+      "paper_doi": "10.1177/00037028231169304",
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
-      "license": null,
+      "license": "MIT (repository LICENSE, software/documentation only; bundled dependencies and reference data not cleared)",
       "model_weights": null,
       "supported_elements": null,
       "dependencies": null,
       "status": "source_verified",
       "test_case": null,
-      "known_limitations": "Interactive distributed ZIP; license terms, programmatic interface, and runtime not yet verified",
-      "audit_url": "https://github.com/pnnl/SPECQUANT",
+      "known_limitations": "Interactive distributed ZIP; no programmatic interface or runtime verified. Public paper is not evidence of an openly licensed independent benchmark. No bundled assets inspected or executed.",
+      "audit_url": "https://github.com/pnnl/SpecQuant/blob/main/LICENSE",
       "audit_date": "2026-12-07"
     },
     {
