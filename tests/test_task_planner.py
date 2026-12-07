@@ -10,7 +10,7 @@ def branch(intent, bid="a", **context):
 class PlannerTest(unittest.TestCase):
     def test_ir_peak_lightweight(self):
         p=plan(branch("ir_peak",wavenumber_cm1=2200))
-        self.assertEqual([n["role"] for n in p["nodes"]],["ir","assessment","review","chief"]
+        self.assertEqual([n["role"] for n in p["nodes"]],["ir","assessment","review","chief"])
         self.assertEqual(p["nodes"][-2]["execution_mode"],"checklist_or_escalate")
         self.assertEqual(p["nodes"][-1]["execution_mode"],"render_reviewed_assessment")
         self.assertFalse(p["execution_performed"])
