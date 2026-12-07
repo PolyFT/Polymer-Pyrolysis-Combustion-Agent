@@ -4,15 +4,17 @@
   "updated": "2026-12-07",
   "visibility": "public",
   "phase": "P0_P1_real_library",
-  "status": "massbank_real_record_and_release_census_passed",
+  "status": "real_library_census_and_local_resource_manifest",
   "candidate_counts": {
     "databases": 20,
     "models": 13,
     "software": 28,
     "agents": 3,
     "expanded_resource_records": 70,
-    "total": 134,
-    "note": "Includes aliases and subcollections, not unique algorithms."
+    "total": 170,
+    "note": "Includes aliases and subcollections, not unique algorithms.",
+    "chemical_space": 26,
+    "interface_extensions": 10
   },
   "approved_tools": [],
   "running_jobs": [
@@ -48,7 +50,12 @@
     "first real reference parser verification: benzene EI 70 eV, 62 peaks",
     "567 strict EI/MS1 records with 521 unique standard InChIKeys",
     "fixed literature discovery to relevance-first and added read-only token to API audit",
-    "NEIMS/DeepEI/CFM-EI/ICICLE and free NIST PPS source and restrictions checked"
+    "NEIMS/DeepEI/CFM-EI/ICICLE and free NIST PPS source and restrictions checked",
+    "AGENTS v1.1 interoperability acceptance principle",
+    "32-topic scheduled literature discovery configuration",
+    "26 chemical space resource records",
+    "10 interface extension resource records",
+    "30-entry local download manifest and handoff"
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -56,9 +63,15 @@
     "record-level measured/predicted, derivative and energy review",
     "deploy and benchmark prediction tools and IR libraries",
     "independent real identification and mixed-spectrum validation",
-    "local environment setup"
+    "local environment setup",
+    "GDB actual sample import and indexed query",
+    "end-to-end forward model connection",
+    "exact asset URLs/checksums for resources with unknown fields"
   ],
   "next": [
+    "implement and verify GDB small-sample mass index and end-to-end reference/forward-spectrum matching",
+    "review expanded Actions discovery artifacts",
+    "complete local download link/filename/checksum fields as sources permit",
     "prioritize actual MoNA GC-MS download and strict import, distinguish experimental vs computed spectra; investigate MSP metadata and JSON alternative",
     "review Golm and HMDB download rights and format, count actual unique standard identities",
     "cross-source full InChIKey and spectrum hash deduplication, verify low m/z and P/N/Si/B coverage",
@@ -123,5 +136,7 @@
     "status": "completed",
     "conclusion": "success",
     "artifact_contents_reviewed": false
-  }
+  },
+  "download_manifest": "resources/DOWNLOAD-MANIFEST.json",
+  "discovery_topics": 32
 }
