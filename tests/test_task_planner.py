@@ -10,7 +10,9 @@ def branch(intent, bid="a", **context):
 class PlannerTest(unittest.TestCase):
     def test_ir_peak_lightweight(self):
         p=plan(branch("ir_peak",wavenumber_cm1=2200))
-        self.assertEqual([n["role"] for n in p["nodes"]],["literature","ir","fusion","assessment","review","chief"])
+        self.assertEqual([n["role"] for n in p["nodes"]],["ir","assessment","review","chief"]
+        self.assertEqual(p["nodes"][-2]["execution_mode"],"checklist_or_escalate")
+        self.assertEqual(p["nodes"][-1]["execution_mode"],"render_reviewed_assessment")
         self.assertFalse(p["execution_performed"])
     def test_mass_semantics(self):
         for mode, expected in [("ion_mz",False),("unknown",False),("neutral_nominal",True),("neutral_exact",True)]:
@@ -31,8 +33,9 @@ class PlannerTest(unittest.TestCase):
         n={x["node_id"]:x for x in p["nodes"]}
         self.assertEqual(n["a:ir"]["depends_on"],[])
         self.assertEqual(n["a:ms"]["depends_on"],[])
-        self.assertEqual(n["assessment"]["depends_on"],["a:fusion","b:fusion"])
-        self.assertEqual(n["review"]["depends_on"],["assessment","a:fusion","b:fusion"])
+        self.assertEqual(n["assessment"]["depends_on"],["a:ir","a:ms","a:literature","a:structure","b:structure","b:literature","b:pyrolysis"])
+        self.assertEqual(n["review"]["depends_on"],["assessment",*n["assessment"]["depends_on"]])
+        self.assertEqual(n["review"]["execution_mode"],"independent_reasoning")
         self.assertEqual(n["answer"]["depends_on"],["assessment","review"])
         self.assertEqual(n["answer"]["context"]["original_question"],p["question"])
         self.assertEqual(n["b:structure"]["context"]["material"],"DOPO")
@@ -41,7 +44,7 @@ class PlannerTest(unittest.TestCase):
         second["depends_on_branches"]=["a"]
         p=plan(branch("multimodal_spectra","a"),second)
         n={x["node_id"]:x for x in p["nodes"]}
-        self.assertIn("a:fusion",n["b:structure"]["depends_on"])
+        self.assertEqual(n["b:structure"]["depends_on"],["a:ir","a:ms","a:literature","a:structure"])
         with self.assertRaises(ValueError): plan(second,branch("multimodal_spectra","a"))
 
     def test_invalid(self):
@@ -59,5 +62,6 @@ class PlannerTest(unittest.TestCase):
             self.assertEqual(p["nodes"][-1]["role"],"chief")
             self.assertEqual(p["nodes"][-2]["role"],"review")
             self.assertEqual(p["nodes"][-3]["role"],"assessment")
+            self.assertNotIn("fusion",[n["role"] for n in p["nodes"]])
 
 if __name__=="__main__": unittest.main()
