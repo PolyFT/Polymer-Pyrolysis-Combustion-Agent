@@ -3,14 +3,13 @@
   "architecture_version": "1.0",
   "updated": "2026-12-07",
   "visibility": "public",
-  "phase": "P0_P1",
-  "status": "first_synthetic_baseline_passed",
+  "phase": "P0_P1_automated",
+  "status": "first_actions_run_completed",
   "candidate_counts": {
-    "databases": 20,
-    "models": 12,
-    "software": 28,
-    "agents": 3,
-    "total": 63
+    "initial": 63,
+    "expanded_resource_records": 69,
+    "total": 132,
+    "note": "resource records include aliases and subcollections; not 132 distinct algorithms"
   },
   "approved_tools": [],
   "running_jobs": [],
@@ -24,30 +23,50 @@
     "private data exclusions",
     "five candidate source checks",
     "SciPy NNLS and RDKit local synthetic smoke test",
-    "baseline code and reproducible environment pins"
+    "baseline code and reproducible environment pins",
+    "expanded open/free-access/local resource inventory",
+    "local explicit EI MassBank/MSP import and regression tests",
+    "scheduled GitHub Actions workflow",
+    "first Actions run: ten jobs succeeded; ten artifacts listed",
+    "persistent ChatGPT review task configured"
   ],
   "not_completed": [
-    "remaining source/citation/license audit",
-    "real reference spectrum access and reuse checks",
-    "pyMCR/SpecQuant/PubChem live tests",
-    "autonomous orchestration",
-    "cross-modal joint fit",
-    "real experimental benchmark"
+    "individual artifact review",
+    "complete license/source audit",
+    "bulk spectral data import and deduplication",
+    "model deployment",
+    "real experimental benchmark",
+    "local runner connection"
   ],
   "next": [
-    "obtain permitted real gas-phase IR and EI reference spectra",
-    "test noisy and overlapping mixed spectra and unknown rejection",
-    "audit and test pyMCR/SpecQuant and forward/inverse models",
-    "implement real-data adapters and joint modality fitting"
+    "review first Actions artifacts and actual failed endpoints",
+    "integrate permitted MassBank/MoNA/Golm/HMDB experimental EI sources and report unique structure counts",
+    "test real reference spectra, unknown rejection and cross-modal fit",
+    "implement predicted-library adapter for GCMS-ID separately",
+    "verify open IR libraries and forward/inverse tools, queue specialized environments locally"
   ],
   "blockers": [
-    "no original experimental spectra supplied",
-    "data and model license checks pending",
-    "no real-spectrum validation"
+    "commercial resources optional, not a prerequisite",
+    "record-level licenses and model weights require checking",
+    "no local execution environment or original experimental data connected"
   ],
   "smoke_tested_tools": [
     "scipy",
     "rdkit"
   ],
-  "latest_benchmark": "benchmarks/synthetic-smoke-2026-12-07.json"
+  "latest_benchmark": "benchmarks/synthetic-smoke-2026-12-07.json",
+  "last_actions_run": {
+    "id": 47820437531,
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": 10,
+    "artifacts": 10,
+    "artifact_contents_reviewed": false
+  },
+  "last_observed_queued_run": 47820608469,
+  "automation": {
+    "github_actions": "every 6 hours plus relevant pushes/manual",
+    "chatgpt_review": "every 6 hours; active",
+    "local_execution": "pending user-side environment setup"
+  }
 }
