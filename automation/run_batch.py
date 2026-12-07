@@ -15,18 +15,31 @@ OUT = ROOT / "run_reports"
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def fetch(url, limit=2_000_000):
     if urllib.parse.urlsplit(url).scheme != "https":
         raise ValueError("HTTPS required")
     req = urllib.request.Request(url, headers={"User-Agent":"PPCA-Agent/1.0 research-metadata", "Accept":"application/json, text/plain, text/html, */*"})
-    with urllib.request.urlopen(req, timeout=12) as response:
+    # Only attach read-only runner credentials to the exact GitHub API host. Never forward to redirects.
+    token=os.environ.get("PPCA_GITHUB_TOKEN")
+    if token and urllib.parse.urlsplit(url).hostname=="api.github.com":
+        req.add_header("Authorization","Bearer "+token)
+        opener=urllib.request.build_opener(NoRedirect()).open
+    else:
+        opener=urllib.request.urlopen
+    with opener(req, timeout=12) as response:
         if urllib.parse.urlsplit(response.geturl()).scheme != "https":
             raise ValueError("non-HTTPS redirect")
         return response.status, response.headers.get("Content-Type",""), response.read(limit)
 
 
 def failure(exc):
-    return {"status":"unavailable", "error_type":type(exc).__name__, "http_status":getattr(exc,"code",None)}
+    headers=getattr(exc,"headers",None)
+    return {"status":"unavailable", "error_type":type(exc).__name__, "http_status":getattr(exc,"code",None),"rate_limit_remaining":headers.get("X-RateLimit-Remaining") if headers else None,"retry_after":headers.get("Retry-After") if headers else None}
 
 
 def save(name, payload):
@@ -71,9 +84,9 @@ def discover(shard):
     rows = {}
     queries = []
     for topic in cfg["groups"][shard]:
-        # Retrieve both citation-ranked and recent work. Crossref counts are index-specific.
-        for sort, recent in [("is-referenced-by-count",False),("published",True)]:
-            params = {"query.bibliographic":topic,"rows":str(cfg["per_query"]),"sort":sort,"order":"desc","select":"DOI,title,published,is-referenced-by-count,container-title,URL"}
+        # Use relevance-first retrieval, not global citation/date ranking. Rank only within topical candidates.
+        for scope, recent in [("all_time",False),("recent",True)]:
+            params = {"query.title":topic,"rows":str(cfg["per_query"]),"select":"DOI,title,published,is-referenced-by-count,container-title,URL"}
             if recent:
                 params["filter"]="from-pub-date:"+str(TODAY.year-2)+"-01-01"
             try:
@@ -87,10 +100,15 @@ def discover(shard):
                         rows[doi] = {"doi":doi,"title":(item.get("title") or [""])[0],"published":item.get("published"),"journal":(item.get("container-title") or [""])[0],"citation_count":item.get("is-referenced-by-count"),"citation_source":"Crossref","citation_date":str(TODAY),"topics":[]}
                     if topic not in rows[doi]["topics"]:
                         rows[doi]["topics"].append(topic)
-                queries.append({"topic":topic,"sort":sort,"status":"ok","count":len(items)})
+                queries.append({"topic":topic,"scope":scope,"status":"ok","count":len(items)})
             except Exception as exc:
-                queries.append({"topic":topic,"sort":sort,**failure(exc)})
-    save(f"discover-{shard}",{"queries":queries,"records":list(rows.values()),"note":"Search candidates only; no relevance or full-text claims."})
+                queries.append({"topic":topic,"scope":scope,**failure(exc)})
+    # Broad title signal only; no final relevance claim. Keep unflagged records for manual review.
+    for row in rows.values():
+        title=row["title"].lower()
+        row["title_domain_signal"]=bool(re.search(r"mass spectr|electron.ionization|gc.ms|spectral|infrared|ftir|pyrolys|combustion|flame|chemical kinetics|reaction mechanism|chemical structure|molecular spectr|multivariate curve|chemistry",title))
+    ranked=sorted(rows.values(),key=lambda r:(r["title_domain_signal"],r.get("citation_count") or 0),reverse=True)
+    save(f"discover-{shard}",{"queries":queries,"records":ranked,"note":"Relevance-first candidate retrieval, citation ranking within results, title signal only. No full-text or final relevance claims."})
 
 
 def smoke_endpoints():
