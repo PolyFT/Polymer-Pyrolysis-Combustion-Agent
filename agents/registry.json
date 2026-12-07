@@ -1,14 +1,17 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "status": "design_and_structured_routing_baseline",
-  "note": "Role specifications, not live model agents. Tool candidates are not verified callable. Chief Agent interprets natural language into one or more intent branches; the deterministic planner validates and builds DAGs from those intents.",
+  "note": "Role specifications, not live model agents. Tool candidates are not verified callable. Chief Agent interprets natural language into one or more intent branches; the deterministic planner validates and builds DAGs from those intents. Global assessment precedes independent review and chief answer; feedback and execution are not implemented by the DAG compiler.",
   "roles": [
     {
       "id": "chief",
       "name": "首席科研智能体",
       "responsibility": "Interpret intent, decompose, route, replan, synthesize; never replace missing data with assumptions.",
       "inputs": [
-        "TaskRequest"
+        "TaskRequest",
+        "AssessmentReport",
+        "ReviewReport",
+        "FollowUpTaskRequests"
       ],
       "outputs": [
         "TaskPlan",
@@ -226,8 +229,8 @@
     },
     {
       "id": "fusion",
-      "name": "综合证据智能体",
-      "responsibility": "Reconcile structures and spectra, compare alternatives, residuals and missing evidence; no calibrated probability without calibration.",
+      "name": "分支证据融合智能体",
+      "responsibility": "Normalize and reconcile evidence within one task branch; preserve alternatives, condition mismatches and failed inputs for global assessment.",
       "inputs": [
         "TaskRequest",
         "EvidenceSet",
@@ -256,12 +259,35 @@
         "EvidenceSet",
         "ReactionHypotheses",
         "SpectralEvidence",
-        "CandidateSet"
+        "CandidateSet",
+        "AssessmentReport"
       ],
       "outputs": [
         "ReviewReport"
       ],
       "tool_candidates": [],
+      "status": "role_defined_not_deployed"
+    },
+    {
+      "id": "assessment",
+      "name": "综合科学研判智能体",
+      "responsibility": "Assess all branches against original request, evaluate evidence quality and independence, distinguish genuine conflicts from condition differences, rank only supported hypotheses, request discriminating follow-up tasks, and produce a unified assessment without cross-model score averaging.",
+      "inputs": [
+        "TaskRequest",
+        "EvidenceSet",
+        "CandidateSet",
+        "ReactionHypotheses",
+        "SpectralEvidence"
+      ],
+      "outputs": [
+        "AssessmentReport",
+        "FollowUpTaskRequests"
+      ],
+      "tool_candidates": [
+        "rdkit",
+        "scipy",
+        "pymcr"
+      ],
       "status": "role_defined_not_deployed"
     }
   ],
