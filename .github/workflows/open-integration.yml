@@ -6,6 +6,9 @@ on:
     paths:
       - 'automation/**'
       - 'integrations/**'
+      - 'orchestrator/**'
+      - 'agents/**'
+      - 'cases/**'
       - 'tool_registry/**'
       - 'tests/**'
       - 'requirements-baseline.txt'
