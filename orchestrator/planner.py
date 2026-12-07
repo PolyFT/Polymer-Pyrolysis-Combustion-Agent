@@ -19,6 +19,7 @@ def build_plan(request, registry=None):
     if not isinstance(branches, list) or not branches:
         raise ValueError("one or more explicit intent branches required")
     nodes, branch_outputs, seen = [], [], set()
+    completed_branches = set()
     def add(node_id, role, deps, context):
         if role not in roles:
             raise ValueError("unknown role: " + role)
@@ -34,6 +35,10 @@ def build_plan(request, registry=None):
         if not isinstance(bid,str) or not bid or ":" in bid or bid in seen:
             raise ValueError("unique branch_id without colon required")
         seen.add(bid)
+        upstream = branch.get("depends_on_branches",[])
+        if not isinstance(upstream,list) or len(upstream)!=len(set(upstream)) or not set(upstream)<=completed_branches:
+            raise ValueError("branch dependencies must refer to earlier, distinct branches")
+        upstream_nodes = [b+":fusion" for b in upstream]
         if intent not in cfg["routes"]:
             raise ValueError("unknown intent: " + str(intent))
         context = dict(branch.get("context",{}))
@@ -49,11 +54,12 @@ def build_plan(request, registry=None):
         branch_nodes=[]
         for role, deps in cfg["routes"][intent]:
             node_id=bid+":"+role
-            add(node_id,role,[bid+":"+d for d in deps],context)
+            add(node_id,role,[bid+":"+d for d in deps] + (upstream_nodes if not deps else []),context)
             branch_nodes.append(node_id)
         fusion_id=bid+":fusion"
         add(fusion_id,"fusion",branch_nodes,context)
         branch_outputs.append(fusion_id)
+        completed_branches.add(bid)
     add("review","review",branch_outputs,{"branch_ids":sorted(seen)})
     return {"version":cfg["version"],"request_id":request["request_id"],
             "question":request["question"],"request":request,"nodes":nodes,
