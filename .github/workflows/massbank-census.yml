@@ -1,0 +1,35 @@
+name: MassBank EI-MS release census
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'automation/massbank_census.py'
+      - '.github/workflows/massbank-census.yml'
+  schedule:
+    - cron: '17 5 1 * *'
+permissions:
+  contents: read
+concurrency:
+  group: massbank-census
+  cancel-in-progress: false
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-baseline.txt
+      - run: |
+          mkdir -p run_reports
+          python automation/massbank_census.py > run_reports/massbank-sample.json
+          python automation/massbank_census.py --download > run_reports/massbank-census.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: massbank-census
+          path: run_reports/
+          retention-days: 30
