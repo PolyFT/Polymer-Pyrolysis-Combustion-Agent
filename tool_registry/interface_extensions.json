@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "note": "Resource records, not all unique tools. Candidate source checks do not establish executable integration. License hints require separate source, model and data review.",
+  "tools": [
+    {
+      "id": "molmass",
+      "name": "Molmass",
+      "modality": "structure/MS",
+      "capabilities": [
+        "T09",
+        "T06"
+      ],
+      "source_url": "https://github.com/cgohlke/molmass",
+      "known_limitations": "Nominal/exact/average mass and isotope distributions; not fragment spectra",
+      "license": "BSD-3-Clause",
+      "status": "source_verified",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "envipat",
+      "name": "enviPat",
+      "modality": "MS",
+      "capabilities": [
+        "T06",
+        "T09"
+      ],
+      "source_url": "https://envipat.eawag.ch/envipat/",
+      "known_limitations": "Isotope fine structure; R or web interface, evaluate local R package; not EI fragmentation",
+      "license": "GPL-2.0 (web tool; R package separately check)",
+      "status": "source_verified",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "csu-ep",
+      "name": "CSU-EP",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T04",
+        "T05"
+      ],
+      "source_url": "https://github.com/tingxiecsu/CSU-EP",
+      "known_limitations": "Experimental/predicted EI embedding and 2.24M prediction database; check checkpoints and data license separately",
+      "license": null,
+      "status": "source_verified",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "faiss",
+      "name": "FAISS",
+      "modality": "vector search",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/facebookresearch/faiss",
+      "known_limitations": "Approximate nearest neighbor retrieval; validate recall against exact mass-filtered search",
+      "license": "MIT (verify selected release)",
+      "status": "discovered",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "hnswlib",
+      "name": "HNSWlib",
+      "modality": "vector search",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": "https://github.com/nmslib/hnswlib",
+      "known_limitations": "Optional CPU index; compare recall/latency/storage against FAISS",
+      "license": null,
+      "status": "discovered",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "ms-pred",
+      "name": "ICEBERG / GLACIER / SCARF / MARASON",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T06",
+        "T04"
+      ],
+      "source_url": "https://github.com/coleygroup/ms-pred",
+      "known_limitations": "Separate tandem MS route; never substitute for EI. Check individual weight restrictions",
+      "license": null,
+      "status": "source_verified",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "mspredict-neims",
+      "name": "MSPredict NEIMS wrapper",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://huggingface.co/johnthemask/MSPredict-source",
+      "known_limitations": "Third-party wrapper; prioritize upstream NEIMS, audit Docker build and model terms before use",
+      "license": null,
+      "status": "discovered",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "modality": "structure index",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://github.com/duckdb/duckdb",
+      "known_limitations": "Columnar Parquet indexing for local tens of millions of structures; benchmark vs SQLite",
+      "license": null,
+      "status": "discovered",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "polars",
+      "name": "Polars",
+      "modality": "structure index",
+      "capabilities": [
+        "T09"
+      ],
+      "source_url": "https://github.com/pola-rs/polars",
+      "known_limitations": "Streaming large structure tables; preserve identities and provenance",
+      "license": null,
+      "status": "discovered",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    },
+    {
+      "id": "ms-finder",
+      "name": "MS-FINDER",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": "https://github.com/systemsomicslab/MsdialWorkbench",
+      "known_limitations": "Formula and structure elucidation for supported modes; verify separate version and EI scope",
+      "license": null,
+      "status": "discovered",
+      "interface_status": "registered",
+      "deployment_target": "local_or_metadata_only",
+      "audit_date": "2026-12-07"
+    }
+  ]
+}
