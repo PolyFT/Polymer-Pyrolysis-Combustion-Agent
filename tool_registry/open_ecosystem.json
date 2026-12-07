@@ -11,12 +11,16 @@
       ],
       "source_url": "https://gmd.mpimp-golm.mpg.de/download/",
       "known_limitations": "Free-access candidate; derivatization and reuse check",
-      "status": "discovered",
+      "status": "source_verified",
       "license": null,
       "paper_doi": null,
       "model_weights": null,
       "verification": "pending",
-      "deployment_target": "auto_or_local"
+      "deployment_target": "auto_or_local",
+      "reported_compounds": 11000,
+      "count_qualifier": "more than",
+      "count_source": "https://academic.oup.com/nar/article/52/W1/W381/7680620",
+      "count_year": 2024
     },
     {
       "id": "binbase",
@@ -28,12 +32,14 @@
       ],
       "source_url": "https://binbase.sourceforge.net/",
       "known_limitations": "Verify download and terms",
-      "status": "discovered",
+      "status": "source_verified",
       "license": null,
       "paper_doi": null,
       "model_weights": null,
       "verification": "pending",
-      "deployment_target": "auto_or_local"
+      "deployment_target": "auto_or_local",
+      "count_source": "https://academic.oup.com/nar/article/52/W1/W381/7680620",
+      "count_qualifier": "several thousand compounds and mixtures"
     },
     {
       "id": "massbank-data",
@@ -1023,6 +1029,94 @@
       "model_weights": null,
       "verification": "pending",
       "deployment_target": "auto_or_local"
+    },
+    {
+      "id": "hmdb-gcms-experimental",
+      "name": "HMDB experimental GC-MS XML",
+      "modality": "GC-MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://hmdb.ca/downloads",
+      "status": "source_verified",
+      "download_size_mb": 16.9,
+      "release_date": "2023-07-01",
+      "license": "Free research access; commercial use/redistribution requires explicit permission",
+      "known_limitations": "Verify EI and unique structures; XML importer pending; no public redistribution by default"
+    },
+    {
+      "id": "mona-hmdb",
+      "name": "MoNA HMDB subset",
+      "modality": "MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://mona.fiehnlab.ucdavis.edu/downloads",
+      "status": "source_verified",
+      "reported_spectra": 7415,
+      "count_date": "2026-12-07",
+      "known_limitations": "Not necessarily unique compounds or EI; overlap with HMDB; per-record terms"
+    },
+    {
+      "id": "gcms-id-predicted",
+      "name": "GCMS-ID predicted EI libraries",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T01",
+        "T04",
+        "T06"
+      ],
+      "source_url": "https://gcms-id.ca/downloads",
+      "status": "source_verified",
+      "reported_spectra_by_subset": {
+        "industrial": 112156,
+        "hmdb": 144327,
+        "plant": 252105,
+        "microbial": 54594,
+        "environmental": 183427
+      },
+      "known_limitations": "Predicted only; not independently validated experimental references; count overlap; check license/API"
+    },
+    {
+      "id": "swgdrug",
+      "name": "SWGDRUG EI library",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://www.swgdrug.org/",
+      "status": "source_verified",
+      "reported_compounds": 3500,
+      "count_year": 2024,
+      "count_source": "https://academic.oup.com/nar/article/52/W1/W381/7680620",
+      "known_limitations": "Low priority domain-specific library; verify license and current file format"
+    },
+    {
+      "id": "cayman-spectral",
+      "name": "Cayman Spectral Library",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://www.caymanchem.com/forensics/publications/csl",
+      "status": "source_verified",
+      "reported_compounds": 2000,
+      "count_year": 2024,
+      "count_source": "https://academic.oup.com/nar/article/52/W1/W381/7680620",
+      "known_limitations": "Registration and use conditions; low priority domain-specific"
+    },
+    {
+      "id": "hrei-msdb",
+      "name": "HREI-MSDB",
+      "modality": "EI-HRMS",
+      "capabilities": [
+        "T01"
+      ],
+      "source_url": "https://doi.org/10.6084/m9.figshare.29713460",
+      "status": "source_verified",
+      "reported_spectra": 329,
+      "count_year": 2026,
+      "known_limitations": "m/z 40–500, resolution 30000; verify license, compare nominal bins and low-mass truncation"
     }
   ]
 }
