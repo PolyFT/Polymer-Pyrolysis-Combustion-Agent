@@ -1,0 +1,118 @@
+"""Local import of explicit EI records from MassBank text or MSP files.
+
+Never infers EI from GC alone. Unknown/ambiguous metadata is skipped.
+Output is a local cache, not authorization for redistribution.
+"""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+
+EI = re.compile(r"\b(?:EI|electron[ -]ioni[sz]ation|electron[ -]impact)\b",re.I)
+NON_EI = re.compile(r"\b(?:ESI|APCI|APPI|MALDI|chemical ionization|MS/MS|MS2|MS3)\b",re.I)
+
+
+def peaks(lines):
+    result=[]
+    for line in lines:
+        for part in line.strip().split(";"):
+            fields=part.strip().split()
+            if len(fields)>=2:
+                try:
+                    mz, intensity=float(fields[0]),float(fields[1])
+                    if 0 < mz < float("inf") and 0 <= intensity < float("inf"):
+                        result.append([mz,intensity])
+                except ValueError:
+                    continue
+    return result
+
+
+def massbank(path):
+    fields={}
+    peak_lines=[]
+    in_peaks=False
+    for line in path.read_text(encoding="utf-8",errors="replace").splitlines():
+        if line.startswith("PK$PEAK:"):
+            in_peaks=True
+            continue
+        if line.startswith("//"):
+            break
+        if in_peaks and line.startswith((" ","\t")):
+            peak_lines.append(line)
+            continue
+        in_peaks=False
+        if ":" in line and not line.startswith((" ","\t")):
+            key,value=line.split(":",1)
+            fields.setdefault(key.strip(),[]).append(value.strip())
+    mode=" ".join(v for v in fields.get("AC$MASS_SPECTROMETRY",[]) if v.upper().startswith(("IONIZATION","MS_TYPE")))
+    if not EI.search(mode) or NON_EI.search(mode):
+        return None
+    p=peaks(peak_lines)
+    if not p or not fields.get("ACCESSION"):
+        return None
+    return {"source":"MassBank","record_id":fields["ACCESSION"][0],"ionization":"EI","metadata":fields,"peaks":p,
+            "reference_type":"unreviewed","license":fields.get("LICENSE",[]),"source_file":path.name}
+
+
+def msp(path):
+    fields={}
+    peak_lines=[]
+    remaining=0
+    def finish():
+        mode=" ".join(v for k,vs in fields.items() if k.lower().replace("_"," ") in {"ionization","ionization mode","ionization type","spectrum type","spectral type","instrument type","ms type"} for v in vs)
+        p=peaks(peak_lines)
+        if EI.search(mode) and not NON_EI.search(mode) and p:
+            return {"source":"MSP","record_id":(fields.get("Name") or fields.get("NAME") or ["unknown"])[0],"ionization":"EI","metadata":fields.copy(),"peaks":p,
+                    "reference_type":"unreviewed","license":fields.get("License",fields.get("LICENSE",[])),"source_file":path.name}
+    with path.open(encoding="utf-8",errors="replace") as file:
+        for line in file:
+            line=line.strip()
+            if not line:
+                item=finish()
+                if item: yield item
+                fields,peak_lines={},[]
+                remaining=0
+                continue
+            if remaining>0:
+                peak_lines.append(line)
+                remaining-=len(peaks([line]))
+                continue
+            if ":" in line:
+                key,value=line.split(":",1)
+                fields.setdefault(key.strip(),[]).append(value.strip())
+                if key.strip().lower().replace(" ","")=="numpeaks":
+                    try: remaining=max(0,int(value))
+                    except ValueError: remaining=0
+        item=finish()
+        if item: yield item
+
+
+def convert(kind,source,output):
+    source=Path(source)
+    output=Path(output)
+    if not source.exists(): raise FileNotFoundError(source)
+    if output.exists(): raise FileExistsError("Refusing to overwrite output")
+    output.parent.mkdir(parents=True,exist_ok=True)
+    count=0
+    with output.open("x",encoding="utf-8") as f:
+        if kind=="massbank":
+            if not source.is_dir(): raise ValueError("MassBank input must be an extracted record directory")
+            records=(massbank(p) for p in sorted(source.rglob("*.txt")))
+        else:
+            if not source.is_file(): raise ValueError("MSP input must be a file")
+            records=msp(source)
+        for record in records:
+            if record:
+                f.write(json.dumps(record,ensure_ascii=False,allow_nan=False)+"\n")
+                count+=1
+    print(json.dumps({"explicit_ei_records":count,"note":"Metadata retained; license and experimental/ predicted status need independent review. Zero means no parsed explicit EI, not no EI in source."}))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("format",choices=["massbank","msp"])
+    p.add_argument("source")
+    p.add_argument("output")
+    a=p.parse_args()
+    convert(a.format,a.source,a.output)
