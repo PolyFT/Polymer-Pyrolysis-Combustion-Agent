@@ -10,7 +10,7 @@ def branch(intent, bid="a", **context):
 class PlannerTest(unittest.TestCase):
     def test_ir_peak_lightweight(self):
         p=plan(branch("ir_peak",wavenumber_cm1=2200))
-        self.assertEqual([n["role"] for n in p["nodes"]],["literature","ir","fusion","review"])
+        self.assertEqual([n["role"] for n in p["nodes"]],["literature","ir","fusion","assessment","review","chief"])
         self.assertFalse(p["execution_performed"])
     def test_mass_semantics(self):
         for mode, expected in [("ion_mz",False),("unknown",False),("neutral_nominal",True),("neutral_exact",True)]:
@@ -31,7 +31,10 @@ class PlannerTest(unittest.TestCase):
         n={x["node_id"]:x for x in p["nodes"]}
         self.assertEqual(n["a:ir"]["depends_on"],[])
         self.assertEqual(n["a:ms"]["depends_on"],[])
-        self.assertEqual(n["review"]["depends_on"],["a:fusion","b:fusion"])
+        self.assertEqual(n["assessment"]["depends_on"],["a:fusion","b:fusion"])
+        self.assertEqual(n["review"]["depends_on"],["assessment","a:fusion","b:fusion"])
+        self.assertEqual(n["answer"]["depends_on"],["assessment","review"])
+        self.assertEqual(n["answer"]["context"]["original_question"],p["question"])
         self.assertEqual(n["b:structure"]["context"]["material"],"DOPO")
     def test_cross_branch_evidence_flow(self):
         second=branch("flame_retardant_mechanism","b")
@@ -53,6 +56,8 @@ class PlannerTest(unittest.TestCase):
             for n in p["nodes"]:
                 self.assertTrue(set(n["depends_on"])<=known)
                 known.add(n["node_id"])
-            self.assertEqual(p["nodes"][-1]["role"],"review")
+            self.assertEqual(p["nodes"][-1]["role"],"chief")
+            self.assertEqual(p["nodes"][-2]["role"],"review")
+            self.assertEqual(p["nodes"][-3]["role"],"assessment")
 
 if __name__=="__main__": unittest.main()
