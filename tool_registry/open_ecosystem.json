@@ -50,8 +50,8 @@
         "T01"
       ],
       "source_url": "https://github.com/MassBank/MassBank-data",
-      "known_limitations": "Metadata response verified; official benzene EI 70 eV source record checked. Full archive census launched; not yet counted.",
-      "status": "license_checked",
+      "known_limitations": "Actual full 2026.11 archive downloaded, verified and parsed in Actions run 47821411453. 567 explicit EI/MS1 records, 521 full standard InChIKeys; only 107 explicitly 70 eV. Not all independently certified standards. Not a complete library search benchmark. Release and record licenses retained.",
+      "status": "smoke_tested",
       "license": "CC BY 4.0 release; per-record terms retained",
       "paper_doi": null,
       "model_weights": null,
@@ -59,7 +59,14 @@
       "deployment_target": "auto_or_local",
       "version": "2026.11",
       "release_doi": "10.5281/zenodo.24082491",
-      "audit_date": "2026-12-07"
+      "audit_date": "2026-12-07",
+      "test_case": "benchmarks/massbank-2026.11-census.json",
+      "observed_counts": {
+        "all_records": 144947,
+        "explicit_ei_ms1": 567,
+        "unique_standard_inchikeys": 521,
+        "explicit_70_eV_records": 107
+      }
     },
     {
       "id": "mona-gcms",
