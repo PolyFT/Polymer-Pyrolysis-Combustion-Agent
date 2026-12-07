@@ -302,5 +302,26 @@
       "decision": "Keep reference-data acquisition and redistribution pending rights clarification; do not count resolution/apodization variants as independent samples. No spectra downloaded or copied."
     },
     "result": "No new executable integration, no additional library count, no independent performance result. No external code executed. No new Actions artifact content observed. Do not expand resource counts."
+  },
+  "latest_ei_rights_review": {
+    "date": "2026-12-07",
+    "scope": "civilian analytical spectroscopy source rights only",
+    "main_before_review": "c3e50145fc6650b5ab38371aa0e999ed7ba1908b",
+    "manifest_commit": "b9fdaf286c093814507071978e21e3ba056935c3",
+    "manifest": "resources/DOWNLOAD-MANIFEST.json",
+    "hmdb": "2022 database paper reports CC BY-NC 4.0; official about/citing pages require explicit commercial permission; individual file rights and actual access not verified.",
+    "golm": "Historical secondary catalog describes academic noncommercial use; official terms page could not be retrieved; no redistribution clearance.",
+    "mona": "PubChem source profile reports CC BY 4.0; official license page yielded no readable text; record-specific restrictions previously observed must be preserved.",
+    "actions": {
+      "head_checked": "c3e50145fc6650b5ab38371aa0e999ed7ba1908b",
+      "push_runs": 0,
+      "schedule_runs": 0,
+      "workflow_dispatch_runs": 0,
+      "previous_run": 47845830474,
+      "previous_artifacts_listed": 10,
+      "previous_artifacts_redownloaded": false,
+      "note": "Commit-filtered queries only; no new execution confirmed; previous artifacts unchanged in listing."
+    },
+    "result": "Metadata and data-rights clarification only. No new spectra downloaded, no code run, no scientific performance measured. No change to approved tools or tested library counts."
   }
 }
