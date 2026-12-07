@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "note": "Candidate inventory from project discussions; independent source/license/deployment verification pending. Null means unknown.",
+  "tools": [
+    {
+      "id": "spectus",
+      "name": "SpecTUS",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": "https://github.com/hejjack/SpecTUS",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "check final model weight license and coverage"
+    },
+    {
+      "id": "massistant",
+      "name": "MASSISTANT",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": "https://doi.org/10.1016/j.chroma.2025.466216",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify executable inference and weights"
+    },
+    {
+      "id": "deepei",
+      "name": "DeepEI",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "fingerprint prediction"
+    },
+    {
+      "id": "fastei",
+      "name": "FastEI",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T04"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify exact implementation"
+    },
+    {
+      "id": "sirius",
+      "name": "SIRIUS/CSI:FingerID",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": "https://v6.docs.sirius-ms.io/",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "not default EI; license"
+    },
+    {
+      "id": "msnovelist",
+      "name": "MSNovelist",
+      "modality": "MS/MS",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "not default EI"
+    },
+    {
+      "id": "rassp",
+      "name": "RASSP",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/thejonaslab/rassp-public",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify supported elements and mass range"
+    },
+    {
+      "id": "neims",
+      "name": "NEIMS",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify weights and supported elements"
+    },
+    {
+      "id": "cfm-ei",
+      "name": "CFM-EI",
+      "modality": "EI-MS",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": null,
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "distinguish EI and ESI model"
+    },
+    {
+      "id": "ibm-ir",
+      "name": "IBM MultimodalAnalytical",
+      "modality": "IR",
+      "capabilities": [
+        "T05"
+      ],
+      "source_url": "https://github.com/rxn4chemistry/MultimodalAnalytical",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify training phase and mixtures"
+    },
+    {
+      "id": "chemprop-ir",
+      "name": "Chemprop-IR",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/gfm-collab/chemprop-IR",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "verify supported elements and gas phase"
+    },
+    {
+      "id": "pasgen",
+      "name": "PASGeN",
+      "modality": "IR",
+      "capabilities": [
+        "T06"
+      ],
+      "source_url": "https://github.com/ngs00/PASGeN",
+      "paper_doi": null,
+      "citation_count": null,
+      "citation_source": null,
+      "citation_date": null,
+      "license": null,
+      "model_weights": null,
+      "supported_elements": null,
+      "dependencies": null,
+      "status": "discovered",
+      "test_case": null,
+      "known_limitations": "phase-dependent; verify weights"
+    }
+  ]
+}
