@@ -1,7 +1,7 @@
-# 综合科学研判与原始科研问题闭环 V2.1
+# 综合科学研判与原始科研问题闭环 V2.2
 
 ## 定位
-Scientific Assessment Agent（registry id: assessment）是全任务级科学决策角色，不等同于分支 fusion、独立 review 或首席 chief。分支 fusion 统一某一分支的结构、谱图及证据；assessment 横跨所有分支和工具形成统一研判；review 独立审查；chief 根据已审查结果回答原始问题并负责重新规划。
+Scientific Assessment Agent（registry id: assessment）是全任务级科学决策角色，不等同于 review 或 chief。程序统一分支证据，不默认调用 fusion 模型；assessment 是唯一默认科学综合；review 按复杂度检查，争议或复杂问题独立推理；chief 根据审查结果组织答案而非再次综合推理。
 
 ## 研判流程
 1. 对照原始 TaskRequest，列出需要回答的科学子问题及交付物，检查所有分支完成情况。
