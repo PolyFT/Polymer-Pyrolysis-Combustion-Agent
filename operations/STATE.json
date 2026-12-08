@@ -58,7 +58,8 @@
     "Run 47832569229: 18 regression tests passed, all 10 artifacts audited",
     "MSP ambiguous CI metadata and all-zero spectrum rejection guards added with synthetic regressions (new CI pending)",
     "Run 47845830474: 20 regression tests passed, 10/10 jobs and all 10 artifacts reviewed; new integrity guards passed synthetic tests",
-    "Run 48009572295: 22 regressions passed, 10/10 artifacts audited, 64/64 bibliographic queries successful after pacing and shard deferral changes; no independent scientific validation."
+    "Run 48009572295: 22 regressions passed, 10/10 artifacts audited, 64/64 bibliographic queries successful after pacing and shard deferral changes; no independent scientific validation.",
+    "Run 48049654412: verified checkout credential setting in all ten job logs, 22 software regressions passed, 10 artifact hashes and JSON reviewed; second consecutive 64/64 metadata query result without HTTP 429."
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -120,12 +121,11 @@
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 48009572295,
-    "head_sha": "89cfcc36a60b47d5a3dd7371475c969a57dc68b1",
+    "id": 48049654412,
+    "head_sha": "99384203e03915c6e26ddaf799b7c25991e4aa6a",
     "status": "completed",
     "conclusion": "success",
-    "trigger": "push",
-    "completed_utc": "2026-12-08T07:25:10Z",
+    "trigger": "push (recorded in prior state; this review verified checkout SHA in all ten job logs)",
     "jobs_passed": 10,
     "artifacts": 10,
     "artifact_contents_reviewed": true,
@@ -136,17 +136,17 @@
     "reachable": 145,
     "missing_source": 17,
     "unavailable": 8,
-    "candidate_rows_before_cross_shard_dedup": 1117,
-    "candidate_dois": 1086,
+    "candidate_rows_before_cross_shard_dedup": 1118,
+    "candidate_dois": 1087,
     "candidate_dois_with_title_domain_signal": 679,
-    "candidate_dois_without_title_domain_signal": 407,
+    "candidate_dois_without_title_domain_signal": 408,
     "queries_successful": 64,
     "queries_total": 64,
     "queries_http_429": 0,
     "queries_deferred": 0,
     "endpoint_probes_passed": 5,
     "regression_tests_passed": 22,
-    "note": "All 10 artifact ZIPs downloaded, SHA-256 matched GitHub metadata, JSON read. Regression log confirms exact head and 22 passed tests including two mocked-network request-policy tests. 170 unique resource IDs and 64 unique topic/scope pairs; DOI count is per-run only. Baseline remains synthetic_only=true. No new spectra, scientific tool integration or independent performance validation. One successful run does not establish causal improvement or long-term rate-limit stability."
+    "note": "All 10 ZIPs downloaded and matched artifact metadata SHA-256; JSONs read. 170 unique resource IDs, 64 distinct topic/scope pairs, 1087 per-run unique case-normalized DOIs. All ten job logs report persist-credentials: false and checkout of exact configuration-change commit. Regression log says Ran 22 tests and OK. Second successive 64/64 metadata query result without HTTP 429; no manual discovery requests. Baseline synthetic_only=true. Repository-wide latest run listing inaccessible; commit-filtered main queries returned no runs, so this is the latest directly verified known run, not a guarantee of repository-wide latest. No new library imports, approvals, or independent scientific performance."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -423,6 +423,13 @@
       "regression_tests_passed": 22,
       "readme_commit": "1c5551b325bd350695bc4f41320d376bef253a5d",
       "remaining_limitation": "Cross-shard circuit breaker not implemented; no evidence of need to modify further in this run. Candidate title signal is weak, not manual selection. No new provider requests initiated during review."
+    },
+    "followup": {
+      "run_id": 48049654412,
+      "queries_ok": 64,
+      "http_429": 0,
+      "deferred": 0,
+      "note": "Second consecutive verified complete run; no long-term stability claim or cross-shard breaker change."
     }
   },
   "latest_ci_credential_review": {
@@ -453,12 +460,37 @@
         "conclusion": null
       }
     ],
-    "acceptance": "Configuration read back from main; runtime verification pending. Does not establish that any credential leak previously occurred. No secrets read or stored.",
+    "acceptance": "Runtime verified: all ten jobs used persist-credentials: false and checked out the configuration-change commit; all jobs succeeded. This is configuration execution evidence, not proof of no credential exposure.",
     "metadata_license": {
       "source": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
       "finding": "Bibliographic facts and Crossref-generated data are reusable; abstracts retain publisher/author rights. Reviewed discover() output allowlist; currently selects only DOI/title/publication/citation count/journal/URL and emits bibliographic metadata, not abstracts or full text. Metadata availability does not authorize reuse of linked content."
     },
     "next": "Verify new workflow run when available; do not repeatedly fetch unchanged artifacts or manually rerun discovery.",
-    "scientific_progress": "No new spectra, tool integration, benchmark results or scientific code executed; no new external package or provider requests."
+    "scientific_progress": "No new spectra, tool integration, benchmark results or scientific code executed; no new external package or provider requests.",
+    "acceptance_run": {
+      "id": 48049654412,
+      "head_sha": "99384203e03915c6e26ddaf799b7c25991e4aa6a",
+      "successful_jobs": 10,
+      "checkout_log_matches": 10,
+      "regression_tests": 22,
+      "artifact_digest_matches": 10
+    }
+  },
+  "latest_environmental_ir_source_screen": {
+    "date": "2026-12-08",
+    "scope": "Civilian environmental spectroscopy bibliography and data rights only",
+    "paper_doi": "10.1016/j.jqsrt.2022.108420",
+    "paper_url": "https://www.pnnl.gov/publications/infrared-spectral-database-gas-phase-quantitation-volatile-and-polyfluoroalkyl",
+    "dataset_doi": "10.25584/1992452",
+    "dataset_catalog": "https://data.pnnl.gov/group/nodes/dataset/33585",
+    "data_type": "reported measured gas-phase IR reference spectra; not an independent performance benchmark",
+    "catalog_reported_compounds": 15,
+    "rights": "Public catalog visible; no explicit redistribution license in inspected page. No data files retrieved; no source added to approved tool or measured library counts.",
+    "additional_rights_screen": {
+      "dataset_doi": "10.23719/1531787",
+      "catalog": "https://catalog.data.gov/dataset/ftir-datasets",
+      "license_url": "https://pasteur.epa.gov/license/sciencehub-license-non-epa-generated.html",
+      "decision": "EPA catalog links to a non-EPA-generated-data disclaimer, not a public-domain grant for this file. Actual spectrum phase, file contents, reuse rights and independent evaluation suitability not verified. Do not ingest or redistribute on the basis of public access."
+    }
   }
 }
