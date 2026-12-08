@@ -113,7 +113,7 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "automation": {
-    "github_actions": "every 2 hours plus relevant pushes/manual (cron verified; schedule invocation not yet verified)",
+    "github_actions": "cron configured every 2 hours plus relevant pushes/manual; first observed schedule-triggered execution verified (47980436435); regular cadence not yet established",
     "chatgpt_review": "every 2 hours; active as configured",
     "local_execution": "pending user-side environment setup",
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
@@ -205,10 +205,10 @@
       "regression_tests": 16,
       "artifacts_listed": 10,
       "artifact_contents_audited": false,
-      "current_main_covered_by_that_run": true
+      "current_main_covered_by_that_run": false
     },
     "two_hour_actions_cron": "23 */2 * * *",
-    "scheduled_branch_execution_verified": false,
+    "scheduled_branch_execution_verified": true,
     "verified_source_reference_identity_count": 521,
     "source_census_not_accuracy": true,
     "synthetic_smoke_not_real_validation": true,
@@ -359,5 +359,32 @@
       "approved_tools_added": 0
     },
     "result": "Corrected stale README status and documented difference between resource coverage, software regression and independent scientific performance. No new spectrum imports, scientific results or external code execution. Deferred literature-provider requests following documented rate limiting."
+  },
+  "latest_scheduled_actions_review": {
+    "date": "2026-12-08",
+    "scope": "civilian analytical spectroscopy software and evidence audit only",
+    "run_id": 47980436435,
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47980436435",
+    "trigger": "schedule (explicit commit/event-filtered API)",
+    "head_sha": "87adb5ca49c5f1ac90bb96d15a93d73798e692f3",
+    "checkout_verified_in_regression_log": true,
+    "jobs_successful": 10,
+    "jobs_total": 10,
+    "regression_tests_passed": 20,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_jsons_reviewed": 10,
+    "resource_records": 170,
+    "endpoint_reachable": 79,
+    "metadata_reachable": 66,
+    "needs_source": 17,
+    "unavailable": 8,
+    "endpoint_probes_http_200": 5,
+    "literature_queries_total": 64,
+    "literature_queries_ok": 57,
+    "literature_queries_http_429": 7,
+    "literature_records_before_cross_shard_dedup": 1013,
+    "literature_unique_doi": 985,
+    "notes": "First verified schedule invocation, not evidence of regular two-hour cadence. Metadata results include false positives (e.g. astronomy); not full-text review or cumulative additions. Baseline artifact explicitly synthetic_only=true. No new spectra, approved tools, independent performance or end-to-end scientific validation. No external code executed in review; no repeat provider queries. Keep existing rate-limit caution and civilian-only scope."
   }
 }
