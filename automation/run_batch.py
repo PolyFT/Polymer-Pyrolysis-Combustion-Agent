@@ -80,6 +80,13 @@ def audit(shard):
     save(f"audit-{shard}",{"note":"Reachability and license hints are not license approval or scientific integration.","records":rows})
 
 
+def title_review_flags(title):
+    """Conservative review hints; never decide relevance or discard a record."""
+    if re.search(r"\b(?:galaxy|galaxies|quasar[s]?|astrophysic\w*|galactic nuclei|stellar populations)\b", title, re.IGNORECASE):
+        return ["astronomy_title_context"]
+    return []
+
+
 def discover(shard):
     cfg = json.loads((ROOT/"automation/topics.json").read_text())
     rows = {}
@@ -118,9 +125,10 @@ def discover(shard):
     # Broad title signal only; no final relevance claim. Keep unflagged records for manual review.
     for row in rows.values():
         title=row["title"].lower()
+        row["title_review_flags"]=title_review_flags(row["title"])
         row["title_domain_signal"]=bool(re.search(r"mass spectr|electron.ionization|gc.ms|spectral|infrared|ftir|pyrolys|combustion|flame|chemical kinetics|reaction mechanism|chemical structure|molecular spectr|multivariate curve|chemistry",title))
     ranked=sorted(rows.values(),key=lambda r:(r["title_domain_signal"],r.get("citation_count") or 0),reverse=True)
-    save(f"discover-{shard}",{"queries":queries,"records":ranked,"note":"Relevance-first candidate retrieval, citation ranking within results, title signal only. Deferred queries were not attempted; no full-text or final relevance claims."})
+    save(f"discover-{shard}",{"queries":queries,"records":ranked,"note":"Relevance-first candidate retrieval, citation ranking within results, title signal and separate non-exclusion review flags only. Deferred queries were not attempted; no full-text or final relevance claims."})
 
 
 def smoke_endpoints():

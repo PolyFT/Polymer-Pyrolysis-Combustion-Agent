@@ -559,5 +559,31 @@
     "new_spectrum_imports": 0,
     "new_approved_tools": 0,
     "new_independent_scientific_results": 0
+  },
+  "latest_bibliography_review_flag_update": {
+    "date": "2026-12-08",
+    "base_commit": "5d306b581cc377dca33ce20b4ad325bf839b216d",
+    "latest_observed_actions_run": 48096354412,
+    "latest_observed_run_count": 35,
+    "prior_run_jobs_metadata_success": 10,
+    "prior_run_artifacts_listed": 10,
+    "prior_artifacts_redownloaded": 0,
+    "scope": "Bibliographic review metadata only; no change to retrieval terms, ranking, filtering, scientific algorithms or access scope.",
+    "known_false_positive": {
+      "doi": "10.1111/j.1365-2966.2012.21455.x",
+      "source": "https://academic.oup.com/mnras/article/425/4/3094/1749031",
+      "published": "2012-10-01"
+    },
+    "change": "Add non-exclusion title_review_flags for explicit astronomy context; retain all candidates and original broad title signal for comparable historical counts.",
+    "local_targeted_tests": {
+      "passed": 2,
+      "scope": "Exact helper copied to isolated standard-library Python test, one real bibliographic title and three non-flagged examples; not a checkout/full suite execution."
+    },
+    "ci_status": "pending; verify committed tests and report field in a new run before accepting",
+    "limitations": "Title heuristics may miss irrelevant records or flag cross-domain studies; no automatic rejection, no measured precision/recall, no full text reading. No new resource or scientific capability verified.",
+    "next": "Check new CI regression and artifact schema; preserve counts separately from review flags; do not repeat already-audited artifact downloads.",
+    "new_spectrum_imports": 0,
+    "new_approved_tools": 0,
+    "new_independent_scientific_results": 0
   }
 }
