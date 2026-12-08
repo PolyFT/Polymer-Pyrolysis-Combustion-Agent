@@ -621,5 +621,41 @@
       "synthetic_baseline": true,
       "limitations": "Only one explicitly flagged DOI in this run; no labeled relevance test set, sensitivity or specificity measurement, no full-text reads; counts not cumulative. Resource reachability declined from 146 to 142; not evidence of permanent loss. No new provider queries, third-party execution, spectra, tool approvals or independent scientific validation. No scientific algorithm changes."
     }
+  },
+  "latest_binbase_fiehnlib_rights_review": {
+    "date": "2026-12-08",
+    "scope": "Civilian analytical spectroscopy software/data rights and bibliographic verification only",
+    "base_commit": "b65534b92dc6a779b60f7e5aa020872253e21ddb",
+    "registry_commit": "dfc2f0eba98daeebc61333497010e6ab4909a946",
+    "registry": "tool_registry/open_ecosystem.json",
+    "registry_files_reviewed": 7,
+    "actions": {
+      "latest_listed_run": 48144269797,
+      "successful_jobs": 10,
+      "artifact_metadata_count": 10,
+      "artifact_contents": "Previously verified; no new run or repeat download."
+    },
+    "binbase": {
+      "paper_doi": "10.1186/1471-2105-12-321",
+      "paper_date": "2011-08-04",
+      "software_license_reported": "LGPL 2.0",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3199763/",
+        "https://sourceforge.net/projects/binbase/"
+      ],
+      "limitation": "Software license reported by two sources, not a source-tree license verification. Google Code archive requires JavaScript. No database redistribution grant verified."
+    },
+    "fiehnlib": {
+      "paper_doi": "10.1021/ac9019522",
+      "source": "https://www.fiehnlab.ucdavis.edu/projects/FiehnLib/",
+      "limitation": "Indexed lab page distinguishes commercial libraries and CC BY parts of software supplement. Direct page open failed; no file-level rights or spectrum access established."
+    },
+    "golm_hmdb": "Previously documented terms unchanged; no duplicate registry update. Golm primary terms still inaccessible; HMDB official citing page confirms commercial permission requirement.",
+    "next_local_queue": "For civilian use, obtain explicit dataset/file-level rights before any local acquisition or public use; review actual source archive license and integrity separately. Do not use commercial library or restricted data as a prerequisite.",
+    "new_resource_records": 0,
+    "new_spectrum_imports": 0,
+    "new_approved_tools": 0,
+    "new_independent_scientific_results": 0,
+    "tests": "No executable change or test run; JSON structure and registry count verified before update. No external code executed or data files downloaded."
   }
 }
