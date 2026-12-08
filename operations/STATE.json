@@ -115,38 +115,38 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "automation": {
-    "github_actions": "cron configured every 2 hours plus relevant pushes/manual; first observed schedule-triggered execution verified (47980436435); regular cadence not yet established",
+    "github_actions": "cron configured every 2 hours plus relevant pushes/manual; two observed schedule-triggered runs verified (47980436435 and 48096354412), about 12 hours apart; regular cadence not established",
     "chatgpt_review": "every 2 hours; active as configured",
     "local_execution": "pending user-side environment setup",
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 48049654412,
-    "head_sha": "99384203e03915c6e26ddaf799b7c25991e4aa6a",
+    "id": 48096354412,
+    "head_sha": "e2baf18551de3615d97aba3b5c9dc62107357dea",
     "status": "completed",
     "conclusion": "success",
-    "trigger": "push (recorded in prior state; this review verified checkout SHA in all ten job logs)",
+    "trigger": "schedule",
     "jobs_passed": 10,
     "artifacts": 10,
     "artifact_contents_reviewed": true,
     "artifact_sha256_matches": 10,
     "resources": 170,
-    "endpoint_reachable": 79,
+    "endpoint_reachable": 80,
     "metadata_reachable": 66,
-    "reachable": 145,
+    "reachable": 146,
     "missing_source": 17,
-    "unavailable": 8,
+    "unavailable": 7,
     "candidate_rows_before_cross_shard_dedup": 1118,
     "candidate_dois": 1087,
-    "candidate_dois_with_title_domain_signal": 679,
-    "candidate_dois_without_title_domain_signal": 408,
+    "candidate_dois_with_title_domain_signal": 678,
+    "candidate_dois_without_title_domain_signal": 409,
     "queries_successful": 64,
     "queries_total": 64,
     "queries_http_429": 0,
     "queries_deferred": 0,
     "endpoint_probes_passed": 5,
     "regression_tests_passed": 22,
-    "note": "All 10 ZIPs downloaded and matched artifact metadata SHA-256; JSONs read. 170 unique resource IDs, 64 distinct topic/scope pairs, 1087 per-run unique case-normalized DOIs. All ten job logs report persist-credentials: false and checkout of exact configuration-change commit. Regression log says Ran 22 tests and OK. Second successive 64/64 metadata query result without HTTP 429; no manual discovery requests. Baseline synthetic_only=true. Repository-wide latest run listing inaccessible; commit-filtered main queries returned no runs, so this is the latest directly verified known run, not a guarantee of repository-wide latest. No new library imports, approvals, or independent scientific performance."
+    "note": "All ten job logs confirm expected head checkout and persist-credentials: false. All ten ZIPs downloaded, SHA-256 matched API metadata and job log digests, and JSON read. Dedup by case-normalized DOI (any title signal across duplicates); 170 unique resource IDs, 64 unique topic/scope pairs. Third consecutive complete metadata discovery run, first verified schedule run after pacing change. Baseline synthetic_only=true; MoNA endpoint probe is not EI validation. No new library import, tool approval or independent scientific result."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -430,6 +430,14 @@
       "http_429": 0,
       "deferred": 0,
       "note": "Second consecutive verified complete run; no long-term stability claim or cross-shard breaker change."
+    },
+    "second_followup": {
+      "run_id": 48096354412,
+      "trigger": "schedule",
+      "queries_ok": 64,
+      "http_429": 0,
+      "deferred": 0,
+      "note": "Third consecutive complete retrieval; no claim of indefinite stability."
     }
   },
   "latest_ci_credential_review": {
@@ -523,6 +531,31 @@
     "source": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows",
     "decision": "No schedule change, manual rerun, external provider query or scientific code change; existing off-hour-minute configuration and active state verified. Avoid repeated downloads and repeat notifications. README updated to latest previously verified CI result.",
     "readme_commit": "6772a239c7910deb8a9de140df962c97007cdd74",
+    "new_spectrum_imports": 0,
+    "new_approved_tools": 0,
+    "new_independent_scientific_results": 0
+  },
+  "latest_schedule_history_check_followup": {
+    "date": "2026-12-08",
+    "main_observed": "e2baf18551de3615d97aba3b5c9dc62107357dea",
+    "repository_run_count": 35,
+    "latest_run_id": 48096354412,
+    "latest_run_created_utc": "2026-12-08T15:40:03Z",
+    "previous_observed_schedule_run_id": 47980436435,
+    "previous_observed_schedule_created_utc": "2026-12-08T03:38:47Z",
+    "interval": "12 h 1 min 16 s",
+    "scope": "Generic CI and bibliographic artifact evidence audit; no new scientific capability",
+    "artifact_audit": {
+      "downloaded": 10,
+      "sha256_matches": 10,
+      "json_reviewed": 10,
+      "checkout_matches": 10,
+      "regression_job_id": 147583429888,
+      "tests_passed": 22,
+      "synthetic_baseline": true
+    },
+    "limitation": "Two schedule executions verified in repository list; two-hour cadence still not established. Wide title signal includes unrelated astronomy (DOI 10.1111/j.1365-2966.2012.21455.x); candidate totals are not additions or full-text reads. No repeated provider requests, source expansion, third-party code execution or scientific algorithm changes. Local dataset/rights/independent verification blockers unchanged.",
+    "readme_commit": "1b1f6912af52a8f67335d39db44588d64ca4a1eb",
     "new_spectrum_imports": 0,
     "new_approved_tools": 0,
     "new_independent_scientific_results": 0
