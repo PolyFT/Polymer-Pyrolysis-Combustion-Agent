@@ -32,15 +32,26 @@
         "T04"
       ],
       "source_url": "https://binbase.sourceforge.net/",
-      "known_limitations": "Verify download and terms",
+      "known_limitations": "Separate software from database rights. The original publication and SourceForge project report LGPL 2.0 for software; no current file-level license or spectrum redistribution grant verified. Do not infer data rights from software license. Current database accessibility, source archive integrity and runtime remain unverified.",
       "status": "source_verified",
       "license": null,
-      "paper_doi": null,
+      "paper_doi": "10.1186/1471-2105-12-321",
       "model_weights": null,
       "verification": "pending",
       "deployment_target": "auto_or_local",
       "count_source": "https://academic.oup.com/nar/article/52/W1/W381/7680620",
-      "count_qualifier": "several thousand compounds and mixtures"
+      "count_qualifier": "several thousand compounds and mixtures",
+      "rights_review": {
+        "date": "2026-12-08",
+        "scope": "software versus data licensing only",
+        "software_license_reported": "LGPL 2.0",
+        "data_license": null,
+        "source_urls": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC3199763/",
+          "https://sourceforge.net/projects/binbase/"
+        ],
+        "status": "reported software license corroborated by original publication and project listing; archive page required JavaScript; no source files or spectra retrieved"
+      }
     },
     {
       "id": "massbank-data",
@@ -115,13 +126,18 @@
         "T01"
       ],
       "source_url": "https://mona.fiehnlab.ucdavis.edu/downloads/",
-      "known_limitations": "Derivatized library and volatile subset; separate source records",
+      "known_limitations": "Derivatized library and volatile subset; separate source records. UC Davis lab describes commercial instrument-specific libraries and a separately licensed CC BY supplement; the latter does not establish rights to the entire spectral library or MoNA subset.",
       "status": "discovered",
       "license": null,
-      "paper_doi": null,
+      "paper_doi": "10.1021/ac9019522",
       "model_weights": null,
       "verification": "pending",
-      "deployment_target": "auto_or_local"
+      "deployment_target": "auto_or_local",
+      "rights_review": {
+        "date": "2026-12-08",
+        "source_url": "https://www.fiehnlab.ucdavis.edu/projects/FiehnLib/",
+        "status": "Lab page describes CC BY for parts of the software supplement; no whole-library or subset spectrum redistribution grant verified. Specific file contents and license version not verified."
+      }
     },
     {
       "id": "metabolights",
