@@ -14,7 +14,7 @@
 
 ## 项目状态
 
-截至已审查的 [Actions 47980436435](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47980436435)（2026-12-08 UTC）：首次核实 schedule 触发并完成运行，10 项作业、20 项软件回归测试通过，10 个产物已下载并通过 SHA-256 校验。尚不能据单次运行证明稳定的两小时周期。170 条候选资源记录（含子库及别名）不代表已集成工具；本轮文献检索 57/64 次成功、7 次 HTTP 429，跨分片去重后 985 个候选 DOI，尚未精读。MassBank 发行版筛查是资源覆盖统计，不是独立科学性能 Benchmark；MoNA 全库导入、独立性能验证、LLM 意图识别、专业执行器及科学研判运行时仍未完成。详见 [STATE.json](operations/STATE.json)。
+截至已审查的 [Actions 48009572295](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48009572295)（2026-12-08 UTC，push）：10 项作业、22 项软件回归测试通过，10 个产物已下载并通过 SHA-256 校验。文献请求限速及分片内延期策略的两项离线回归通过；本轮 64/64 次文献请求成功、无 HTTP 429 或延期，跨分片去重后 1,086 个候选 DOI（679 个有宽松题名信号，不是最终相关性审查），尚未精读。单次成功不证明长期限流已消除。此前 [47980436435](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47980436435) 首次核实 schedule 触发，尚不能证明稳定的两小时周期。170 条候选资源记录（含子库及别名）不代表已集成工具。MassBank 发行版筛查是资源覆盖统计，不是独立科学性能 Benchmark；MoNA 全库导入、独立性能验证、LLM 意图识别、专业执行器及科学研判运行时仍未完成。详见 [STATE.json](operations/STATE.json)。
 
 ## 项目入口
 
