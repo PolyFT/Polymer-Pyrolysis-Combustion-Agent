@@ -386,5 +386,26 @@
     "literature_records_before_cross_shard_dedup": 1013,
     "literature_unique_doi": 985,
     "notes": "First verified schedule invocation, not evidence of regular two-hour cadence. Metadata results include false positives (e.g. astronomy); not full-text review or cumulative additions. Baseline artifact explicitly synthetic_only=true. No new spectra, approved tools, independent performance or end-to-end scientific validation. No external code executed in review; no repeat provider queries. Keep existing rate-limit caution and civilian-only scope."
+  },
+  "latest_metadata_request_policy_review": {
+    "date": "2026-12-08",
+    "scope": "Generic bibliographic metadata service compliance only; no scientific analysis or dataset acquisition.",
+    "main_before_review": "432445a4be4a8245f0dd3461b6ef820887487765",
+    "latest_actions_run": 47980436435,
+    "latest_actions_created_utc": "2026-12-08T03:38:47Z",
+    "actions_jobs_listed": 10,
+    "actions_jobs_successful": 10,
+    "actions_artifact_metadata_count": 10,
+    "artifact_contents": "Previously audited; no repeat download. Repository-wide latest run unchanged.",
+    "provider_guidance": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/",
+    "observed_issue": "49 HTTP 429 in run 47915713567, 7 in run 47980436435; four concurrent discovery shards and no request pacing or defer logic in previous code.",
+    "changes": [
+      "Serialize literature-discovery matrix; leave unrelated jobs unchanged.",
+      "Pace anonymous list queries with a 1.1 second delay before each request.",
+      "On first HTTP 403 or 429 in a shard, record failure/Retry-After and mark remaining planned queries deferred, without immediate retries. Subsequent independent shards can still receive a rate-limit response.",
+      "Add two offline unit tests with mocked network and sleep; tests committed, not yet executed."
+    ],
+    "status": "code and test changes pending CI execution; no claim of live rate-limit improvement",
+    "limitations": "No live Crossref requests made; no new scientific data, resource count, tool approval or independent performance evidence. No personal email, credentials or new services introduced. Existing scientific scope and local queue unchanged."
   }
 }

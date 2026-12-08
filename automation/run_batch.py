@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -83,13 +84,20 @@ def discover(shard):
     cfg = json.loads((ROOT/"automation/topics.json").read_text())
     rows = {}
     queries = []
+    deferred_reason = None
     for topic in cfg["groups"][shard]:
         # Use relevance-first retrieval, not global citation/date ranking. Rank only within topical candidates.
         for scope, recent in [("all_time",False),("recent",True)]:
+            if deferred_reason is not None:
+                queries.append({"topic":topic,"scope":scope,"status":"deferred","reason":deferred_reason})
+                continue
             params = {"query.title":topic,"rows":str(cfg["per_query"]),"select":"DOI,title,published,is-referenced-by-count,container-title,URL"}
             if recent:
                 params["filter"]="from-pub-date:"+str(TODAY.year-2)+"-01-01"
             try:
+                # Anonymous list queries: conservatively stay below one request/second.
+                # The workflow also serializes discovery shards.
+                time.sleep(1.1)
                 _,_,body = fetch("https://api.crossref.org/works?"+urllib.parse.urlencode(params))
                 items = json.loads(body)["message"]["items"]
                 for item in items:
@@ -102,13 +110,17 @@ def discover(shard):
                         rows[doi]["topics"].append(topic)
                 queries.append({"topic":topic,"scope":scope,"status":"ok","count":len(items)})
             except Exception as exc:
-                queries.append({"topic":topic,"scope":scope,**failure(exc)})
+                details = failure(exc)
+                queries.append({"topic":topic,"scope":scope,**details})
+                if details["http_status"] in (403, 429):
+                    # Do not retry or continue this shard against a blocked/limited service.
+                    deferred_reason = "provider_http_" + str(details["http_status"])
     # Broad title signal only; no final relevance claim. Keep unflagged records for manual review.
     for row in rows.values():
         title=row["title"].lower()
         row["title_domain_signal"]=bool(re.search(r"mass spectr|electron.ionization|gc.ms|spectral|infrared|ftir|pyrolys|combustion|flame|chemical kinetics|reaction mechanism|chemical structure|molecular spectr|multivariate curve|chemistry",title))
     ranked=sorted(rows.values(),key=lambda r:(r["title_domain_signal"],r.get("citation_count") or 0),reverse=True)
-    save(f"discover-{shard}",{"queries":queries,"records":ranked,"note":"Relevance-first candidate retrieval, citation ranking within results, title signal only. No full-text or final relevance claims."})
+    save(f"discover-{shard}",{"queries":queries,"records":ranked,"note":"Relevance-first candidate retrieval, citation ranking within results, title signal only. Deferred queries were not attempted; no full-text or final relevance claims."})
 
 
 def smoke_endpoints():
