@@ -57,7 +57,8 @@
     "Reviewed all 10 artifacts for run 47826721752; 170 resource records, 942 deduplicated candidate DOIs, 55/64 query attempts succeeded",
     "Run 47832569229: 18 regression tests passed, all 10 artifacts audited",
     "MSP ambiguous CI metadata and all-zero spectrum rejection guards added with synthetic regressions (new CI pending)",
-    "Run 47845830474: 20 regression tests passed, 10/10 jobs and all 10 artifacts reviewed; new integrity guards passed synthetic tests"
+    "Run 47845830474: 20 regression tests passed, 10/10 jobs and all 10 artifacts reviewed; new integrity guards passed synthetic tests",
+    "Run 48009572295: 22 regressions passed, 10/10 artifacts audited, 64/64 bibliographic queries successful after pacing and shard deferral changes; no independent scientific validation."
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -119,30 +120,33 @@
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 47915713567,
-    "head_sha": "ff8fe9557b7ea0577720ac92856dbab1271170b5",
+    "id": 48009572295,
+    "head_sha": "89cfcc36a60b47d5a3dd7371475c969a57dc68b1",
     "status": "completed",
     "conclusion": "success",
     "trigger": "push",
-    "completed_utc": "2026-12-07T20:49:20Z",
+    "completed_utc": "2026-12-08T07:25:10Z",
     "jobs_passed": 10,
     "artifacts": 10,
     "artifact_contents_reviewed": true,
     "artifact_sha256_matches": 10,
     "resources": 170,
-    "reachable": 146,
-    "endpoint_reachable": 80,
+    "endpoint_reachable": 79,
     "metadata_reachable": 66,
+    "reachable": 145,
     "missing_source": 17,
-    "unavailable": 7,
-    "candidate_rows_before_cross_shard_dedup": 290,
-    "candidate_dois": 288,
-    "queries_successful": 15,
+    "unavailable": 8,
+    "candidate_rows_before_cross_shard_dedup": 1117,
+    "candidate_dois": 1086,
+    "candidate_dois_with_title_domain_signal": 679,
+    "candidate_dois_without_title_domain_signal": 407,
+    "queries_successful": 64,
     "queries_total": 64,
-    "queries_http_429": 49,
+    "queries_http_429": 0,
+    "queries_deferred": 0,
     "endpoint_probes_passed": 5,
-    "regression_tests_passed": 20,
-    "note": "All ten ZIPs downloaded, SHA256 matched GitHub artifact metadata, JSON inspected. Regression job log confirms 20 tests; baseline is synthetic only. The 49 failed literature requests all returned HTTP 429 without Retry-After. Candidate count is this run only, not cumulative. Resource reachability unchanged. No independent performance result, new spectra, approved tools, or runtime deployment. Repository-wide schedule event filter returned zero runs; do not equate configured cron with execution."
+    "regression_tests_passed": 22,
+    "note": "All 10 artifact ZIPs downloaded, SHA-256 matched GitHub metadata, JSON read. Regression log confirms exact head and 22 passed tests including two mocked-network request-policy tests. 170 unique resource IDs and 64 unique topic/scope pairs; DOI count is per-run only. Baseline remains synthetic_only=true. No new spectra, scientific tool integration or independent performance validation. One successful run does not establish causal improvement or long-term rate-limit stability."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -405,7 +409,20 @@
       "On first HTTP 403 or 429 in a shard, record failure/Retry-After and mark remaining planned queries deferred, without immediate retries. Subsequent independent shards can still receive a rate-limit response.",
       "Add two offline unit tests with mocked network and sleep; tests committed, not yet executed."
     ],
-    "status": "code and test changes pending CI execution; no claim of live rate-limit improvement",
-    "limitations": "No live Crossref requests made; no new scientific data, resource count, tool approval or independent performance evidence. No personal email, credentials or new services introduced. Existing scientific scope and local queue unchanged."
+    "status": "verified CI and live metadata retrieval in one push run; long-term stability not established",
+    "limitations": "No live Crossref requests made; no new scientific data, resource count, tool approval or independent performance evidence. No personal email, credentials or new services introduced. Existing scientific scope and local queue unchanged.",
+    "acceptance": {
+      "run_id": 48009572295,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48009572295",
+      "regression_job_id": 147283954508,
+      "previous_queries_ok": 57,
+      "previous_http_429": 7,
+      "current_queries_ok": 64,
+      "current_http_429": 0,
+      "current_queries_deferred": 0,
+      "regression_tests_passed": 22,
+      "readme_commit": "1c5551b325bd350695bc4f41320d376bef253a5d",
+      "remaining_limitation": "Cross-shard circuit breaker not implemented; no evidence of need to modify further in this run. Candidate title signal is weak, not manual selection. No new provider requests initiated during review."
+    }
   }
 }
