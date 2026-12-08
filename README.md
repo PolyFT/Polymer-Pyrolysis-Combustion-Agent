@@ -14,7 +14,7 @@
 
 ## 项目状态
 
-截至已审查的 [Actions 47915713567](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47915713567)：架构 V2.2 已提交，20 项软件回归测试、10 项作业通过；170 条候选资源记录（含子库及别名）不代表已集成工具。MassBank 发行版筛查是资源覆盖统计，不是独立科学性能 Benchmark；MoNA 全库导入、独立性能验证、LLM 意图识别、专业执行器及科学研判运行时仍未完成。该次 Actions 由 push 触发，定时执行尚无已核实证据；文献检索 49/64 次返回 HTTP 429，不应将作业成功等同于检索完整。详见 [实际运行产物审查](operations/ACTIONS-REVIEW-2026-12-07.md) 与 [STATE.json](operations/STATE.json)。
+截至已审查的 [Actions 47980436435](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47980436435)（2026-12-08 UTC）：首次核实 schedule 触发并完成运行，10 项作业、20 项软件回归测试通过，10 个产物已下载并通过 SHA-256 校验。尚不能据单次运行证明稳定的两小时周期。170 条候选资源记录（含子库及别名）不代表已集成工具；本轮文献检索 57/64 次成功、7 次 HTTP 429，跨分片去重后 985 个候选 DOI，尚未精读。MassBank 发行版筛查是资源覆盖统计，不是独立科学性能 Benchmark；MoNA 全库导入、独立性能验证、LLM 意图识别、专业执行器及科学研判运行时仍未完成。详见 [STATE.json](operations/STATE.json)。
 
 ## 项目入口
 
