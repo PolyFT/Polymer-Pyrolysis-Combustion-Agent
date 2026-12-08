@@ -14,7 +14,7 @@
 
 ## 项目状态
 
-截至已审查的 [Actions 48049654412](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48049654412)（2026-12-08 UTC，push）：10 项作业、22 项软件回归测试通过，10 个产物已下载并通过 SHA-256 校验；10 项作业的 checkout 非持久化凭据配置已验收。连续两轮 64/64 次文献元数据请求成功、无 HTTP 429；最近一轮 1,087 个候选 DOI（679 个有宽松题名信号，尚未完成相关性复核或全文精读）。截至 2026-12-08，仓库级 Actions 列表恢复可读，仅返回一次 [schedule 触发](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47980436435)；工作流为 active，配置每两小时触发，但不能认定实际周期稳定。170 条候选资源记录（含子库及别名）不代表已集成工具。MassBank 发行版筛查是资源覆盖统计，不是独立科学性能 Benchmark；真实导入、独立性能验证及完整运行时验收仍未完成。详见 [STATE.json](operations/STATE.json)。
+截至已审查的 [Actions 48096354412](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48096354412)（2026-12-08 15:40 UTC，schedule，运行代码 e2baf185）：10 项作业、22 项软件回归测试通过，10 个产物已下载并通过 SHA-256 校验；10 项作业均检出预期提交并使用非持久化凭据配置。连续三轮 64/64 次文献元数据请求成功、无 HTTP 429；最近一轮 1,087 个候选 DOI（678 个有宽松题名信号，尚未完成相关性复核或全文精读，仍有天文学等误判）。仓库级 Actions 列表返回 35 次运行，至少两次 schedule 触发已实际确认（2026-12-08 03:38 与 15:40 UTC），间隔约 12 小时，不能认定配置的两小时周期稳定。170 条候选资源记录（含子库及别名）不代表已集成工具。MassBank 发行版筛查是资源覆盖统计，不是独立科学性能 Benchmark；真实导入、独立性能验证及完整运行时验收仍未完成。详见 [STATE.json](operations/STATE.json)。
 
 ## 项目入口
 
