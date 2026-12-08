@@ -492,5 +492,39 @@
       "license_url": "https://pasteur.epa.gov/license/sciencehub-license-non-epa-generated.html",
       "decision": "EPA catalog links to a non-EPA-generated-data disclaimer, not a public-domain grant for this file. Actual spectrum phase, file contents, reuse rights and independent evaluation suitability not verified. Do not ingest or redistribute on the basis of public access."
     }
+  },
+  "latest_schedule_history_check": {
+    "date": "2026-12-08",
+    "scope": "Repository documentation and generic Actions schedule observation only",
+    "main_before_review": "85415b93acb7aa64e0ab8789e91adfae4cea7c10",
+    "repository_default_branch": "main",
+    "workflow_id": 444118476,
+    "workflow_state": "active",
+    "cron": "23 */2 * * *",
+    "repository_run_list": {
+      "available": true,
+      "total_count": 34,
+      "latest_run_id": 48049654412,
+      "latest_event": "push",
+      "latest_created_at": "2026-12-08T11:25:43Z",
+      "latest_head_sha": "99384203e03915c6e26ddaf799b7c25991e4aa6a",
+      "latest_conclusion": "success",
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "artifact_contents": "Previously verified; no repeat download."
+    },
+    "repository_schedule_query": {
+      "total_count": 1,
+      "run_id": 47980436435,
+      "created_at": "2026-12-08T03:38:47Z",
+      "conclusion": "success"
+    },
+    "limitation": "Workflow-specific event-filtered list not accessible through current connection; repository-wide event-filtered list is readable and returns only one scheduled run. No evidence of stable two-hour cadence. Cause not established; GitHub documents possible schedule delays or dropped runs.",
+    "source": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows",
+    "decision": "No schedule change, manual rerun, external provider query or scientific code change; existing off-hour-minute configuration and active state verified. Avoid repeated downloads and repeat notifications. README updated to latest previously verified CI result.",
+    "readme_commit": "6772a239c7910deb8a9de140df962c97007cdd74",
+    "new_spectrum_imports": 0,
+    "new_approved_tools": 0,
+    "new_independent_scientific_results": 0
   }
 }
