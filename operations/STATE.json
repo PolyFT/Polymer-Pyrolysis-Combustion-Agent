@@ -335,5 +335,29 @@
     "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47915713567",
     "result": "New push-triggered run independently audited; no additional scientific integration or validation. Respect provider rate limits; defer unavailable metadata requests rather than retrying immediately or increasing concurrency. No external code executed.",
     "scheduled_runs_returned": 0
+  },
+  "latest_status_consistency_review": {
+    "date": "2026-12-08",
+    "main_before_review": "b3c1e5ebe3c57862850c04fb5745d0952b915fd5",
+    "readme_commit": "3494463581fe9e893897e5e34762fdf046b19f73",
+    "actions": {
+      "scope": "commit-filtered queries for previous main head; prior run metadata rechecked",
+      "new_head_runs_returned": {
+        "push": 0,
+        "schedule": 0,
+        "workflow_dispatch": 0
+      },
+      "latest_previously_audited_run": 47915713567,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_redownloaded": false
+    },
+    "classification": {
+      "latest_benchmark_field": "legacy pointer to MassBank resource census; not a scientific performance benchmark",
+      "last_actions_run_field": "historical MassBank census run; latest open-integration review is stored separately",
+      "independent_performance_verified": false,
+      "approved_tools_added": 0
+    },
+    "result": "Corrected stale README status and documented difference between resource coverage, software regression and independent scientific performance. No new spectrum imports, scientific results or external code execution. Deferred literature-provider requests following documented rate limiting."
   }
 }
