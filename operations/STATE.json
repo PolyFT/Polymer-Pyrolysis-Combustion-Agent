@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -119,26 +119,30 @@
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 47845830474,
-    "head_sha": "09dd88b3c9280dc0673736eb034cecf58efa71c9",
+    "id": 47915713567,
+    "head_sha": "ff8fe9557b7ea0577720ac92856dbab1271170b5",
     "status": "completed",
     "conclusion": "success",
+    "trigger": "push",
+    "completed_utc": "2026-12-07T20:49:20Z",
     "jobs_passed": 10,
-    "artifact_contents_reviewed": true,
     "artifacts": 10,
+    "artifact_contents_reviewed": true,
+    "artifact_sha256_matches": 10,
     "resources": 170,
     "reachable": 146,
     "endpoint_reachable": 80,
     "metadata_reachable": 66,
     "missing_source": 17,
     "unavailable": 7,
-    "candidate_rows_before_cross_shard_dedup": 1054,
-    "candidate_dois": 1024,
-    "queries_successful": 60,
+    "candidate_rows_before_cross_shard_dedup": 290,
+    "candidate_dois": 288,
+    "queries_successful": 15,
     "queries_total": 64,
+    "queries_http_429": 49,
     "endpoint_probes_passed": 5,
     "regression_tests_passed": 20,
-    "note": "All 10 ZIPs opened and JSON reviewed; regression log confirms 20 tests including CI-conflict and zero-signal guards. Baseline explicitly synthetic; MoNA probe is not EI validation. No new full import or independent scientific test. Scheduled trigger not observed for this head."
+    "note": "All ten ZIPs downloaded, SHA256 matched GitHub artifact metadata, JSON inspected. Regression job log confirms 20 tests; baseline is synthetic only. The 49 failed literature requests all returned HTTP 429 without Retry-After. Candidate count is this run only, not cumulative. Resource reachability unchanged. No independent performance result, new spectra, approved tools, or runtime deployment. Repository-wide schedule event filter returned zero runs; do not equate configured cron with execution."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -323,5 +327,13 @@
       "note": "Commit-filtered queries only; no new execution confirmed; previous artifacts unchanged in listing."
     },
     "result": "Metadata and data-rights clarification only. No new spectra downloaded, no code run, no scientific performance measured. No change to approved tools or tested library counts."
+  },
+  "latest_actions_artifact_audit": {
+    "date": "2026-12-08",
+    "scope": "civilian analytical spectroscopy project evidence and software audit",
+    "main_observed": "746578e4ea1aab3c12d2ca5fed613c86ff25779e",
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47915713567",
+    "result": "New push-triggered run independently audited; no additional scientific integration or validation. Respect provider rate limits; defer unavailable metadata requests rather than retrying immediately or increasing concurrency. No external code executed.",
+    "scheduled_runs_returned": 0
   }
 }
