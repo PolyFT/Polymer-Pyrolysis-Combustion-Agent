@@ -424,5 +424,41 @@
       "readme_commit": "1c5551b325bd350695bc4f41320d376bef253a5d",
       "remaining_limitation": "Cross-shard circuit breaker not implemented; no evidence of need to modify further in this run. Candidate title signal is weak, not manual selection. No new provider requests initiated during review."
     }
+  },
+  "latest_ci_credential_review": {
+    "date": "2026-12-08",
+    "scope": "Generic CI credential minimization and bibliographic metadata licensing; civilian project governance only.",
+    "main_before_review": "2e884afb4b65e9dc62c5ec5f84045b8d72e34ec9",
+    "previous_run": {
+      "id": 48009572295,
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "artifact_contents": "Previously audited; not downloaded again.",
+      "new_runs_on_previous_head": "No push, schedule or workflow_dispatch results returned by commit-filtered queries. Repository-wide list not accessible."
+    },
+    "source": "https://github.com/actions/checkout/blob/v4/README.md",
+    "change_commit": "99384203e03915c6e26ddaf799b7c25991e4aa6a",
+    "change": "Opt out of storing checkout tokens in local Git config in all four job definitions in open-integration.yml. Keep contents: read and the existing explicit per-step GitHub API token usage; no runner, service, dependency or scientific code changes.",
+    "static_readback": {
+      "checkout_steps": 4,
+      "nonpersisting_steps": 4,
+      "read_only_permissions": true,
+      "explicit_token_steps": 2,
+      "only_github_hosted": true
+    },
+    "new_push_runs": [
+      {
+        "id": 48049654412,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "acceptance": "Configuration read back from main; runtime verification pending. Does not establish that any credential leak previously occurred. No secrets read or stored.",
+    "metadata_license": {
+      "source": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+      "finding": "Bibliographic facts and Crossref-generated data are reusable; abstracts retain publisher/author rights. Reviewed discover() output allowlist; currently selects only DOI/title/publication/citation count/journal/URL and emits bibliographic metadata, not abstracts or full text. Metadata availability does not authorize reuse of linked content."
+    },
+    "next": "Verify new workflow run when available; do not repeatedly fetch unchanged artifacts or manually rerun discovery.",
+    "scientific_progress": "No new spectra, tool integration, benchmark results or scientific code executed; no new external package or provider requests."
   }
 }
