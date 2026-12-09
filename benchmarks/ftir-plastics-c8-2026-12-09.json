@@ -1,0 +1,538 @@
+{
+  "kind": "source-local solid-polymer six-class test, not gas or TG-FTIR",
+  "source": {
+    "doi": "10.5281/zenodo.10736650",
+    "paper": "10.1016/j.dib.2024.110612",
+    "license": "CC BY 4.0",
+    "source_member": "FTIR-PLASTIC-c8/FTIR_PLASTIC_c8.csv",
+    "sha256": "6bb19ed6abe54e6d3734d2170c0ebce15ac839db2ec2521b4c9ab436820adbd7",
+    "crc32": "d6fb4a1e",
+    "whole_archive_downloaded": false
+  },
+  "input": {
+    "rows": 3000,
+    "classes": [
+      "HDPE",
+      "LDPE",
+      "PET",
+      "PP",
+      "PS",
+      "PVC"
+    ],
+    "unique_source_sample_ids": 3000,
+    "physical_lots_identified": false,
+    "rows_scored": 1782,
+    "no_exact_duplicate_remaining": true,
+    "duplicate_audit": {
+      "exact_duplicate_groups": 608,
+      "rows_removed": 1218,
+      "cross_ordinal_fold_duplicate_groups": 495,
+      "conflicting_label_duplicate_groups": 0,
+      "removed_by_label": {
+        "HDPE": 6,
+        "LDPE": 401,
+        "PET": 7,
+        "PP": 2,
+        "PS": 402,
+        "PVC": 400
+      }
+    },
+    "grid_cm_inverse": [
+      399.1927,
+      4001.5688
+    ],
+    "points": 1869,
+    "archive_metadata_claimed_points": 1884,
+    "resolution_setting_cm_inverse": 8
+  },
+  "split": "Five held-out contiguous blocks of sample ordinals 1–100, etc.; each block is shared across all class labels. All rows in every exact duplicate group are removed before training or testing. No ordinal crosses folds. Not an independent lab or instrument.",
+  "algorithm": "Center and normalize first differences of transmittance per sample; correlate a test spectrum with six training-only mean templates. No parameter tuning.",
+  "numpy": "2.3.5",
+  "solid_baseline": {
+    "n": 1782,
+    "correct": 1632,
+    "accuracy": 0.9158249158249159,
+    "balanced_accuracy": 0.8666211825652793,
+    "recall_by_label": {
+      "HDPE": 0.854251012145749,
+      "LDPE": 1.0,
+      "PET": 0.9817444219066938,
+      "PP": 0.9839357429718876,
+      "PS": 0.4897959183673469,
+      "PVC": 0.89
+    },
+    "confusion_true_rows": [
+      [
+        422,
+        43,
+        0,
+        0,
+        0,
+        29
+      ],
+      [
+        0,
+        99,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        484,
+        0,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        490,
+        4,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        50,
+        48,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        11,
+        89
+      ]
+    ]
+  },
+  "majority_control": {
+    "n": 1782,
+    "correct": 498,
+    "accuracy": 0.27946127946127947,
+    "balanced_accuracy": 0.16666666666666666,
+    "recall_by_label": {
+      "HDPE": 0.0,
+      "LDPE": 0.0,
+      "PET": 0.0,
+      "PP": 1.0,
+      "PS": 0.0,
+      "PVC": 0.0
+    },
+    "confusion_true_rows": [
+      [
+        0,
+        0,
+        0,
+        494,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        99,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        493,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        498,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        98,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0
+      ]
+    ]
+  },
+  "folds": [
+    {
+      "source_ordinal": [
+        1,
+        100
+      ],
+      "fit_rows": 1423,
+      "score": {
+        "n": 359,
+        "correct": 324,
+        "accuracy": 0.9025069637883009,
+        "balanced_accuracy": 0.8518193967163038,
+        "recall_by_label": {
+          "HDPE": 0.845360824742268,
+          "LDPE": 1.0,
+          "PET": 0.98,
+          "PP": 0.98,
+          "PS": 0.4166666666666667,
+          "PVC": 0.8888888888888888
+        },
+        "confusion_true_rows": [
+          [
+            82,
+            10,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            98,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            98,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            14,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "source_ordinal": [
+        101,
+        200
+      ],
+      "fit_rows": 1421,
+      "score": {
+        "n": 361,
+        "correct": 337,
+        "accuracy": 0.9335180055401662,
+        "balanced_accuracy": 0.8804604160504782,
+        "recall_by_label": {
+          "HDPE": 0.95,
+          "LDPE": 1.0,
+          "PET": 0.9693877551020408,
+          "PP": 0.97,
+          "PS": 0.5238095238095238,
+          "PVC": 0.8695652173913043
+        },
+        "confusion_true_rows": [
+          [
+            95,
+            1,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            19,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            95,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            97,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            10,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "source_ordinal": [
+        201,
+        300
+      ],
+      "fit_rows": 1447,
+      "score": {
+        "n": 335,
+        "correct": 296,
+        "accuracy": 0.8835820895522388,
+        "balanced_accuracy": 0.8489258861439314,
+        "recall_by_label": {
+          "HDPE": 0.7244897959183674,
+          "LDPE": 1.0,
+          "PET": 0.9894736842105263,
+          "PP": 0.9795918367346939,
+          "PS": 0.4,
+          "PVC": 1.0
+        },
+        "confusion_true_rows": [
+          [
+            71,
+            18,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            18,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            94,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            96,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "source_ordinal": [
+        301,
+        400
+      ],
+      "fit_rows": 1422,
+      "score": {
+        "n": 360,
+        "correct": 331,
+        "accuracy": 0.9194444444444444,
+        "balanced_accuracy": 0.8749270904534062,
+        "recall_by_label": {
+          "HDPE": 0.8484848484848485,
+          "LDPE": 1.0,
+          "PET": 0.98,
+          "PP": 0.99,
+          "PS": 0.5263157894736842,
+          "PVC": 0.9047619047619048
+        },
+        "confusion_true_rows": [
+          [
+            84,
+            9,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            21,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            98,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            99,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "source_ordinal": [
+        401,
+        500
+      ],
+      "fit_rows": 1415,
+      "score": {
+        "n": 367,
+        "correct": 344,
+        "accuracy": 0.9373297002724795,
+        "balanced_accuracy": 0.886799870045484,
+        "recall_by_label": {
+          "HDPE": 0.9,
+          "LDPE": 1.0,
+          "PET": 0.99,
+          "PP": 1.0,
+          "PS": 0.5789473684210527,
+          "PVC": 0.8518518518518519
+        },
+        "confusion_true_rows": [
+          [
+            90,
+            5,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            21,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            99,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            23
+          ]
+        ]
+      }
+    }
+  ],
+  "gas_phase_recognition_performed": false,
+  "source_member_spectra_not_republished": true
+}

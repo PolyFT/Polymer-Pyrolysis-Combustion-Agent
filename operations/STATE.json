@@ -893,5 +893,210 @@
       "no_exact_cross_fold_duplicates": true
     },
     "status": "real_measured_pilot_not_usable_without_better_false_positive_control"
+  },
+  "public_civilian_solid_ftir_c8": {
+    "date_beijing": "2026-12-09 19:00 evening window",
+    "kind": "executed_source_local_auxiliary_only",
+    "scope": "public civilian solid FTIR spectra, no gas or TG-FTIR label claims",
+    "source": {
+      "doi": "10.5281/zenodo.10736650",
+      "paper": "10.1016/j.dib.2024.110612",
+      "license": "CC BY 4.0",
+      "source_member": "FTIR-PLASTIC-c8/FTIR_PLASTIC_c8.csv",
+      "sha256": "6bb19ed6abe54e6d3734d2170c0ebce15ac839db2ec2521b4c9ab436820adbd7",
+      "crc32": "d6fb4a1e",
+      "whole_archive_downloaded": false
+    },
+    "input": {
+      "rows": 3000,
+      "classes": [
+        "HDPE",
+        "LDPE",
+        "PET",
+        "PP",
+        "PS",
+        "PVC"
+      ],
+      "unique_source_sample_ids": 3000,
+      "physical_lots_identified": false,
+      "rows_scored": 1782,
+      "no_exact_duplicate_remaining": true,
+      "duplicate_audit": {
+        "exact_duplicate_groups": 608,
+        "rows_removed": 1218,
+        "cross_ordinal_fold_duplicate_groups": 495,
+        "conflicting_label_duplicate_groups": 0,
+        "removed_by_label": {
+          "HDPE": 6,
+          "LDPE": 401,
+          "PET": 7,
+          "PP": 2,
+          "PS": 402,
+          "PVC": 400
+        }
+      },
+      "grid_cm_inverse": [
+        399.1927,
+        4001.5688
+      ],
+      "points": 1869,
+      "archive_metadata_claimed_points": 1884,
+      "resolution_setting_cm_inverse": 8
+    },
+    "split": "Five held-out contiguous blocks of sample ordinals 1–100, etc.; each block is shared across all class labels. All rows in every exact duplicate group are removed before training or testing. No ordinal crosses folds. Not an independent lab or instrument.",
+    "baseline": {
+      "n": 1782,
+      "correct": 1632,
+      "accuracy": 0.9158249158249159,
+      "balanced_accuracy": 0.8666211825652793,
+      "recall_by_label": {
+        "HDPE": 0.854251012145749,
+        "LDPE": 1,
+        "PET": 0.9817444219066938,
+        "PP": 0.9839357429718876,
+        "PS": 0.4897959183673469,
+        "PVC": 0.89
+      },
+      "confusion_true_rows": [
+        [
+          422,
+          43,
+          0,
+          0,
+          0,
+          29
+        ],
+        [
+          0,
+          99,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          484,
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          490,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          48,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          11,
+          89
+        ]
+      ]
+    },
+    "majority_control": {
+      "n": 1782,
+      "correct": 498,
+      "accuracy": 0.27946127946127947,
+      "balanced_accuracy": 0.16666666666666666,
+      "recall_by_label": {
+        "HDPE": 0,
+        "LDPE": 0,
+        "PET": 0,
+        "PP": 1,
+        "PS": 0,
+        "PVC": 0
+      },
+      "confusion_true_rows": [
+        [
+          0,
+          0,
+          0,
+          494,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          99,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          493,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          498,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          98,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          100,
+          0,
+          0
+        ]
+      ]
+    },
+    "artifacts": {
+      "script": "benchmarks/ftir_plastics_c8_baseline.py",
+      "metrics": "benchmarks/ftir-plastics-c8-2026-12-09.json",
+      "documentation": "operations/LOCAL-INTEGRATION.md",
+      "results_sha256": "93ad4f4c8662d41e02989e178812ef8d314f7bd5ec84fd32adc403ba683ffeb7"
+    },
+    "tests": {
+      "exact_same_json_rerun": true,
+      "wrong_member_hash_fails_closed": true
+    },
+    "raw_data_republished": false,
+    "user_private_data_accessed": false,
+    "gas_phase": {
+      "score": null,
+      "blocker": "No matched wavelength-resolved raw gas test spectra with independently verified composition labels in either examined open archive.",
+      "sources": [
+        {
+          "doi": "10.5281/zenodo.18608659",
+          "data_scope": "calibration mixture compositions and retrieved concentration summaries; no raw spectra"
+        },
+        {
+          "doi": "10.1021/acs.analchem.5c03975.s002",
+          "data_scope": "public CC BY-NC 4.0 text and figures, no untreated linked spectra and label files admitted"
+        }
+      ]
+    }
   }
 }
