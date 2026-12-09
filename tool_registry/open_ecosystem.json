@@ -1109,7 +1109,19 @@
         "microbial": 54594,
         "environmental": 183427
       },
-      "known_limitations": "Predicted only; not independently validated experimental references; count overlap; check license/API"
+      "known_limitations": "Predicted only; not independently validated experimental references; count overlap; check license/API",
+      "paper_doi": "10.1093/nar/gkae425",
+      "catalog_review": {
+        "date": "2026-12-08",
+        "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11223868/",
+        "catalog_url": "https://gcms-id.ca/downloads",
+        "catalog_nist20_predicted_entries": 112156,
+        "paper_compound_identification_nist20_reported_entries": 265920,
+        "classification": "predicted only",
+        "rights": "Free access is reported; explicit file-level redistribution grant not verified.",
+        "count_note": "Different snapshots/counting units possible; discrepancy unresolved; do not sum subsets as unique compounds or count as measured references.",
+        "status": "metadata reviewed only; no file retrieved"
+      }
     },
     {
       "id": "swgdrug",
