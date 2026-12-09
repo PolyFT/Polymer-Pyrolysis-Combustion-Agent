@@ -657,5 +657,47 @@
     "new_approved_tools": 0,
     "new_independent_scientific_results": 0,
     "tests": "No executable change or test run; JSON structure and registry count verified before update. No external code executed or data files downloaded."
+  },
+  "latest_run_and_catalog_review": {
+    "date": "2026-12-08",
+    "scope": "Generic CI evidence and civilian analytical spectroscopy bibliographic/data-rights audit only",
+    "main_observed": "3c7d54a942290a84952b88655c53f8c0094b79d1",
+    "actions": {
+      "run_id": 48184136154,
+      "head_sha": "dfc2f0eba98daeebc61333497010e6ab4909a946",
+      "event": "push",
+      "created_at_utc": "2026-12-08T23:11:06Z",
+      "jobs_successful": 10,
+      "regression_tests": 24,
+      "regression_checkout_verified": true,
+      "artifacts_downloaded": 10,
+      "artifact_sha256_matches": 10,
+      "artifact_json_reviewed": 10,
+      "resource_records": 170,
+      "endpoint_reachable": 79,
+      "metadata_reachable": 66,
+      "needs_source": 17,
+      "unavailable": 8,
+      "queries_successful": 64,
+      "queries_total": 64,
+      "http_429": 0,
+      "rows_before_dedup": 1117,
+      "unique_doi": 1085,
+      "broad_title_signal": 677,
+      "missing_review_flags": 0,
+      "unique_astronomy_flagged": 1,
+      "endpoint_responses_checked": 5,
+      "synthetic_baseline": true,
+      "repository_runs_listed_total": 37,
+      "limitation": "Only regression checkout/log independently read this round. All ten ZIP hashes match API digests. No new independent scientific result; no full-text or relevance validation; no additional scheduled run in latest five."
+    },
+    "gcms_id": {
+      "paper_doi": "10.1093/nar/gkae425",
+      "first_published": "2024-05-23",
+      "source": "https://gcms-id.ca/downloads",
+      "paper_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11223868/",
+      "finding": "Current catalog reports 112156 predicted NIST20 entries versus 265920 in the paper's compound identification section. Different snapshot or counting definition possible; cause not established. Do not equate rows, parent molecules, derivatives or distinct spectra. Free access and article open access do not establish dataset/model redistribution permission. Predicted only, not experimental EI. Existing registry counts retained; no new records or files acquired."
+    },
+    "result": "No executable modifications, new library imports, tool approvals, independent scientific results or external code execution. No repeat provider requests. Keep existing local licensing and independent validation gates."
   }
 }
