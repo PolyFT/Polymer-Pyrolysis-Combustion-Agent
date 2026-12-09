@@ -750,5 +750,39 @@
       "decision": "All jobs succeeded; non-blocking maintenance issue. Do not change versions or execute unreviewed external code in this round. Review upstream release changes and immutable versions before any migration; preserve existing read-only permissions and non-persistent credentials."
     },
     "limitations": "Two-hour schedule cadence still not established. No additional provider requests or scientific code changes. Candidate DOI counts are per-run, not cumulative, and no full-text relevance verification. The baseline artifact is synthetic. No new spectrum imports, approved tools, or independent scientific performance results; licensing and local data blockers unchanged."
+  },
+  "latest_ci_governance_review": {
+    "date_utc": "2026-12-09",
+    "scope": "Generic repository documentation and CI security configuration audit only; civilian scope and scientific acceptance gates unchanged.",
+    "main_before_review": "4fd0045ff595ab46f9bfe99ed7543a30628a1510",
+    "readme_commit": "699ffb90354b12369ce65c7e6a9d8c8bdf389adb",
+    "registry_files_parsed": 7,
+    "registry_record_count": 170,
+    "latest_run": {
+      "id": 48208934334,
+      "repository_runs_listed_total": 39,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; unchanged run, no repeat download."
+    },
+    "workflow_review": {
+      "files_read": [
+        ".github/workflows/open-integration.yml",
+        ".github/workflows/massbank-census.yml"
+      ],
+      "checkout_steps": 5,
+      "explicit_nonpersisting_steps": 4,
+      "permissions": "contents: read in both workflows",
+      "runner": "GitHub-hosted ubuntu-latest",
+      "new_finding": "massbank-census.yml census checkout lacks explicit persist-credentials: false. No authenticated git operation appears in its subsequent YAML steps. With checkout v4 default, read-only checkout credentials persist until cleanup; this is a configuration gap, not evidence of exposure.",
+      "sources": [
+        "https://github.com/actions/checkout/blob/v4/README.md",
+        "https://docs.github.com/en/actions/reference/security/secure-use"
+      ],
+      "decision": "Defer the census workflow edit to its next necessary maintenance change: modifying its YAML triggers a repeat full archive census. No new workflow run, new third-party code, dependency upgrade, or expanded permissions requested. Review immutable action versions and credential opt-out together before the next planned maintenance run."
+    },
+    "documentation": "README previously pointed to run 48144269797; now points to already verified run 48208934334 and avoids duplication of changing counters. Existing historical STATE fields retained. Latest audited open-integration run is latest_scheduled_runtime_review, not legacy last_actions_run.",
+    "validation": "Read both workflows and seven registry JSON files; read job/artifact metadata for unchanged latest run. No new executable changes or tests, no new dataset imports, tool approvals or scientific results."
   }
 }
