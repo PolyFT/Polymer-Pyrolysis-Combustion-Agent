@@ -1269,5 +1269,84 @@
     "new_scientific_tests": 0,
     "new_spectra": 0,
     "new_approved_tools": 0
+  },
+  "latest_public_ftir_index_recovery": {
+    "date_utc": "2026-12-09",
+    "main_before_review": "c5efbb115c8c9974675aabe60f0fcbb68471b8df",
+    "scope": "Public civilian environmental spectroscopy, official metadata and file inventory only; no model execution or dataset bytes ingested.",
+    "ci": {
+      "run_id": 48331521364,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously verified; no duplicate download."
+    },
+    "nrc": {
+      "doi": "10.4224/40003458",
+      "metadata_api": "https://api.datacite.org/dois/10.4224/40003458",
+      "official_index": "https://nrc-digital-repository.canada.ca/eng/view/object/?id=6fef0400-f3af-4f25-9fda-739c269ab5df",
+      "license": "CC BY-SA 4.0 (DataCite and NRC index agree)",
+      "publication_date": "2025-02-11",
+      "record_modified": "2025-11-21",
+      "files": [
+        {
+          "name": "TGA-FTIR library datasets.zip",
+          "reported_size": "120.8 MiB",
+          "date": "2025-02-11",
+          "url": "https://nrc-digital-repository.canada.ca/eng/view/dataset/?id=6fef0400-f3af-4f25-9fda-739c269ab5df&dsl=en"
+        },
+        {
+          "name": "TGA-FTIR Python notebooks.zip",
+          "reported_size": "46 KiB",
+          "date": "2025-04-28",
+          "url": "https://nrc-digital-repository.canada.ca/eng/view/dataset/?id=6fef0400-f3af-4f25-9fda-739c269ab5df&dp=2&dsl=en"
+        }
+      ],
+      "finding": "The official description identifies the large ZIP as the reference polymer library, not a separately labelled test-sample archive. The smaller ZIP contains notebooks for handling, library construction, training and analysis. Neither description establishes the exact measured mixture or blank file; do not assume they are included or independent.",
+      "download_attempt": "Local request for the small notebook ZIP failed DNS resolution. No bytes obtained or code executed. Next inspect archive member names and notebook text only in an isolated environment; if no uniquely labelled independent measured samples are supplied, retain feed-level test as unavailable."
+    },
+    "mendeley": {
+      "doi": "10.17632/ycrk9r4pfc.1",
+      "license": "CC BY 4.0 per dataset landing page",
+      "file_list_api": "https://data.mendeley.com/public-api/datasets/ycrk9r4pfc/files?folder_id=root&version=1",
+      "files_listed": 18,
+      "format": "XLSX",
+      "metadata_status": "Official root file inventory retrieved and parsed; all 18 entries have publisher-reported SHA-256 and file IDs. No hashes verified against bytes.",
+      "selected_metadata": [
+        {
+          "name": "CO2 - GAS - INFRARED SPECTRUM - MARCH - 2021 - LAB - EXPERIMENT.xlsx",
+          "id": "3204a7f6-09cf-4bbf-b4e1-05c35bbf374b",
+          "bytes": 348230,
+          "reported_sha256": "0edda3a679b90433f30cc92b5eb113428d4cd536252aa97de6898811a5201db7"
+        },
+        {
+          "name": "N2 GAS.xlsx",
+          "id": "310376e2-4b20-478b-bb83-10f8ded81679",
+          "bytes": 405562,
+          "reported_sha256": "6118193809f57a0cca5247d529ee010f770d0abe2d5f752e2eec458490512f27"
+        },
+        {
+          "name": "MIXTURE OF GASES SIMULATION.xlsx",
+          "id": "919702ac-cfac-4054-8d64-5d79416a0616",
+          "bytes": 118147,
+          "reported_sha256": "5a41ba670c6cf75b28923a85ce493fc96a0d5a1755d0670bb973d2db5b6f7e79"
+        },
+        {
+          "name": "COMBINED DATA OF CRITERIA AIR POLLUTANTS - FEB 2025.xlsx",
+          "id": "272faeb2-2f02-46c3-99d5-54e97ef740bf",
+          "bytes": 593585,
+          "reported_sha256": "a6518ef54ea67931b2c256f8f8e0995967bd53511e01d5996c42c83b415f23e1"
+        }
+      ],
+      "finding": "The explicitly simulation-named mixture workbook is excluded from measured-mixture evaluation. Other filenames include stock gas spectra, matrices and calculated background data. No independently labelled physical mixture is established by filenames; no workbook cells inspected.",
+      "next": "Read only authorized public benign reference and background spreadsheets locally as data, verify publisher SHA-256, acquisition conditions and actual labels. Treat any combined data as ambiguous until contents and provenance establish measurement and independence. No scoring before eligibility."
+    },
+    "decision": "Recovered previously inaccessible official metadata; this is an index-level advance, not a real spectrum import or scientific performance result. Do not rerun NRC PE/PET, Holt or C8. No CI or code changes, permissions changes, private data access, or external code execution.",
+    "private_data_accessed": false,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0
   }
 }
