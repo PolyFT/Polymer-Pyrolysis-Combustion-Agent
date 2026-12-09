@@ -119,45 +119,45 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "automation": {
-    "github_actions": "cron configured every 2 hours plus relevant pushes/manual; two observed schedule-triggered runs verified (47980436435 and 48096354412), about 12 hours apart; regular cadence not established",
+    "github_actions": "Two-hour cron configured; latest observed schedule-triggered run 48331521364 at 2026-12-09T15:03:43Z, previous schedule 48208934334 at 2026-12-09T01:56:06Z; observed gap 13 h 7 min 37 s, regular two-hour cadence not demonstrated.",
     "chatgpt_review": "every 2 hours; active as configured",
     "local_execution": "pending user-side environment setup",
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
   },
   "last_open_integration_review": {
-    "id": 48243144345,
-    "head_sha": "4b5ccbbba6f42e68f75c5bb06caf75bdcd02b753",
-    "created_at_utc": "2026-12-09T06:21:48Z",
+    "id": 48331521364,
+    "head_sha": "a48f753708182251d4e672a0fc6a6f59820d3c2c",
+    "created_at_utc": "2026-12-09T15:03:43Z",
     "status": "completed",
     "conclusion": "success",
-    "trigger": "push",
+    "trigger": "schedule",
     "jobs_passed": 10,
     "artifacts": 10,
     "artifact_contents_reviewed": true,
     "artifact_sha256_matches": 10,
     "resources": 170,
-    "endpoint_reachable": 77,
+    "endpoint_reachable": 78,
     "metadata_reachable": 66,
-    "reachable": 143,
+    "reachable": 144,
     "missing_source": 17,
-    "unavailable": 10,
-    "candidate_rows_before_cross_shard_dedup": 1118,
+    "unavailable": 9,
+    "candidate_rows_before_cross_shard_dedup": 1117,
     "candidate_dois": 1086,
-    "candidate_dois_with_title_domain_signal": 679,
-    "candidate_dois_without_title_domain_signal": 407,
+    "candidate_dois_with_title_domain_signal": 676,
+    "candidate_dois_without_title_domain_signal": 410,
     "queries_successful": 64,
     "queries_total": 64,
     "queries_http_429": 0,
     "queries_deferred": 0,
     "endpoint_probes_passed": 5,
     "regression_tests_passed": 26,
-    "regression_job_id": 148094930224,
+    "regression_job_id": 148401031795,
     "regression_checkout_verified": true,
     "registry_files_read": 7,
-    "repository_runs_listed_total": 40,
-    "flagged_title_rows": 1,
+    "repository_runs_listed_total": 41,
+    "flagged_doi_count": 1,
     "baseline_synthetic_only": true,
-    "note": "All ten ZIPs downloaded and JSON read; SHA-256 hashes match API metadata. Regression job log confirms exact main head checkout, nonpersistent credentials and 26 tests, including two TG-FTIR input-contract tests using software fixtures. This corroborates the existing local regression report, not a replay of the NRC or Holt measured datasets. Candidate DOI counts are not cumulative additions, relevance validation or full-text review. No new scientific data/model execution, library import, tool approval or independent performance result. Only existing public CI outputs inspected; no private experimental resources accessed. Separate public-instance evaluation remains deferred to its designated session; no overlapping evaluation or third-party execution."
+    "note": "All ten new ZIPs read and matched against API SHA-256; ZIP CRC and JSON parsing passed. Regression log confirms exact checked-out head, persist-credentials=false, 26 passing software tests and the existing Node 20 action warning. All seven registry files parsed. Scheduled run covers the NRC label review and solid C8 benchmark files, but does not execute the measured datasets. No scientific dataset rerun, third-party code execution, library import or new scientific performance evidence. No private data access. Candidate DOI counts are per-run and not newly validated literature."
   },
   "massbank_census": {
     "release": "2026.11",
@@ -344,12 +344,17 @@
     "result": "Metadata and data-rights clarification only. No new spectra downloaded, no code run, no scientific performance measured. No change to approved tools or tested library counts."
   },
   "latest_actions_artifact_audit": {
-    "date": "2026-12-08",
-    "scope": "civilian analytical spectroscopy project evidence and software audit",
-    "main_observed": "746578e4ea1aab3c12d2ca5fed613c86ff25779e",
-    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47915713567",
-    "result": "New push-triggered run independently audited; no additional scientific integration or validation. Respect provider rate limits; defer unavailable metadata requests rather than retrying immediately or increasing concurrency. No external code executed.",
-    "scheduled_runs_returned": 0
+    "date": "2026-12-09",
+    "scope": "Public CI evidence only",
+    "main_observed": "a48f753708182251d4e672a0fc6a6f59820d3c2c",
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48331521364",
+    "result": "New schedule run: ten jobs and ten verified artifacts; 26 software tests, no additional scientific integration or performance result.",
+    "schedule_gap_seconds": 47257,
+    "previous_schedule_run": 48208934334,
+    "regression_log_read": true,
+    "other_job_logs_read": false,
+    "existing_runtime_warning": "Node.js 20-declared checkout@v4, setup-python@v5 and upload-artifact@v4 forced to Node 24, observed again in regression log only; no dependency changes.",
+    "nrc_feed_label_followup": "Public literature search located the same original article; no new uniquely matched raw sample member was established. No dataset was downloaded or scored in this round."
   },
   "latest_status_consistency_review": {
     "date": "2026-12-08",
@@ -1098,8 +1103,7 @@
         }
       ]
     }
-  }
-,
+  },
   "nrc_feed_label_source_review": {
     "date_utc": "2026-12-09",
     "scope": "Public environmental microplastic literature and label provenance only; no new dataset run.",
