@@ -1099,4 +1099,65 @@
       ]
     }
   }
+,
+  "nrc_feed_label_source_review": {
+    "date_utc": "2026-12-09",
+    "scope": "Public environmental microplastic literature and label provenance only; no new dataset run.",
+    "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+    "article_full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+    "nrc_publication_record": "https://nrc-publications.canada.ca/eng/view/object/?id=81002e37-fc57-4565-b703-91406acdd365",
+    "article_license": "CC BY 4.0 per NRC publication record; separate from underlying data license.",
+    "dataset": "https://doi.org/10.4224/40003458",
+    "figure_6": {
+      "a": {
+        "feed_labels": [
+          "PE",
+          "PP"
+        ],
+        "type": "real spiked environmental matrix, pre-density-separation addition",
+        "raw_member": null
+      },
+      "b": {
+        "feed_labels": [
+          "PA",
+          "PET",
+          "PP",
+          "PE"
+        ],
+        "type": "real post-separation spiked matrix",
+        "raw_member": null,
+        "published_failure": "PET not detected by authors"
+      },
+      "d": {
+        "feed_labels": [],
+        "type": "matrix blank as reported by authors",
+        "raw_member": null
+      }
+    },
+    "published_table_1": {
+      "evaluation": "synthetic thermograms generated from reference library, sample-level feed labels, not measured gas molecules",
+      "n_thermograms": 1028,
+      "n_unique_combinations": 554,
+      "svc_hamming_accuracy": 0.87,
+      "svc_macro_f1": 0.91,
+      "not_ppca_metrics": true
+    },
+    "admission": "blocked: exact raw member and sample label linkage not verified. Only feed-polymer labels supported, not gas constituent truth.",
+    "access_attempt": "Public paper and NRC article record readable; dataset DOI and DataCite lookup failed in web retrieval and local network DNS. No source archive or raw test member retrieved in this round.",
+    "next": "Resolve original NRC dataset index and uniquely map labelled measured samples and blank to archive members before any independent feed-level evaluation. Gas-phase species/mixture scoring remains separate and unscored.",
+    "private_data_accessed": false,
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "ci": {
+      "latest_run": 48243144345,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; no duplicate download.",
+      "registry_files": 7,
+      "resource_records": 170
+    },
+    "decision": "No model rerun, no third-party execution, no changes to evaluation thresholds or evening benchmark. Retain prior scientific results without new performance claim."
+  }
 }
