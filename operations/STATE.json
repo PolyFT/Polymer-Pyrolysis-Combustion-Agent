@@ -59,7 +59,9 @@
     "MSP ambiguous CI metadata and all-zero spectrum rejection guards added with synthetic regressions (new CI pending)",
     "Run 47845830474: 20 regression tests passed, 10/10 jobs and all 10 artifacts reviewed; new integrity guards passed synthetic tests",
     "Run 48009572295: 22 regressions passed, 10/10 artifacts audited, 64/64 bibliographic queries successful after pacing and shard deferral changes; no independent scientific validation.",
-    "Run 48049654412: verified checkout credential setting in all ten job logs, 22 software regressions passed, 10 artifact hashes and JSON reviewed; second consecutive 64/64 metadata query result without HTTP 429."
+    "Run 48049654412: verified checkout credential setting in all ten job logs, 22 software regressions passed, 10 artifact hashes and JSON reviewed; second consecutive 64/64 metadata query result without HTTP 429.",
+    "NRC PE/PET locally replayed through measured TG–FTIR input contract: 2 exact archive members, 3 measured-evidence refusals and 1 deliberately perturbed-grid software control, 26 local tests; no species identification or data republication.",
+    "Holt v2 measured solid NIR/SWIR plastic-presence baseline replay (222 condition means, 6 substrate folds): balanced accuracy 55.56% versus 50.00% majority; only 1/6 negative controls recognized as negative. No gas or species accuracy inferred; original dataset remains outside Git."
   ],
   "not_completed": [
     "MoNA/Golm/HMDB actual imports and cross-source structure/spectrum deduplication",
@@ -78,6 +80,8 @@
     "MoNA revised parser actual licensed civilian sample execution and full import"
   ],
   "next": [
+    "Treat Holt as a separate auxiliary negative result. Before considering a solid-mixture approach useful, seek more negative controls and control false alarms in independent-source data; do not optimize the existing small holdout for leaderboard gains.",
+    "For gas-phase TG–FTIR only: qualify one independent measured specimen with constituent identity, matrix/background, gas-phase reference and instrument/condition metadata. Require measured mixtures with audited constituent labels for mixture scoring; don't relabel PE/PET feed IDs as component identity.",
     "Use one licensed, already-available civilian sample and a published held-out evaluation split; do not use same-library recovery as independent validation",
     "Reuse published evaluation sets and protocol rather than construct a new general benchmark; prioritize paper-linked capability gaps, verified real cases, then stop expanding equivalent tools",
     "Verify licensing/frozen IDs and holdout of a small existing publicly released civilian dataset.",
@@ -784,5 +788,103 @@
     },
     "documentation": "README previously pointed to run 48144269797; now points to already verified run 48208934334 and avoids duplication of changing counters. Existing historical STATE fields retained. Latest audited open-integration run is latest_scheduled_runtime_review, not legacy last_actions_run.",
     "validation": "Read both workflows and seven registry JSON files; read job/artifact metadata for unchanged latest run. No new executable changes or tests, no new dataset imports, tool approvals or scientific results."
+  },
+  "tgftir_measured_input_preflight": {
+    "date_beijing": "2026-12-09",
+    "status": "measured_inputs_read_fail_closed_no_component_identification",
+    "source": {
+      "doi": "10.4224/40003458",
+      "provider": "National Research Council Canada",
+      "license": "CC BY-SA 4.0 on source record",
+      "archive_member_crc_checked": true,
+      "full_archive_verified": false
+    },
+    "local_inputs": [
+      {
+        "polymer_feed": "PE",
+        "shape": [
+          260,
+          1660
+        ],
+        "sha256": "9a0f4abe9317140af29b4c0b5fb57ec913ad88a6ab73658983ae3d0596788e1c"
+      },
+      {
+        "polymer_feed": "PET",
+        "shape": [
+          260,
+          1660
+        ],
+        "sha256": "5f1d25f4cf9df27eb6700d214ea84e8cd2c1fdfc4460aa01865c0af4f3ac1f82"
+      }
+    ],
+    "reported_wavenumber_range_cm_inverse": [
+      800.3385,
+      3999.7638
+    ],
+    "local_entry_point": "python -m integrations.tgftir_preflight",
+    "local_software_regressions_passed": 26,
+    "new_contract_tests": 2,
+    "local_replay_expected_refusals": [
+      "missing_reference",
+      "identical_acquisition_not_independent",
+      "no_validated_component_identity_and_condition_contract",
+      "incompatible_wavenumber_grid"
+    ],
+    "experimental_mixture_truth_verified": false,
+    "scientific_recognition_performed": false,
+    "scientific_accuracy": null,
+    "raw_files_in_git": false
+  },
+  "holt_solid_nir_auxiliary": {
+    "role": "fixed within-source solid-mixture baseline, not gas-phase validation",
+    "source": {
+      "creator": "Zachary Holt",
+      "title": "NIR/SWIR Spectral Library of Plastic-Substrate Mixtures",
+      "version": "v2",
+      "doi": "10.5281/zenodo.14419753",
+      "url": "https://doi.org/10.5281/zenodo.14419753",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "file": "__Mean_Spectra_Reflectance.csv",
+      "sha256": "ed266ad79c0307f955ef97a153e9f42aa88ba0dc52a5187348d6608ef4f55e80",
+      "native_grid_nm": [
+        850,
+        2400
+      ],
+      "axis_points": 1551,
+      "columns": 228
+    },
+    "method": "Pearson 1NN on first differences; fixed leave-one-substrate-out splits; compared to training-fold majority; no tuning.",
+    "split": {
+      "held_out_substrates": 6,
+      "condition_means": 222,
+      "positive": 216,
+      "negative": 6,
+      "independent_batch_count": null,
+      "excluded_pure_reference_count": 6
+    },
+    "score": {
+      "correlation_1nn": {
+        "tn": 1,
+        "fp": 5,
+        "fn": 12,
+        "tp": 204,
+        "sensitivity": 0.9444444444444444,
+        "specificity": 0.16666666666666666,
+        "balanced_accuracy": 0.5555555555555556,
+        "n": 222
+      },
+      "majority": {
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "tp": 216,
+        "sensitivity": 1,
+        "specificity": 0,
+        "balanced_accuracy": 0.5,
+        "n": 222
+      },
+      "no_exact_cross_fold_duplicates": true
+    },
+    "status": "real_measured_pilot_not_usable_without_better_false_positive_control"
   }
 }

@@ -29,3 +29,28 @@
 公开样本 [GCMS000029](https://mona.fiehnlab.ucdavis.edu/spectra/display/GCMS000029) 的 comments 含明确实验 EI 标签；[matchms 的 MoNA MSP 测试文件](https://github.com/matchms/matchms/blob/master/tests/testdata/MoNA-export-GC-MS-first10.msp)（blob ae465de850d07bed9c33f6fdf2b5971d15f63ee6）将电离方式、MS 级别、记录 ID、许可写入带引号的 Comments 键值对。部分记录为 CC BY-NC-SA，不能假定所有 MoNA 数据均可自由再分发。仅查看元数据和文件格式，未将第三方谱图写入仓库。MSP 适配器现识别限定字段并排除矛盾 MS 级别、峰数不全的记录；experimental_reported/predicted_reported/unreviewed 是来源标签而非标准物质认证。实际全库导入、分组统计、衍生化和跨库去重待完成。Golm 样本中的 METB InChIKey 为母体身份而不一定是实际检测的 TMS 衍生物，不能直接将其用作去重键。
 
 2026-12-07 复核：Actions [47832569229](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/47832569229) 共18个回归测试通过、10个产物已审查；其中 MoNA 引号 Comments 解析和峰数校验用合成数据测试通过，不是实际谱库导入。公共测试文件的元数据已复核，但本轮本地网络无法解析下载域名，未运行真实样本。新增 CI 电离方式冲突及全零信号的拒收规则，新增合成回归待 CI；不增加库规模计数。后续仅在民用、授权数据上验证真实案例及既有公开测试协议。
+
+## 实测 TG–FTIR 输入检查（2026-12-09）
+
+使用 [NRC 固定数据记录](https://doi.org/10.4224/40003458) 中的 PE、PET 两个原始成员分别实跑本地入口：
+
+```sh
+python -m integrations.tgftir_preflight /path/to/observed.csv --reference /path/to/reference.csv
+python -m unittest discover -s tests
+```
+
+两个成员均为 260 帧，每帧 1,660 个波数点（800.3385–3999.7638 cm⁻¹），文件首列为记录温度，不是时间轴。通过成员 CRC 和 SHA-256 核对，不宣称已核验整个下载档案。原始谱及任何截取数组不入仓。按源协议使用公开数据，保留来源许可证。
+
+实测执行分别在缺参考谱、同一采集自比、相同导出波数但没有对应组分真值和工况契约三种情形停止；另用改动单一波数点的受控软件用例核验不兼容网格。26 项本地回归通过（原有 24 项、新增 2 项）。这些结果证明入口能识别不具备匹配条件的输入，**不是化学组分识别验收**。PE／PET 指进料；520 帧不能等价成 520 个独立试件，也不能直接提供混合气真值。后续以独立、带标签、可比工况的实测谱进入识别评估；已知组分的实测混合气单独核验。
+
+## 实测固体混合谱辅助基线（不属于 TG–FTIR 气体验收）
+
+Zachary Holt 的 [NIR/SWIR Spectral Library of Plastic-Substrate Mixtures v2](https://doi.org/10.5281/zenodo.14419753)，CC BY 4.0。用户自行取原版 `__Mean_Spectra_Reflectance.csv`，原数据不进入仓库。
+
+```sh
+python -m integrations.holt_presence_baseline /path/to/__Mean_Spectra_Reflectance.csv
+```
+
+固定反射光谱一阶差分、Pearson 最近邻 1NN，依次整组留出六种基底；排除六个独立纯塑料参考，不把重复光谱帧当独立样品。同一来源共 222 个留出条件均值（216 有塑料、6 无塑料），独立实物批次数未知。没有训练和留出间的完全重复谱，也没有调参。1NN 查出 204/216 个有塑料条件，却把 5/6 个空白误报为有塑料。平衡准确率 **55.56%**，恒报多数类为 50.00%；阴性仅六个，不宜据此主张稳定提升。这是在固体近红外测“有没有塑料”，不评估类型、浓度、气相分子或热解混合物。入口使用固定数据 SHA-256，实际做过同大小改动拒收测试，只输出汇总。
+
+下一步优先复用同领域公开标签。[NRC 原研究](https://doi.org/10.4224/40003458)讨论的添加已知塑料组分的样品可以另核，但需拿到原始测试成员及单独的样品组成标签，且不得拿进料组成代替气相产物标签。检验热解气体识别仍要独立成分确证、可比参考谱和可复现评价。
