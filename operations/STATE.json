@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -699,5 +699,56 @@
       "finding": "Current catalog reports 112156 predicted NIST20 entries versus 265920 in the paper's compound identification section. Different snapshot or counting definition possible; cause not established. Do not equate rows, parent molecules, derivatives or distinct spectra. Free access and article open access do not establish dataset/model redistribution permission. Predicted only, not experimental EI. Existing registry counts retained; no new records or files acquired."
     },
     "result": "No executable modifications, new library imports, tool approvals, independent scientific results or external code execution. No repeat provider requests. Keep existing local licensing and independent validation gates."
+  },
+  "latest_scheduled_runtime_review": {
+    "date_utc": "2026-12-09",
+    "main_observed": "4b3fbf734fbb95f30776c076107b172a4a6a1804",
+    "scope": "Generic CI evidence and maintenance only; civilian project scope unchanged.",
+    "run_id": 48208934334,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48208934334",
+    "created_at_utc": "2026-12-09T01:56:06Z",
+    "event": "schedule",
+    "previous_schedule_run": 48096354412,
+    "previous_schedule_utc": "2026-12-08T15:40:03Z",
+    "observed_interval": "10 h 16 min 3 s",
+    "repository_runs_listed_total": 39,
+    "intervening_push_run": {
+      "id": 48206284058,
+      "conclusion": "success",
+      "artifacts": "Not downloaded: same head as later schedule run."
+    },
+    "jobs_successful": 10,
+    "job_logs_read": 10,
+    "regression_tests_passed": 24,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_jsons_reviewed": 10,
+    "registry_files_read": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 76,
+    "metadata_reachable": 66,
+    "needs_source": 17,
+    "unavailable": 11,
+    "queries_ok": 64,
+    "queries_total": 64,
+    "http_429": 0,
+    "rows_before_dedup": 1118,
+    "unique_doi": 1087,
+    "broad_title_signal": 679,
+    "flagged_doi_count": 1,
+    "endpoint_records": 5,
+    "baseline_synthetic_only": true,
+    "runtime_warning": {
+      "observed_jobs": 10,
+      "actions": [
+        "actions/checkout@v4",
+        "actions/setup-python@v5",
+        "actions/upload-artifact@v4"
+      ],
+      "finding": "All ten job logs warn that these Node 20-declared actions are forced to run under Node 24. GitHub confirms Node 20 removal on 2026-09-23.",
+      "official_source": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "decision": "All jobs succeeded; non-blocking maintenance issue. Do not change versions or execute unreviewed external code in this round. Review upstream release changes and immutable versions before any migration; preserve existing read-only permissions and non-persistent credentials."
+    },
+    "limitations": "Two-hour schedule cadence still not established. No additional provider requests or scientific code changes. Candidate DOI counts are per-run, not cumulative, and no full-text relevance verification. The baseline artifact is synthetic. No new spectrum imports, approved tools, or independent scientific performance results; licensing and local data blockers unchanged."
   }
 }
