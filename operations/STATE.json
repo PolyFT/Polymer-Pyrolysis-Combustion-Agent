@@ -1214,5 +1214,60 @@
     "new_scientific_tests": 0,
     "new_spectra": 0,
     "new_approved_tools": 0
+  },
+  "latest_ambient_ftir_source_review": {
+    "date_utc": "2026-12-09",
+    "main_before_review": "c150f1fe127038ed0edcd3007befa00917c005ea",
+    "scope": "Public civilian environmental air-quality spectroscopy, metadata-only eligibility screen; no model runs.",
+    "ci": {
+      "run_id": 48331521364,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; current job and artifact metadata unchanged; not downloaded again."
+    },
+    "candidates": [
+      {
+        "doi": "10.17632/ycrk9r4pfc.1",
+        "url": "https://data.mendeley.com/datasets/ycrk9r4pfc/1",
+        "title": "FTIR Spectroscopy & Air Pollution Monitoring",
+        "version": 1,
+        "published": "2025-10-17",
+        "license_reported": "CC BY 4.0",
+        "reported_scope": "Authors describe FTIR measurements of stock air-pollutant samples, nitrogen and ambient air; background spectrum was computed, not an independent measurement.",
+        "source_type": "Reported measured gas data; actual file contents and raw spectral axes unverified.",
+        "admission": "Promising civilian gas metrology candidate only. Public landing page retrieved, but file list not exposed in retrieved text; public file endpoint inaccessible through web retrieval and local DNS failed. No raw data or independent labels verified. Ambient-air retrieved concentrations are not automatically independent truth.",
+        "local_queue": "Resolve version-1 official file list; inspect filenames, license and whether wavelength-resolved measurements and independently documented stock/sample identities are present. Keep stock references separate from test acquisitions. If raw data or independent labels are absent, retain as metadata only."
+      },
+      {
+        "url": "https://catalogue.ceda.ac.uk/uuid/ad00efa6f2b44d92aa1022e5b122bb22/",
+        "title": "GAUGE landfill FTIR greenhouse gas concentrations",
+        "published": "2019-09-24",
+        "catalog_latest_update": "2024-09-11",
+        "catalog_reported_access": "Open access; permitted use any.",
+        "reported_scope": "Instrument-derived gas concentration time series, two catalog files.",
+        "admission": "No wavelength-resolved query spectrum or independent composition labels established by catalog. Not admitted as gas recognition benchmark; no files downloaded."
+      },
+      {
+        "doi": "10.5065/wwxr-tp19",
+        "url": "https://data.ucar.edu/ja/dataset/ncar-acom-ftir-atmospheric-composition-dataset",
+        "title": "NCAR/ACOM FTIR Atmospheric Composition Dataset",
+        "license_reported": "CC0 for deposited NDACC data per catalog.",
+        "reported_scope": "Solar-viewing atmospheric measurements processed to constituent vertical profiles, metadata and uncertainty in GEOMS HDF files.",
+        "admission": "Catalog does not establish public raw test spectra paired with independent sample truth. Retrieved atmospheric profiles are not independent benchmark labels. No files downloaded; not admitted."
+      }
+    ],
+    "nrc": {
+      "doi": "10.4224/40003458",
+      "attempt": "Dataset DOI and DataCite endpoint inaccessible in web retrieval; local DataCite DNS failed. Article data availability statement remains readable.",
+      "decision": "Exact labelled measured sample member remains unresolved; no further repeat of PE/PET, Holt or C8."
+    },
+    "decision": "Prioritize the Mendeley source for bounded local file-level eligibility inspection rather than adding more solid or simulated benchmark results. Keep resource and scientific counts unchanged. No external code, private data, new runner or permission changes.",
+    "private_data_accessed": false,
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0
   }
 }
