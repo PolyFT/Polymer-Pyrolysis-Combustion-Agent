@@ -1163,5 +1163,56 @@
       "resource_records": 170
     },
     "decision": "No model rerun, no third-party execution, no changes to evaluation thresholds or evening benchmark. Retain prior scientific results without new performance claim."
+  },
+  "latest_public_ir_benchmark_admission_review": {
+    "date": "2026-12-09",
+    "scope": "Public civilian analytical spectroscopy bibliography and benchmark evidence classification; no model execution.",
+    "main_before_review": "4125653e67877e2db593bfa2e2e30381a5295de3",
+    "ci": {
+      "run_id": 48331521364,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously downloaded and verified; no duplicate download."
+    },
+    "candidates": [
+      {
+        "doi": "10.17632/m7d9bmgjbj.1",
+        "url": "https://data.mendeley.com/datasets/m7d9bmgjbj/1",
+        "published": "2026-11-09",
+        "license_reported": "CC BY 4.0 for deposited dataset; underlying NIST reference rights separate.",
+        "source_type": "simulated gas spectra and synthetic mixtures",
+        "reported_simulated_spectra": 3500,
+        "reported_reconstructed_synthetic_test_spectra": 13200,
+        "decision": "Not independent measured gas evidence. No files downloaded, no scripts executed, no paper performance verified."
+      },
+      {
+        "doi": "10.1039/D6SC01583B",
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2026/sc/d6sc01583b",
+        "published": "2026-06-01",
+        "data_url": "https://zenodo.org/records/19637299",
+        "source_type": "simulated gas and liquid spectra; measured liquid ATR mixtures",
+        "evidence": "Sections 2.2, 2.6, 5.1.2 and 5.2 distinguish linear combinations of simulated gas reference spectra from nine physically prepared liquid-phase mixtures. The reported up-to-100% gas-mixture identification result is from simulated mixtures, not independent measured gas. The nine blind experimental mixtures are liquid-phase ATR only.",
+        "rights": "Article CC BY 3.0 per publisher; archive file-level license not verified; v1 catalog indicates a later version exists.",
+        "decision": "Retain as literature-only methodological comparator; do not admit either result as independent measured gas or count as PPCA performance. No files downloaded or executed."
+      },
+      {
+        "doi": "10.18434/T45K5N",
+        "url": "https://www.nist.gov/srd/nist-standard-reference-database-35",
+        "catalog": "https://catalog.data.gov/dataset/nist-epa-gas-phase-infrared-database-jcamp-format-srd-35",
+        "source_type": "measured GC/IR reference library, normalized relative absorbance",
+        "reported_spectra": 5228,
+        "rights": "Public catalog metadata but NIST lists paid product; no purchase or file-level reuse clearance.",
+        "decision": "Not an open default library or independently labelled mixture benchmark; no acquisition."
+      }
+    ],
+    "nrc": "DOI still inaccessible via web retrieval; exact labelled sample member remains unresolved. No repeat of prior PE/PET, Holt or C8 evaluation.",
+    "decision": "Do not add resources to measured or approved counts. Preserve existing public-only measured sample qualification queue; no repeat evaluation of simulated or solid datasets for gas metrics.",
+    "private_data_accessed": false,
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0
   }
 }
