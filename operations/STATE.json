@@ -1533,5 +1533,40 @@
     "new_approved_tools": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_environmental_tgftir_crosscheck_2026_12_10": {
+    "date_utc": "2026-12-10",
+    "main_before_review": "9c168569e99e1abb11be63032a2c7f6725229f65",
+    "scope": "Public civilian environmental plastics and air monitoring publication metadata only",
+    "sources": [
+      {
+        "paper": "https://doi.org/10.1016/j.impact.2023.100467",
+        "index": "https://pubmed.ncbi.nlm.nih.gov/37196807/",
+        "authors": "Jung, Raghavendra, Patri",
+        "journal": "NanoImpact 30 (2023) 100467",
+        "reported_scope": "35 plastic materials of 12 polymer types; TGA-FTIR-GC/MS and Raman; polymer mixtures and consumer product identification.",
+        "decision": "Potential independent-source feed-polymer classification literature comparator only. No uniquely indexed downloadable paired raw test spectra, composition labels or dataset-level license established by this search. Do not treat the paper or figures as a data release or infer species-level truth. No import or scoring."
+      },
+      {
+        "catalog": "https://catalog.data.gov/dataset/ftir-qa-and-emission-data-example",
+        "file": "QA Summary of Surrogate Injections.xlsx",
+        "decision": "Catalog describes processed QA data rather than establishing paired raw wavelength-resolved spectra and independent constituent truth. Not admitted. No workbook downloaded."
+      }
+    ],
+    "nrc": "Original publication DOI 10.1021/acs.analchem.4c06775 confirms a library of 27 feed samples and a synthetic mixture evaluation alongside real polymer mixtures. Data availability names library and notebooks, without a uniquely mapped measured test-member list. This is not new raw data access; unresolved.",
+    "ci": {
+      "run_id": 48486369764,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; no repeat download."
+    },
+    "decision": "Retain current validation queue. No new executable resource, benchmark, data bytes or code. Do not expand scope or repeat earlier cases.",
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false
   }
 }
