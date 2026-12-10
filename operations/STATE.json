@@ -119,7 +119,7 @@
     "evidence": "benchmarks/massbank-2026.11-census.json"
   },
   "automation": {
-    "github_actions": "Two-hour cron configured; latest observed schedule-triggered run 48331521364 at 2026-12-09T15:03:43Z, previous schedule 48208934334 at 2026-12-09T01:56:06Z; observed gap 13 h 7 min 37 s, regular two-hour cadence not demonstrated.",
+    "github_actions": "Two-hour cron configured; use current_ci_evidence_pointer for latest observed schedule run and interval. Regular two-hour cadence not demonstrated.",
     "chatgpt_review": "every 2 hours; active as configured",
     "local_execution": "pending user-side environment setup",
     "massbank_census": "version-pinned Actions workflow, push/manual/monthly; full archive tested"
@@ -209,7 +209,7 @@
   "takeover": {
     "started_on": "2026-12-07",
     "base_sha": "2ed789069a644b8ee7763b947912a201dad2e85f",
-    "scope": "civilian polymer thermal analysis and spectroscopy only; private experimental materials remain local",
+    "scope": "Civilian polymer thermal analysis and spectroscopy only; exclusively authorized public data for current validation; no access to or use of user-owned experimental cases.",
     "goal": "reproducible local V1.0 and evidence-backed manuscript draft, then terminate concentrated feature expansion",
     "reviewed_ci": {
       "run_id": 47826721752,
@@ -1473,5 +1473,28 @@
     "new_spectra": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_public_only_governance_sync": {
+    "date_utc": "2026-12-10",
+    "main_before_review": "7047a7e954a733e6e0bf83799a5ad88d87183f6d",
+    "agents_commit": "52e3ebcf8bff47418cc1297b3cfc360c64608526",
+    "changes": [
+      "Explicitly carry the 2026-12-09 public-only constraint into AGENTS.md; private user experiments are excluded even as a local validation fallback.",
+      "Replace stale duplicated schedule evidence in automation.github_actions with the existing authoritative CI pointer; synchronize takeover scope."
+    ],
+    "ci": {
+      "run_id": 48486369764,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously verified, not downloaded again. No new run listed before documentation change."
+    },
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "limitations": "No independent measured gas benchmark qualified in this round; NRC paper data availability still names the reference library and notebooks, not a separate uniquely labelled measured test archive. No new data downloaded or scored. Documentation only, not runtime enforcement."
   }
 }
