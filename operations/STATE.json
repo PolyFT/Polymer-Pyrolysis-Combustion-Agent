@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -1348,5 +1348,38 @@
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "new_approved_tools": 0
+  },
+  "latest_miformer_data_admission_review": {
+    "date_utc": "2026-12-10",
+    "main_before_review": "8da4bb4409d78d7ff7ee3e6aa2717b071af9ab6f",
+    "scope": "Civilian environmental analytical spectroscopy publication and public repository metadata screening only.",
+    "paper": {
+      "doi": "10.1021/acs.analchem.5c03975",
+      "publication_date": "2025-10-17",
+      "citation": "Anal. Chem. 2025, 97, 23312–23320",
+      "evidence_location": "Materials and Methods, data set description; Data Availability",
+      "finding": "Reported mixture benchmark uses numerical combinations of measured single-component spectra. Instrument variation and measured references do not establish independently measured physical mixture labels. Previously inspected supplementary archive is distinct from the author-linked GitHub repository."
+    },
+    "author_repository": {
+      "url": "https://github.com/XuTairan/MI-Former",
+      "root_inventory": "README plus eight ZIP-named entries; three entries are only two bytes with the same Git blob SHA. No license file or license field in the repository metadata. No weights or executable code visible at root.",
+      "license_status": "Unresolved for repository data; the separate CC BY-NC 4.0 publisher supplement does not establish terms for GitHub archives.",
+      "inspection": "GitHub REST root metadata and README only; no archives downloaded or executed, no spectral data or chemical composition retrieved from repository."
+    },
+    "admission": "Not admitted as an independent measured-mixture benchmark. Retain literature provenance for evidence-type distinction only. No scoring or import; do not treat synthetic combinations as measured mixtures.",
+    "ci": {
+      "run_id": 48331521364,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; unchanged run, no duplicate downloads."
+    },
+    "remaining": "Mendeley file API local DNS resolution still fails; no raw workbook obtained. NRC test member mapping unresolved. Do not repeat prior solid/PE-PET cases.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false
   }
 }
