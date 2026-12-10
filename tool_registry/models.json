@@ -193,17 +193,28 @@
         "T05"
       ],
       "source_url": "https://github.com/rxn4chemistry/MultimodalAnalytical",
-      "paper_doi": null,
+      "paper_doi": "10.26434/chemrxiv-2025-vl4ng",
       "citation_count": null,
       "citation_source": null,
       "citation_date": null,
-      "license": null,
-      "model_weights": null,
+      "license": "MIT (source code only)",
+      "model_weights": "https://doi.org/10.5281/zenodo.22307573 (reported three checkpoints; not retrieved or validated)",
       "supported_elements": null,
       "dependencies": null,
-      "status": "discovered",
+      "status": "source_verified",
       "test_case": null,
-      "known_limitations": "verify training phase and mixtures"
+      "known_limitations": "2025 workshop report separates synthetic mixture evaluation from 15 experimentally measured ATR mixtures; no independent measured gas-phase mixture performance established. Zenodo v3 declares CDLA-Permissive-1.0 at record level, not a clearance of all weight/training-data rights. Source, archive metadata and evidence types checked; no external code, weights or data executed or downloaded. Retain for method review only, outside current gas-phase validation.",
+      "audit_date": "2026-12-10",
+      "source_review": {
+        "paper": "https://research.ibm.com/publications/language-model-enabled-structure-prediction-from-infrared-spectra-of-mixtures",
+        "archive": "https://zenodo.org/records/22307573",
+        "archive_version": "v3, 2026-09-04",
+        "record_license": "CDLA-Permissive-1.0",
+        "experimental_file": "experimental_data.tar",
+        "experimental_file_md5_reported": "bcdfd3f57273082bfb0f2e6c7d099983",
+        "checkpoint_md5_reported": "1148acb6d8e650b59a819113d8346fac",
+        "decision": "metadata verified; not admitted to measured gas benchmark; no new tool approval"
+      }
     },
     {
       "id": "chemprop-ir",
