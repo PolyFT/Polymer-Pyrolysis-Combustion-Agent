@@ -14,7 +14,7 @@
 
 ## 项目状态
 
-以 [STATE.json](operations/STATE.json) 的 `current_ci_evidence_pointer` 定位最新已核查的开放资源集成 CI；详细验收保留在对应历史记录。独立 MassBank census 的 `last_actions_run` 不代表最新开放资源集成运行。最新已审查的 [Actions 48331521364](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48331521364) 为 2026-12-09 15:03 UTC 的定时运行，其检出提交及产物验证见状态文件；此为软件回归和运行证据，不是当前 main 的重新测试或独立科学性能验证。资源可访问性、候选文献、真实数据导入、工具准入和独立科学性能分别记录。完整运行时验收仍未完成，两小时定时周期尚未稳定验证。现阶段只使用公开且授权的数据，用户自有实验数据不属于验证依赖。
+以 [STATE.json](operations/STATE.json) 的 `current_ci_evidence_pointer` 定位最新已核查的开放资源集成 CI；详细验收保留在对应历史记录。独立 MassBank census 的 `last_actions_run` 不代表最新开放资源集成运行。最新已审查的 [Actions 48486369764](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48486369764) 为 2026-12-10 06:19 UTC 的定时运行，其检出提交及产物验证见状态文件；此为软件回归和运行证据，不是当前 main 的重新测试或独立科学性能验证。资源可访问性、候选文献、真实数据导入、工具准入和独立科学性能分别记录。完整运行时验收仍未完成，两小时定时周期尚未稳定验证。现阶段只使用公开且授权的数据，用户自有实验数据不属于验证依赖。
 
 ## 项目入口
 
