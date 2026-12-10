@@ -1606,5 +1606,43 @@
     "new_approved_tools": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_database_catalog_consistency_review": {
+    "date_utc": "2026-12-10",
+    "main_before_review": "cca5ffbcfd65b653b2e99e552c2ba9cd1650e61e",
+    "catalog_revision": "53a5a518b4d52114d19fac6610304a79b5a269f8",
+    "scope": "Civilian public catalog evidence consistency and metadata-only screening",
+    "catalog": "tool_registry/databases.json",
+    "changes": [
+      "MassBank generic entry no longer says census pending; points to the existing pinned census receipt and the massbank-data entry; explicitly no additional library/validation count.",
+      "MoNA generic entry records the previous HTTP 200 and latest audited HTTP 503, without treating endpoint reachability as EI validation."
+    ],
+    "evidence": [
+      "benchmarks/massbank-2026.11-census.json",
+      "tool_registry/open_ecosystem.json",
+      "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48486369764"
+    ],
+    "public_screen": {
+      "source": "https://data.mendeley.com/datasets/m7d9bmgjbj/1",
+      "doi": "10.17632/m7d9bmgjbj.1",
+      "published": "2026-11-09",
+      "decision": "Source metadata identifies simulated spectra and numerically composed mixture evaluation, not independent measured mixtures. No archive or model used; no admission to measured-gas benchmark."
+    },
+    "ci": {
+      "run_id": 48486369764,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited, not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "network": "Direct container request to public GitHub API failed DNS resolution; GitHub connector reads/writes succeeded. NRC independently labelled test-member mapping and public measured gas validation remain unresolved.",
+    "decision": "Documentation/catalog correction only, statuses and counts unchanged; no repeated dataset scoring, external code execution, workflow changes or new tests. Do not treat current main as newly tested.",
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
