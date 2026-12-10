@@ -1568,5 +1568,43 @@
     "new_spectra": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_mace_rights_admission_review": {
+    "date_utc": "2026-12-10",
+    "main_before_review": "c7b03d0154f905dae6a2456cd80849e5880955c8",
+    "scope": "Public civilian chemical ecology bibliography and dataset rights metadata only; no spectrum ingestion or model execution.",
+    "source": {
+      "name": "MACE — Mass Spectra for Chemical Ecology",
+      "release": "R9",
+      "author_page": "https://www.oc.tu-bs.de/schulz/html/MACE_en.html",
+      "release_doi": "https://doi.org/10.24355/dbbs.084-202608061011-0",
+      "paper": "https://doi.org/10.1007/s10886-022-01364-4",
+      "editorial": "https://doi.org/10.1021/acs.jnatprod.4c01240",
+      "contributor_summary": "https://www.oc.tu-bs.de/schulz/html/MACE_contributors.html",
+      "author_page_date": "2026-08-06",
+      "reported_counts": {
+        "quadrupole_spectra": 806,
+        "orbitrap_spectra": 55,
+        "digitized_quadrupole_entries": 287,
+        "note": "Author-reported counts, not PPCA verified unique compounds, measured standard entries or imported spectra."
+      },
+      "rights": "Author site links CC BY-SA 4.0 but describes distribution as non-commercial only; the official CC deed allows commercial reuse. Release DOI could not be retrieved in this review; file-level rights and original publication permissions not established. Retain as metadata-only, not admitted.",
+      "evidence": "Source contains literature-derived digitized entries and contributed spectra; do not equate digitized records with direct instrument exports, or count separate analyzer collections as unique molecules."
+    },
+    "ci": {
+      "run_id": 48486369764,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; no repeat download."
+    },
+    "decision": "No change to admitted tools, validation queue or scientific scores; no code/workflow changes, no private data access, no raw spectra acquired, no external code executed. Do not repeat this review without a new release or rights clarification.",
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
