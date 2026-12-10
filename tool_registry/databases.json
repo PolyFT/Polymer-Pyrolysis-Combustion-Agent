@@ -83,8 +83,8 @@
       "dependencies": null,
       "status": "source_verified",
       "test_case": null,
-      "known_limitations": "MoNA API sample responded HTTP 200; not an EI validation. Subsets overlap; license and experimental status per record.",
-      "audit_date": "2026-12-07"
+      "known_limitations": "MoNA API sample returned HTTP 200 in the 2026-12-07 review but HTTP 503 in the latest audited CI run 48486369764 (2026-12-10). Neither endpoint probe validates EI spectra. Subsets overlap; actual licensed sample import and record-level experimental status remain unverified.",
+      "audit_date": "2026-12-10"
     },
     {
       "id": "massbank",
@@ -103,9 +103,9 @@
       "supported_elements": null,
       "dependencies": null,
       "status": "source_verified",
-      "test_case": null,
-      "known_limitations": "Official releases on Zenodo; MassBank 2026.11 CC BY 4.0 release confirmed, per-record metadata retained; census pending.",
-      "audit_date": "2026-12-07"
+      "test_case": "benchmarks/massbank-2026.11-census.json",
+      "known_limitations": "The pinned MassBank 2026.11 archive census and one real reference parser check were completed in run 47821411453; see the existing massbank-data record and census receipt. The catalog entry is an alias, not an additional library or validation count. Record-level licenses and identity caveats retained; no independent identification accuracy established.",
+      "audit_date": "2026-12-10"
     },
     {
       "id": "wiley",
