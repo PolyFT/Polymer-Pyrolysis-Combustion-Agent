@@ -1496,5 +1496,42 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "limitations": "No independent measured gas benchmark qualified in this round; NRC paper data availability still names the reference library and notebooks, not a separate uniquely labelled measured test archive. No new data downloaded or scored. Documentation only, not runtime enforcement."
+  },
+  "latest_recetox_metabolome_admission_review": {
+    "date_utc": "2026-12-10",
+    "main_before_review": "ce15f740392693988586ce679d6cf955e811e4d4",
+    "scope": "Public civilian analytical chemistry metadata and rights review; no experimental data access or execution.",
+    "source": {
+      "name": "RECETOX Metabolome HR-[EI+]-MS library",
+      "version": "v2",
+      "doi": "10.5281/zenodo.14291323",
+      "published": "2024-12-06",
+      "modified": "2026-03-25",
+      "official_archive": "https://zenodo.org/records/14291323",
+      "author_terms": "https://www.recetox.muni.cz/sluzby/centralni-laboratore-recetox/laboratore-analyzy-biomarkeru/recetox-mass-spectrum-reference-library",
+      "file": "RCX_Metabolome_GC-EI-MSv2.msp",
+      "reported_md5": "2aca58c0d6252e1c4a75ff2f424784b1",
+      "reported_size": "1.8 MB",
+      "license_conflict": "Zenodo Rights field CC BY 4.0; the same record description and author institution explicitly say CC BY-NC. Do not infer unrestricted use or redistribute; await clarification before ingestion.",
+      "evidence_type": "Author-reported authentic-compound measured GC-EI-HRMS reference spectra, 70 eV, Orbitrap; methoximation/silylation means parent chemical identity may differ from measured derivative. Not MS/MS solely because instrument supports tandem MS. No independent mixed-gas or identification accuracy evidence.",
+      "status": "metadata_only_not_admitted",
+      "next": "For civilian analytical use only, resolve the file-level license and actual derivative identities before deciding whether to use. No default bulk import, no duplicate version counting."
+    },
+    "ci": {
+      "run_id": 48486369764,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously verified; no duplicate download.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "network": "Direct local requests for NRC notebook and Mendeley inventory failed DNS resolution; no bytes obtained. NRC article data availability continues to refer to reference library and notebooks; unique independent raw sample mapping remains unresolved.",
+    "decision": "New candidate only; not added to executable registry or download manifest because rights conflict unresolved. No code or workflow changes; no new gas benchmark, no external code executed, no repeat evaluation.",
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
