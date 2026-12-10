@@ -1682,5 +1682,48 @@
     "baseline_synthetic_only": true,
     "existing_runtime_warning": "Node 20-declared checkout@v4, setup-python@v5 and upload-artifact@v4 forced to Node 24 in regression log.",
     "limitations": "No new independent measured dataset, scientific score, approved tool or spectrum import. Candidate counts are per-run, not new validated literature. Push run does not prove periodic execution. No private data accessed. Targeted public search did not establish new eligible independent measured gas-phase samples or NRC file-to-label correspondence."
+  },
+  "latest_ibm_ir_mixture_release_review": {
+    "date_utc": "2026-12-10",
+    "scope": "Public civilian analytical spectroscopy metadata review only",
+    "catalog_commit": "701bb30e7a3ece26d4322db8c7908f3106218117",
+    "catalog": "tool_registry/models.json",
+    "source": {
+      "paper_doi": "10.26434/chemrxiv-2025-vl4ng",
+      "workshop_report": "https://research.ibm.com/publications/language-model-enabled-structure-prediction-from-infrared-spectra-of-mixtures",
+      "release": "https://zenodo.org/records/22307573",
+      "release_date": "2026-09-04",
+      "version": "v3",
+      "reported_license": "CDLA-Permissive-1.0 (record level)",
+      "software_license": "MIT, source repository only",
+      "experimental_archive": "experimental_data.tar",
+      "reported_md5": "bcdfd3f57273082bfb0f2e6c7d099983",
+      "data_type": "Reported measured ATR mixtures (15 in workshop report); synthetic mixture test separate. No measured gas-phase mixture evidence established.",
+      "decision": "Existing model source verified; method comparator only. No model checkpoint or data retrieved; no file-level or training-data rights clearance; no use in gas-phase evaluation."
+    },
+    "other_screen": {
+      "epa_reference": "https://github.com/velexi-corporation/DATA-EPA-FTIR-Reference-Spectra",
+      "original_url": "https://www3.epa.gov/ttn/emc/ftir/refnam.html",
+      "decision": "Third-party index describes EPA reference SPC data but expressly does not establish spectrum license. Original link not accessible in this review. Reference spectra alone are not independent mixture test data. No ingestion.",
+      "nrc": "DOI 10.4224/40003458 not accessible through public web retrieval this round; no new unique test-member mapping established."
+    },
+    "ci": {
+      "previously_audited_run_id": 48605920037,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "expired": 0,
+      "artifact_contents": "previously verified; no repeated download",
+      "main_at_initial_check": "16157529e18b306ee1ed83a34b6cfbc0aa4ee332",
+      "current_head_push_and_schedule_runs_returned": 0,
+      "limitation": "Repository-wide Actions listing inaccessible through web retrieval; no new run returned for initial main head. Cannot establish repository-wide absence of newer runs.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "decision": "One existing model catalog entry revised with actual source/license metadata, no new tools, no workflow or permission change, no scientific benchmark or new spectrum. Do not repeat source screen unless new evidence appears.",
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "private_data_accessed": false
   }
 }
