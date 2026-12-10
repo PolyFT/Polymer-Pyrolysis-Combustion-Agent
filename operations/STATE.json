@@ -1381,5 +1381,37 @@
     "new_scientific_tests": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_nist_dual_comb_admission_review": {
+    "date_utc": "2026-12-10",
+    "scope": "Public civilian environmental metrology source screening only",
+    "main_before_review": "8a69d7d64b062728664060f60454c967389ccc0a",
+    "ci": {
+      "latest_listed_run": 48331521364,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; no duplicate download."
+    },
+    "candidate": {
+      "identifier": "ark:/88434/mds2-3323",
+      "catalog": "https://catalog.data.gov/dataset/data-for-evaluating-co2-and-ch4-absorption-models-with-open-path-dual-comb-spectroscopy",
+      "catalog_issue_date": "2024-09-26",
+      "paper": "https://doi.org/10.1016/j.jqsrt.2025.109567",
+      "journal": "JQSRT 345 (2025) 109567",
+      "archive": "https://data.nist.gov/od/ds/mds2-3323/jqsrt_data.zip",
+      "readme": "https://data.nist.gov/od/ds/mds2-3323/README.txt",
+      "reported_contents": "Near-IR open-path dual-comb spectral CSV and NumPy data; catalog reports comparison with NOAA GML observations.",
+      "license": "Catalog points to https://www.nist.gov/open/license; NIST general policy distinguishes SRD, non-SRD and extramural data. Archive-specific notices not inspected.",
+      "decision": "Not admitted to TG-FTIR or mid-IR recognition benchmark: different spectral domain/instrument and atmospheric spatial sampling; NOAA comparison is not evidence of independent exact composition labels for each PPCA query. Optional environmental metrology context only; do not expand active queue or count as measured import.",
+      "access": "Catalog and licensing policy accessible; README unavailable through web retrieval, local DNS lookup for NIST data host failed. No archive bytes or file-level labels inspected."
+    },
+    "remaining": "NRC and Mendeley data-host DNS still fails in local runtime. No new verified label-to-file mapping. Preserve existing public-data queue; no repeat benchmark.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false
   }
 }
