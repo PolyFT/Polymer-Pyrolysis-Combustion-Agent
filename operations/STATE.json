@@ -100,7 +100,7 @@
     "MassBank strict coverage 521 identities alone insufficient for requested thousands of standard compounds",
     "MoNA/Golm/HMDB bulk acquisition and rights not yet verified",
     "ICICLE checkpoints gated and restricted to valid NIST23 license holders; DeepEI weights not provided",
-    "no user-side experimental dataset or local environment connected"
+    "public authorized independent measured validation samples not yet qualified; public data-host access blocked in current local runtime (user-owned experimental data explicitly excluded, not a dependency)"
   ],
   "smoke_tested_tools": [
     "scipy",
@@ -1413,5 +1413,25 @@
     "new_scientific_tests": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "current_ci_evidence_pointer": {
+    "run_id": 48331521364,
+    "workflow": "Open scientific resource integration",
+    "event": "schedule",
+    "created_at_utc": "2026-12-09T15:03:43Z",
+    "head_sha": "a48f753708182251d4e672a0fc6a6f59820d3c2c",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48331521364",
+    "jobs_successful": 10,
+    "artifacts_listed": 10,
+    "artifacts_expired": 0,
+    "previous_artifact_audit_field": "latest_actions_artifact_audit",
+    "previous_scheduled_run_id": 48208934334,
+    "previous_scheduled_run_created_at_utc": "2026-12-09T01:56:06Z",
+    "schedule_interval_seconds": 47257,
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "checked_date_utc": "2026-12-10",
+    "main_at_check": "cdbf0dc26c48ad38cdc578277a374935fdde6bcf",
+    "scope": "Documentation consistency correction only. Legacy last_actions_run refers to the separate MassBank census, not latest open-integration CI. Current head is not the tested checkout; no new run or artifact download. No new scientific tests, spectra or approved tools. No private data accessed. Existing schedule unchanged."
   }
 }
