@@ -1885,5 +1885,44 @@
     "new_scientific_tests": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_ceda_cwvc_h2o_metadata_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Public civilian atmospheric metrology file-index review only.",
+    "source": {
+      "catalogue": "https://catalogue.ceda.ac.uk/uuid/67ac200fa0f13e5a68faab025576b9a7",
+      "published": "2007-02-16",
+      "last_data_update": "2024-03-09",
+      "directory": "https://data.ceda.ac.uk/badc/cwvc/data/H2O_absorption",
+      "license": "UK Open Government Licence v3.0; cite catalogue; rights README and catalogue agree.",
+      "access": "Catalogue public; directory rights README requests contact with CEDA helpdesk, so data access not established.",
+      "files": [
+        "00README",
+        "00README_catalogue_and_licence.txt",
+        "Fitted_lines_only.par",
+        "HITRAN_v11_fitted.par"
+      ],
+      "finding": "Official catalogue describes fitted HITRAN line parameters derived from laboratory observations of water vapour and air. Directory has two documentation files and two parameter files, not separately indexed wavelength-resolved measurements or independently labelled query samples. No parameter bytes retrieved."
+    },
+    "decision": "Do not admit to independent measured spectral benchmark; retain as derived spectroscopic parameter provenance only. Do not repeat absent a new release of measurement files. No model or external code run.",
+    "nrc": "Official dataset index readable again and confirms reference library ZIP and notebooks ZIP only; no unique independently labelled test-member mapping established. No ZIP bytes acquired.",
+    "network": "Local DNS failed for NRC, Zenodo, Mendeley and GitHub API. Closed-path FTIR v2 landing page not retrieved via public web in this round; prior verified candidate status unchanged.",
+    "ci": {
+      "main_at_check": "83c3d5d4a4a9ba0249cfaf925425cef2cfff7115",
+      "repository_runs_listed_total": 45,
+      "latest_run_id": 48669258802,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously verified; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
