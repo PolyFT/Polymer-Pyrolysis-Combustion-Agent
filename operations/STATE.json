@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -1808,6 +1808,40 @@
     "new_resource_records": 0,
     "new_spectra": 0,
     "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
+  },
+  "latest_mona_fixture_record_rights_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Public civilian environmental analytical chemistry metadata and record-level rights audit only; no spectral matching or new model execution.",
+    "source": {
+      "url": "https://github.com/matchms/matchms/blob/master/tests/testdata/MoNA-export-GC-MS-first10.msp",
+      "blob_sha": "ae465de850d07bed9c33f6fdf2b5971d15f63ee6",
+      "retrieval": "Public GitHub file connector returned the full text; reviewed record headers and quoted Comments, not peak data.",
+      "records": 10,
+      "explicit_record_license_CC_BY_NC_SA": 10,
+      "explicit_MS1": 10,
+      "explicit_70eV": 10,
+      "source_instrument_type_EI_B": 10,
+      "explicit_experimental_classification": "Not established by the inspected headers alone.",
+      "decision": "All ten records carry noncommercial/share-alike terms; do not treat the host software license as the spectrum license or use these fixtures as unrestricted redistributable assets. No spectrum or record-level structure/peak data committed. No actual MoNA parser run; no independent sample evidence. Seek independently licensed, explicitly measured benign reference samples."
+    },
+    "ci": {
+      "main_at_check": "7451461c394f0f9ad8126ed779bc09485eda1482",
+      "repository_runs_listed_total": 45,
+      "latest_run_id": 48669258802,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "network": "Local DNS lookup failed for Zenodo, Mendeley, GitHub API and NIST WebBook; public connector remains available for GitHub text. Closed-path FTIR v2 archive still not inspected, NRC and Mendeley measured sample admission unchanged.",
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
   }
