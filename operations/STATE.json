@@ -2110,5 +2110,35 @@
     "new_spectra": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_kit_uncertainty_admission_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Public civilian analytical spectroscopy literature evidence audit only.",
+    "main_at_check": "aeaf443418cf5eddfa6d8f25b19e689be2085b14",
+    "paper": {
+      "doi": "10.1515/auto-2026-0033",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/auto-2026-0033/html",
+      "title": "Uncertainty-aware Bayesian neural networks for FTIR gas-phase process monitoring: a semi-synthetic feasibility study",
+      "online_date": "2026-11-09",
+      "article_license": "CC BY 4.0",
+      "data_and_code": "Author availability statement: reference spectra publicly accessible; synthetic datasets and code by reasonable request, not an independently verified open executable release.",
+      "evidence": "Sections 3.5–3.6 and Appendix C: numerical mixtures from measured references; no validation on real analyzers or real instrument-to-instrument transfer. In the reported semi-synthetic chemical-novelty split, calibrated intervals and feature-space novelty signals failed; marginal in-domain coverage does not establish out-of-domain coverage. Treat uncertainty reporting and unknown-species validation as distinct evidence requirements."
+    },
+    "decision": "Methodological comparator only; no new tool, model execution or benchmark admission. Do not equate semi-synthetic uncertainty performance with independent measured-spectrum validation. Preserve existing public-only independent-sample queue.",
+    "ci": {
+      "latest_run_id": 48812929322,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously verified; unchanged, no duplicate download.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "network": "Local DNS lookup failed for Zenodo, GitHub, raw GitHub and NRC publication host. Public web retrieval failed for NRC dataset DOI and official index, and closed-path FTIR v2 landing page. No new sample bytes or unique label mapping verified.",
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
