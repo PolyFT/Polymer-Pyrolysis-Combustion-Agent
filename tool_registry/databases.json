@@ -83,7 +83,7 @@
       "dependencies": null,
       "status": "source_verified",
       "test_case": null,
-      "known_limitations": "MoNA API sample returned HTTP 200 in the 2026-12-07 review but HTTP 503 in the latest audited CI run 48486369764 (2026-12-10). Neither endpoint probe validates EI spectra. Subsets overlap; actual licensed sample import and record-level experimental status remain unverified.",
+      "known_limitations": "MoNA sample metadata endpoint returned HTTP 503 in run 48486369764, timed out in 48605920037, and recovered to HTTP 200 (JSON list) in the latest audited scheduled run 48669258802 (2026-12-10). Endpoint reachability is not EI spectrum verification. Ten public matchms MSP fixture headers were audited on 2026-12-11: all report CC BY-NC-SA, MS1, 70 eV and EI-B; experimental classification is not established by those headers alone. Do not treat the host software license as spectral redistribution permission. Actual licensed sample import and record-level measured status remain unverified; subsets overlap.",
       "audit_date": "2026-12-10"
     },
     {

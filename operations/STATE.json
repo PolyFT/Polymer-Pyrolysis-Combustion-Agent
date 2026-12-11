@@ -1964,5 +1964,64 @@
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_vaporfit_preprocessing_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Public civilian FTIR preprocessing source review and registry/CI evidence consistency; not a measured gas recognition test.",
+    "source": {
+      "paper": "https://doi.org/10.1039/D5CP01007A",
+      "publication_date": "2025-05-30",
+      "record": "https://zenodo.org/records/15411176",
+      "record_date": "2025-05-14",
+      "record_version": "v0.1 (title says VaporFit v1.0)",
+      "license_reported": "CC BY 4.0 on Zenodo record; GitHub tag contains separate LICENSE.pdf not inspected, so code and member-specific terms not independently reconciled.",
+      "archive": "piobruzdpg/VaporFit-v0.1.zip",
+      "publisher_md5": "cb0e68cd716ffcddf77c01541159b209",
+      "reported_size": "161.0 MB",
+      "repository_tag": "https://github.com/piobruzdpg/VaporFit/tree/v0.1",
+      "separate_release_tag": "https://github.com/piobruzdpg/VaporFit/releases/tag/v1.0",
+      "indexed_sample_archives": [
+        {
+          "name": "test_data_betaine_set.zip",
+          "reported_bytes": 1133885,
+          "reported_solution_spectra": 29,
+          "reported_atmospheric_spectra": 2
+        },
+        {
+          "name": "test_data_D2O-H2O_set.zip",
+          "reported_bytes": 267316,
+          "reported_solution_spectra": 11,
+          "reported_atmospheric_spectra": 3
+        },
+        {
+          "name": "test_data_urea_evaporation_set.zip",
+          "reported_bytes": 421135,
+          "reported_solution_spectra": 20,
+          "reported_atmospheric_spectra": 2
+        }
+      ],
+      "finding": "Publisher and tagged README describe least-squares atmospheric correction of FTIR spectra using CSV/DPT, with solution measurements and atmospheric background spectra. GitHub contents index confirms three separate small sample ZIPs, Python source, license PDF and compiled distributions. The 60 solution spectra and 7 atmospheric spectra are reported counts, not locally verified; no demonstrated independently labelled gas-mixture query set. Do not remove sample-derived water features in TG-FTIR without an independently measured background and task-specific evidence."
+    },
+    "decision": "Retain as a possible separate background-correction method, not a core tool admission or a new gas-phase Benchmark. Do not download/run compiled software or rerun existing data. No new registry record; focus remains on independent labelled gas evidence and the closed-path v2 file-level queue.",
+    "registry_change": "Corrected stale MoNA status in databases.json to latest audited scheduled HTTP 200 and linked existing record-level rights/metadata finding. No admission change.",
+    "nrc": "DOI retrieval failed in this round; no new unique sample-to-file linkage.",
+    "network": "Local DNS resolution failed for Zenodo, GitHub API, raw GitHub and NRC. Public GitHub text connector remains available; Zenodo closed-path v2 landing page failed via public web. No v2 member acquired.",
+    "ci": {
+      "main_at_check": "1ebf2a6ba9f27410819f5ffc1dbe9c7e3947a19d",
+      "repository_runs_listed_total": 45,
+      "latest_run_id": 48669258802,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
