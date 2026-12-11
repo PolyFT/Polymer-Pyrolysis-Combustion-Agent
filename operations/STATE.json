@@ -1844,5 +1844,46 @@
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_ceda_glatton_file_metadata_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Public civilian atmospheric measurement metadata-only admission screen; no raw data or model execution.",
+    "source": {
+      "catalogue": "https://catalogue.ceda.ac.uk/uuid/34660ad77b744572b70fe6a721cbd4f2",
+      "published": "2019-09-18",
+      "restored_notice": "2026-04-01",
+      "directory": "https://data.ceda.ac.uk/badc/gauge/data/station/glatton/leic-ftir/",
+      "license_readme": "https://dap.ceda.ac.uk/badc/gauge/data/station/glatton/leic-ftir/00README_catalogue_and_licence.txt",
+      "license": "CC BY 4.0 (catalogue and directory README); citation required",
+      "access": "Catalogue says public/open, README dated 2026-12-09 says contact helpdesk; direct data access not established.",
+      "file_metadata": "https://data.ceda.ac.uk/item_info?path=/badc/gauge/data/station/glatton/leic-ftir/leicester-ftir_glatton_20141022.csv",
+      "data_file": "leicester-ftir_glatton_20141022.csv",
+      "format": "BADC CSV",
+      "reported_bytes": 21088893,
+      "reported_md5": "4a9daacaf5cb70b0c73a9e3eb95e4097",
+      "last_provider_audit": "2026-10-17",
+      "finding": "Directory contains only the rights README and one CSV; indexed fields are time, instrument-derived gas concentrations and uncertainty, not spectral axes or independent certified sample identities. The catalogue and indexed label for one constituent also differ, so do not resolve that by inference."
+    },
+    "decision": "Exclude this release from spectral recognition evaluation on available file-level metadata; no data bytes downloaded, no local MD5 or header check. Do not confuse with the previously screened separate GAUGE landfill record. No repeat source review absent a new spectral release.",
+    "nrc": {
+      "dataset": "https://doi.org/10.4224/40003458",
+      "decision": "DOI and DataCite endpoint failed again in public web retrieval; paper-level labels already recorded, no unique raw test-member mapping established."
+    },
+    "ci": {
+      "main_at_check": "166acb394b95a1212657f213d0446402c38423bb",
+      "latest_run_id": 48669258802,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false
   }
 }
