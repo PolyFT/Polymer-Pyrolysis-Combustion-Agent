@@ -14,7 +14,7 @@
 
 ## 项目状态
 
-以 [STATE.json](operations/STATE.json) 的 `current_ci_evidence_pointer` 定位最新已核查的开放资源集成 CI；详细验收保留在对应历史记录。独立 MassBank census 的 `last_actions_run` 不代表最新开放资源集成运行。最新已审查的 [Actions 48812929322](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48812929322) 为 2026-12-11 15:23 UTC 的定时运行；10 项作业、26 项软件回归测试和 10 个产物完整性验证通过。与上一次已核查定时运行 [Actions 48669258802](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48669258802) 间隔 16 小时 15 分 54 秒。检出提交及产物验证见状态文件；此为软件回归和运行证据，不是当前 main 的重新测试或独立科学性能验证。资源可访问性、候选文献、真实数据导入、工具准入和独立科学性能分别记录。完整运行时验收仍未完成，两小时定时周期尚未稳定验证。现阶段只使用公开且授权的数据，用户自有实验数据不属于验证依赖。
+以 [STATE.json](operations/STATE.json) 的 `current_ci_evidence_pointer` 定位最新已核查的开放资源集成 CI；详细验收保留在对应历史记录。独立 MassBank census 的 `last_actions_run` 不代表最新开放资源集成运行。最新已审查的 [Actions 48859943110](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48859943110) 为 2026-12-11 19:36 UTC 的 push 运行；10 项作业、27 项软件回归测试（含新增 TG–FTIR 数值重复拒收）和 10 个产物完整性验证通过。最近两次已核查定时运行 [48812929322](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48812929322) 与 [48669258802](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/48669258802) 间隔 16 小时 15 分 54 秒。检出提交及产物验证见状态文件；此为软件回归和运行证据，不是当前 main 的重新测试或独立科学性能验证。资源可访问性、候选文献、真实数据导入、工具准入和独立科学性能分别记录。完整运行时验收仍未完成，两小时定时周期尚未稳定验证。现阶段只使用公开且授权的数据，用户自有实验数据不属于验证依赖。
 
 ## 项目入口
 
