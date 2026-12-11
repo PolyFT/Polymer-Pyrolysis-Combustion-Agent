@@ -2140,5 +2140,38 @@
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_tgftir_numeric_duplicate_guard_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Civilian public-data input validation; synthetic software fixtures only, not a recognition algorithm.",
+    "parent_commit": "acc1597fe92689552e3549a2bd51a5115f529fb3",
+    "finding": "Prior preflight compared original file bytes only; numerically identical spectral series with changed text formatting or ancillary TG/temperature values could take the generic unresolved branch instead of the explicit duplicate branch. Both branches already refused identification.",
+    "change": "Retain raw SHA-256 and add a canonical numerical spectral-series SHA-256 using wavenumber width/grid and ordered spectral frames encoded as big-endian binary64, normalizing signed zero. Deliberately exclude temperature and auxiliary columns from this duplicate guard. Equal numeric spectral series return unresolved with reason identical_spectral_series_not_independent. Different hashes do not establish independent acquisitions; all unverified inputs continue to fail closed.",
+    "local_test": {
+      "command": "python -m unittest discover -s tests -v (isolated directory containing only the two reviewed files)",
+      "tests_passed": 3,
+      "new_test_methods": 1,
+      "full_suite_rerun": false,
+      "fixtures": "Synthetic two-frame CSVs; formatting, CRLF, signed zero and ancillary columns differ, spectral data identical.",
+      "expected_tested_git_blobs": {
+        "integrations/tgftir_preflight.py": "f2e30d60689cec5695d1d60de93ef001f33484ed",
+        "tests/test_tgftir_preflight.py": "355dca7b6a8879e140fb254615f54b52c87239c1"
+      }
+    },
+    "limitations": "Exact numeric series only; does not detect subsets, reordering, resampling or near-duplicates, and does not certify provenance. No new measured data, independent labels or scientific results. New full CI pending; prior CI pointer unchanged.",
+    "ci_at_check": {
+      "run_id": 48812929322,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited, no duplicate download."
+    },
+    "source_recheck": "NRC DOI and closed-path FTIR v2 landing page not retrieved by public web; local DNS failed for Zenodo, NRC and GitHub API. Existing blocked public sample admission remains unchanged.",
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false
   }
 }

@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import math
+import struct
 from pathlib import Path
 
 PREFIX = ['Temp', 'Gram-Schmidt', 'TG', 'DTG']
@@ -29,6 +30,10 @@ def read_nrc(path):
         raise ValueError('invalid wavenumber axis: finite and strictly ascending required')
     temperatures = []
     nonzero_frames = 0
+    # Compare numeric spectral series, not CSV spelling or auxiliary TG columns.
+    spectral_digest = hashlib.sha256()
+    spectral_digest.update(struct.pack('>I', len(wave)))
+    spectral_digest.update(struct.pack(f'>{len(wave)}d', *(x or 0.0 for x in wave)))
     for row in rows:
         if len(row) != len(header):
             raise ValueError('ragged frame')
@@ -39,9 +44,11 @@ def read_nrc(path):
             raise ValueError('temperature axis is not strictly ascending')
         temperatures.append(values[0])
         nonzero_frames += any(values[4:])
+        spectral_digest.update(struct.pack(f'>{len(wave)}d', *(x or 0.0 for x in values[4:])))
     if not temperatures or not nonzero_frames:
         raise ValueError('empty or wholly zero acquisition')
     return ({'sha256': hashlib.sha256(body).hexdigest(),
+              'spectral_series_sha256': spectral_digest.hexdigest(),
               'shape': [len(temperatures), len(wave)],
               'temperature_range_c': [temperatures[0], temperatures[-1]],
               'temperature_axis_only': True, 'wavenumber_range_cm1': [wave[0], wave[-1]],
@@ -60,6 +67,8 @@ def preflight(observed, reference=None):
         return report | dict(status='unresolved', reason='incompatible_wavenumber_grid')
     if measured['sha256'] == ref['sha256']:
         return report | dict(status='unresolved', reason='identical_acquisition_not_independent')
+    if measured['spectral_series_sha256'] == ref['spectral_series_sha256']:
+        return report | dict(status='unresolved', reason='identical_spectral_series_not_independent')
     return report | dict(status='unresolved', reason='no_validated_component_identity_and_condition_contract',
                          grid_agreement='exact_exported_wavenumber_coordinates_only')
 

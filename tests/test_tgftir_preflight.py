@@ -28,6 +28,19 @@ class NRCContractTests(unittest.TestCase):
             self.assertEqual(preflight(a, b)['reason'],
                              'no_validated_component_identity_and_condition_contract')
 
+    def test_reformatted_spectral_series_not_independent(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / 'a.csv', Path(d) / 'b.csv'
+            a.write_bytes(b'Temp,Gram-Schmidt,TG,DTG,800,900\n150,0,0,0,1,0\n151,0,0,0,0,2\n')
+            b.write_bytes(b'Temp,Gram-Schmidt,TG,DTG,800.0,9e2\r\n155,5,7,8,1.0,-0.0\r\n156,9,3,4,0,2e0\r\n')
+            r = preflight(a, b)
+            self.assertNotEqual(r['observed']['sha256'], r['reference']['sha256'])
+            self.assertEqual(r['observed']['spectral_series_sha256'], r['reference']['spectral_series_sha256'])
+            self.assertEqual(r['status'], 'unresolved')
+            self.assertEqual(r['reason'], 'identical_spectral_series_not_independent')
+            self.assertFalse(r['identification_performed'])
+            self.assertIsNone(r['performance_metrics'])
+
     def test_rejects_malformed_or_zero_files(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / 'bad.csv'
