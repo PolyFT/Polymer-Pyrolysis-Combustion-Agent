@@ -1767,5 +1767,48 @@
     "new_spectra": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_closed_path_ftir_v2_release_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Civilian public environmental spectroscopy source-version and admission review only",
+    "main_before_review": "3fb26ffd5c4ef4ec70491ef4ad2ad0701825f839",
+    "local_queue_commit": "e0014f52baf1298cc350be165dd3e61b7b6ec76a",
+    "previous_release": {
+      "doi": "10.5281/zenodo.18608659",
+      "version": "v1",
+      "archive_reported_size": "6.5 kB",
+      "license_reported": "CC BY 4.0",
+      "finding": "Prior audit of v1 found calibration and retrieved result tables only; official ZIP preview confirms table inventory. No repeat download."
+    },
+    "new_release": {
+      "doi": "10.5281/zenodo.21811447",
+      "url": "https://zenodo.org/records/21811447",
+      "version": "v2",
+      "published": "2026-08-31",
+      "archive": "FTIR_tests.zip",
+      "reported_size": "7.5 GB",
+      "reported_md5": "fe329e91a029e7f94b690dfe847cb952",
+      "license_reported": "MIT on v2 landing page; archive-specific notices not inspected; v1 license differs",
+      "finding": "Official description explicitly reports raw environmental FTIR data, cross-instrument environmental observations and calibration gas observations. This is a materially expanded release; prior v1 conclusion cannot be extrapolated to v2. Official v2 ZIP preview could not list members (too many files). Related software record 22203529 not accessible through web retrieval; no external code acquired or executed.",
+      "admission": "Promising candidate only. No raw v2 bytes, member-level identity, axes, phase/conditions, independent calibration-to-file mapping or rights verified. Do not score or assume raw spectra are present for calibration subset until inspected. Keep environmental retrieval outputs separate from independent truth.",
+      "next": "Bounded data-only local member inventory and rights/label review of pinned public v2; no full archive in CI, no code execution, no raw files committed. See operations/LOCAL-INTEGRATION.md."
+    },
+    "ci": {
+      "run_id": 48669258802,
+      "repository_runs_listed_total": 45,
+      "latest_listed_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; not downloaded again."
+    },
+    "network": "Local DNS lookup failed for Zenodo, NRC and Mendeley hosts. NRC sample label linkage remains unresolved.",
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
