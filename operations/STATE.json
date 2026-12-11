@@ -1924,5 +1924,45 @@
     "new_approved_tools": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_dlr_nir_co2_admission_review": {
+    "date_utc": "2026-12-11",
+    "scope": "Civilian atmospheric metrology; public release and archive member-index review only.",
+    "source": {
+      "doi": "10.5281/zenodo.13862461",
+      "url": "https://zenodo.org/records/13862461",
+      "published": "2024-09-30",
+      "version": "v1",
+      "provider": "DLR",
+      "license_reported": "CC BY 4.0 on record",
+      "archive": "CO2_air-_and_H2O-broadened_measurements_5970-6575cm-1.zip",
+      "archive_reported_md5": "06714a71535ed5ecde27b1dc23a9c9fa",
+      "reported_size": "71.5 MB",
+      "member_index": "https://zenodo.org/records/13862461/preview/CO2_air-_and_H2O-broadened_measurements_5970-6575cm-1.zip?include_deleted=0",
+      "indexed_measurement_groups": 27,
+      "indexed_additional_ils_groups": 4,
+      "indexed_measurement_members": 81,
+      "indexed_additional_ils_members": 8,
+      "finding": "Publisher archive index lists acquisition-numbered measurement files with companion instrument-line-shape and information files; additional ILS characterization files are separately indexed. This is stronger provenance than a line-parameter-only dataset, but no actual member bytes, independent composition certificates, units or instrument information contents have been verified. The reported 5970–6575 cm^-1 band is outside the observed NRC TG–FTIR export band (800.3385–3999.7638 cm^-1). No spectral overlap. Do not interpolate/extrapolate or treat separate same-source pressure conditions as independent-source mixture labels."
+    },
+    "decision": "Not admitted to current TG–FTIR gas recognition benchmark; retain as a possible separate near-IR metrology resource, not a new core tool. No further file download for this source under the current evaluation target. The closed-path FTIR v2 candidate remains the higher-priority file-level queue. No external code, raw spectra or model run.",
+    "nrc": "DOI retrieval failed in this round; no new sample-to-file linkage evidence.",
+    "ci": {
+      "main_at_check": "08f29688539ce836c03724ae04735abcb547f415",
+      "repository_runs_listed_total": 45,
+      "latest_run_id": 48669258802,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
