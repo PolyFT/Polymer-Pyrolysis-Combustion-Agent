@@ -100,7 +100,7 @@
     "MassBank strict coverage 521 identities alone insufficient for requested thousands of standard compounds",
     "MoNA/Golm/HMDB bulk acquisition and rights not yet verified",
     "ICICLE checkpoints gated and restricted to valid NIST23 license holders; DeepEI weights not provided",
-    "public authorized independent measured validation samples not yet qualified; public data-host access blocked in current local runtime (user-owned experimental data explicitly excluded, not a dependency)"
+    "public authorized independent measured validation samples not yet qualified; NRC raw member/sample linkage and closed-path FTIR v2 member admission remain unresolved. DNS fails for relevant public data hosts in this local runtime; the separately retrieved FCC RODBUK v3.1 archive and readme have verified bytes but do not qualify as a gas-component benchmark (see latest_fcc_rodbuk_byte_and_modality_review_2026_12_12). User-owned experimental data explicitly excluded, not a dependency."
   ],
   "smoke_tested_tools": [
     "scipy",
