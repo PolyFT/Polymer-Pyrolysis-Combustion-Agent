@@ -2532,5 +2532,45 @@
     "new_scientific_tests": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_fcc_rodbuk_byte_and_modality_review_2026_12_12": {
+    "checked_utc": "2026-12-12T22:16:49.347Z",
+    "scope": "Public civilian polymer-analysis source verification only; neither private experiments nor scientific model evaluation used.",
+    "supersedes_access_blocker_only": "latest_fcc_recycling_data_admission_review",
+    "primary_publication": "https://ruj.uj.edu.pl/entities/publication/07a1abce-432a-4dd7-848b-41713023d58d",
+    "repository_version": "RODBUK v3.1, DOI 10.57903/UJ/2KXBJ0, CC0 at dataset level",
+    "files": [
+      {
+        "url": "https://uj.rodbuk.pl/file.xhtml?fileId=37730&version=3.1",
+        "id": 37730,
+        "bytes": 49038968,
+        "md5": "0ee6bf570b2a9d1bb8128d11e2072182",
+        "sha256": "0e5e119794334f7e5ff2b3a77f8e7f917c2a926d4b5009604978a6225ea3a996"
+      },
+      {
+        "url": "https://uj.rodbuk.pl/file.xhtml?fileId=37823&version=3.1",
+        "id": 37823,
+        "bytes": 1229,
+        "md5": "b06b077c79dba1ca302be0c380555e28",
+        "sha256": "73902ad0aa40e109c9f2bb5793528997e1fc9d8a960f19859eb15dd4f1b07482"
+      }
+    ],
+    "exact_inventory": {
+      "total_members": 44,
+      "file_members": 42,
+      "folders": 2,
+      "tga_exports": 30,
+      "operando_numeric_ir_matrices": 6,
+      "operando_fid_exports": 4,
+      "other_associated_mass_signal_exports": 2
+    },
+    "observations": [
+      "All six DPT members have a monotonic first numeric column, constant row width within file and no file header for frame time or independent species labels. Six numeric matrices do not establish six gas-only measurements.",
+      "All four paired GC-MS-named CSV files contain FID retention-time/response sections (19, 15, 19, 15 by distinct file), not per-frame MS constituent labels. Internal export headers for the file that names PS say PP; classify identity as conflicting, not corrected by filename, and do not count it as PS validation.",
+      "Paper Experimental pp. 4–5 and Results pp. 14–17, Figs. 8–10 separate surface-sensitive IR, GC sampling and whole-series averaged results. The four fitted MCR–ALS components are not molecular labels. Fig. 9's 14 selected injections do not define a one-to-one mapping to any IR series or to every section in the exported CSV.",
+      "Separate NRC Analytical Chemistry 10.1021/acs.analchem.4c06775 explicitly masks the CO2 and OH spectral regions in classifier input: mask or missing channel means unobserved, not absent. Feed ID at physical-run level requires a unique original file/sample map and is not a gas constituent test."
+    ],
+    "decision": "Source bytes and declared scope verified. Keep as a provenance rejection or modality discrimination example only. No uniquely time-aligned gas-only IR and independently established per-frame molecular truth; no benchmark admission, no accuracy and no validation-score change.",
+    "next_distinct_check": "In the existing PPCA window, use the measured case to verify refusal for unknown sample identity and cross-modal label broadcasting if not already guarded. Keep masked-band unobserved policy separate. No archive, data bytes or executed external code committed."
   }
 }
