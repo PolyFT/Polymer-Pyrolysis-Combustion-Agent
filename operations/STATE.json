@@ -2493,5 +2493,44 @@
     "new_spectra": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_nist_polymer_extractables_admission_review": {
+    "date_utc": "2026-12-12",
+    "scope": "Public civilian polymer analytical data catalogue screening only; no experiment or model execution.",
+    "main_at_check": "10b6b113c6f89fee678dabed92c6f0299ad78ab7",
+    "source": {
+      "name": "LC-MS/MS and GC-MS Measurements of Extractables and Leachables (E&L) from Polymeric Materials",
+      "identifier": "ark:/88434/mds2-4147",
+      "issued": "2026-05-13",
+      "catalogue": "https://catalog.data.gov/dataset/lc-ms-ms-and-gc-ms-measurements-of-extractables-and-leachables-el-from-polymeric-materials",
+      "landing": "https://data.nist.gov/od/id/mds2-4147",
+      "reported_license": "https://www.nist.gov/open/license",
+      "reported_polymer_materials": 100,
+      "reported_modalities": [
+        "GC-MS EI",
+        "LC-MS/MS ESI",
+        "LC-MS/MS APCI"
+      ],
+      "readme": "https://data.nist.gov/od/ds/mds2-4147/4147_README.txt",
+      "gcms_archive": "https://data.nist.gov/od/ds/mds2-4147/GC_MS_single_quad.zip",
+      "sample_index": "https://data.nist.gov/od/ds/mds2-4147/SciPoly_PolymerSampleKit205_Items.xlsx"
+    },
+    "decision": "Metadata-only, lower-priority auxiliary candidate for polymer extractables GC-EI-MS; not thermal decomposition, not independent gas-mixture ground truth. Material identities do not certify individual analyte identities. Separate GC-MS from ESI/APCI LC-MS/MS; no pooling, no archive rights or acquisition labels verified. Do not expand executable registry or displace existing NRC/FCC/closed-path queue.",
+    "access": "NIST catalogue and repository landing retrieved, README text endpoint unavailable via web. FCC public file preview exposed metadata only, no text body; NRC DOI unresolved. Local DNS still fails for public data hosts. No bytes obtained, no checksum or spectrum verification.",
+    "ci": {
+      "run_id": 48951340426,
+      "unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_read": 7,
+      "artifact_contents": "Prior audit retained, not downloaded again."
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
