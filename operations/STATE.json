@@ -2331,5 +2331,57 @@
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_fcc_recycling_data_admission_review": {
+    "date_utc": "2026-12-12",
+    "scope": "Public civilian polymer waste recycling spectroscopy source and file metadata review; no chemical process optimization, model execution or data ingestion.",
+    "main_at_initial_check": "3939c195ac43552bdf71f675e983e24a704c9f99",
+    "source": {
+      "doi": "10.57903/UJ/2KXBJ0",
+      "url": "https://uj.rodbuk.pl/dataset.xhtml?persistentId=doi:10.57903/UJ/2KXBJ0",
+      "title": "Commercial FCC catalysts for polymers chemical recycling - replication data",
+      "institution": "Jagiellonian University in Kraków",
+      "dataset_version": "3.1",
+      "published": "2026-03-31",
+      "reported_license": "CC0 1.0",
+      "related_paper": "10.1002/cssc.71002",
+      "reported_scope": "Operando IR/MS and TGA-GC/MS measurements on PP, LDPE and PS in a catalytic recycling study.",
+      "files": [
+        {
+          "name": "raw_data.zip",
+          "id": 37730,
+          "metadata_url": "https://uj.rodbuk.pl/file.xhtml?fileId=37730&version=3.1",
+          "download_url": "https://uj.rodbuk.pl/api/access/datafile/37730",
+          "size_reported": "46.8 MB",
+          "md5_reported": "0ee6bf570b2a9d1bb8128d11e2072182"
+        },
+        {
+          "name": "00_readme.txt",
+          "id": 37823,
+          "metadata_url": "https://uj.rodbuk.pl/file.xhtml?fileId=37823&version=3.1",
+          "download_url": "https://uj.rodbuk.pl/api/access/datafile/37823",
+          "size_reported": "1.2 KB",
+          "md5_reported": "b06b077c79dba1ca302be0c380555e28"
+        }
+      ]
+    },
+    "decision": "New candidate for independent-source civilian polymer analytical data; prioritize metadata and file-level inspection rather than another atmospheric-only source. Feed labels, catalytic surface/condensed-phase IR versus gas IR, GC/MS acquisition identity and independent constituent truth must be distinguished. No claim that the archive contains paired gas spectra and independently confirmed molecular labels. Catalytic recycling conditions are not interchangeable with NRC thermal analysis; no benchmark admission or performance score.",
+    "next_local": "Read the pinned readme as data; verify file checksums, inventory archive without executing code, distinguish measurement modalities, identify uniquely labelled independent civilian analytical samples. Admit only if existing evidence contract is satisfied; do not infer molecular truth from feed identity or reported product assignments alone.",
+    "network": "Local DNS resolution failed for uj.rodbuk.pl, nrc-digital-repository.canada.ca, zenodo.org and pasteur.epa.gov. Web readme endpoint and NRC official index inaccessible; official FCC file metadata pages readable. No raw archive or readme bytes checked.",
+    "ci": {
+      "latest_run_id": 48859943110,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; not redownloaded."
+    },
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
