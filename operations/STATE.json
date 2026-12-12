@@ -2313,11 +2313,19 @@
       "archive": "H2O_measurements_700-2000cm-1.zip",
       "reported_archive_size": "243.9 MB",
       "publisher_md5": "395e506d638ca513850aa6d3e9c6b6d2",
-      "preview_inventory": "22 numbered H2O transmission ASC files, 22 corresponding info.dat files, one additional offcorr ASC variant of measurement 15, one ils.dat (46 listed entries). Corrected variant is not a separate acquisition. Separate continuum spreadsheet and readme are listed."
+      "preview_inventory": "22 numbered H2O transmission ASC files, 22 corresponding info.dat files, one additional offcorr ASC variant of measurement 15, one ils.dat (46 listed entries). Corrected variant is not a separate acquisition. Separate continuum spreadsheet and readme are listed.",
+      "author_readme_review": {
+        "section": "Measurement database",
+        "url": "https://zenodo.org/records/14756766/files/Database%20for%20water%20self-continuum%20measurements%20in%20the%20infrared%20atmospheric%20window%20and%20v2%20region%20-%20Readme.docx?download=1",
+        "bytes": 24175,
+        "sha256": "6c5e51aa3c666461d7c8ad19d8e63d6c4959b9c0117fe9916ea7eb41ed272b6d",
+        "format": "transmittance (not absorbance)",
+        "co2_qualification": "The authors describe CO₂ contamination in some spectra at volume fractions below 0.001; the readme does not map it to specific acquisitions or certify absence in other files."
+      }
     },
-    "decision": "Unlike the previously reviewed DLR near-IR CO2 source, this mid-IR measured-water candidate overlaps the NRC spectral interval. Potential auxiliary water-only reference/measurement quality-control source; not an independent polymer pyrolysis gas or measured multi-constituent mixture benchmark. Archive bytes, numerical axes, calibration and acquisition independence not verified. Different spectral resolution and measurement conditions preclude direct pointwise comparisons. No model run or score.",
-    "next_local": "Inspect the pinned readme and bounded data-only archive members with their matching metadata; verify archive/member integrity and rights, units, actual axes and acquisition identity; do not count the corrected variant as independent. Keep as auxiliary water spectroscopy only, separate from formal mixture and polymer pyrolysis scoring.",
-    "network": "Local DNS lookups for zenodo.org and nrc-publications.canada.ca failed with temporary resolution failure; no raw file downloaded.",
+    "decision": "Potential auxiliary measured water-positive import/quality-control source once exact members and metadata are verified. It is not a certified CO₂-negative dataset, an independent polymer pyrolysis gas set, or a measured multi-constituent mixture benchmark. No spectral archive bytes, member axes, per-run constituent labels or acquisition independence have been verified; no model or score.",
+    "next_local": "Verify only bounded archive members with matching acquisition metadata: integrity, rights, transmittance units, actual axis, and acquisition identity. Treat the two forms of measurement 15 as one acquisition. Score each species only where per-run evidence establishes present or establishes absence within the declared instrument window; otherwise record unknown. Do not count CO₂ detections in these unlabelled records as either false positives or confirmed positives.",
+    "network": "Original v1 author readme retrieved and SHA-256 recorded on 2026-12-12. Spectral archive itself not downloaded.",
     "ci": {
       "latest_run_id": 48859943110,
       "latest_run_unchanged": true,
