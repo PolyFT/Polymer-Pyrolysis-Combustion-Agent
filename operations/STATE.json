@@ -2391,5 +2391,63 @@
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_biomass_ftir_archive_admission_review": {
+    "date_utc": "2026-12-12",
+    "scope": "Civilian environmental analytical spectroscopy; source metadata review only. No combustion process optimization, model execution or ingestion.",
+    "main_at_initial_check": "89024cf26b1f7e4fcca0c7b463c09aca7a17ac8f",
+    "source": {
+      "doi": "10.17632/64tgk3x979.1",
+      "url": "https://data.mendeley.com/datasets/64tgk3x979/1",
+      "title": "Innovative Method of Biomass Combustion in the Binary Fluidised Bed",
+      "version": 1,
+      "published": "2025-02-06",
+      "institution": "Cracow University of Technology",
+      "reported_license": "CC BY 4.0",
+      "reported_data_type": "Raw FTIR spectra of biomass decomposition gases",
+      "indexed_archive_inventory": [
+        {
+          "name": "Raw FTIR Data – Biomass Decomposition in TGA.zip",
+          "reported_size": "26 MB"
+        },
+        {
+          "name": "Raw FTIR Data – Biomass Decomposition in the Binary Fluidised Bed (Part 1).zip",
+          "reported_size": "58.3 MB"
+        },
+        {
+          "name": "Raw FTIR Data – Biomass Decomposition in the Binary Fluidised Bed (Part 2).zip",
+          "reported_size": "22 MB"
+        }
+      ],
+      "inventory_limit": "Names and rounded sizes from the indexed dataset page; direct page confirms description and license but does not render the file list in the retrieved text. Public file API and DataCite endpoint inaccessible in this round. No archive bytes, file IDs or checksum verified.",
+      "matching_publication": {
+        "doi": "10.2478/eces-2024-0024",
+        "url": "https://reference-global.com/article/10.2478/eces-2024-0024",
+        "published_online": "2024-10-10",
+        "journal": "Ecological Chemistry and Engineering S 31(3), 353–363",
+        "article_license": "CC BY-NC-ND 3.0 (distinct from data license)",
+        "finding": "Matching title and author; abstract reports FTIR analysis of flue gas from biomass. No independently established per-acquisition molecular truth or unique spectrum-to-label mapping from the accessible catalogue and abstract."
+      }
+    },
+    "decision": "Candidate for civilian analytical data-format review only; not admitted as independent labeled gas mixture or polymer identification benchmark. Do not infer gas molecular labels from feed identity, or treat FTIR-derived concentrations as independent ground truth. No scores, no spectra ingested.",
+    "next_local": "If accessible, inspect official file metadata and data-only inventory under the published data license; retain modality and provenance distinctions. Prioritize existing FCC archive and NRC exact member mapping over repeated metadata screening; no third-party code execution.",
+    "fcc_followup": "Official v3.1 README preview exposes file metadata but not text contents; direct file endpoint inaccessible and local DNS still fails. No new file evidence; prior FCC decision unchanged.",
+    "ci": {
+      "latest_run_id": 48859943110,
+      "latest_run_unchanged": true,
+      "repository_runs_listed_total": 48,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited, not redownloaded."
+    },
+    "network": "Local DNS failed for uj.rodbuk.pl, api.github.com and zenodo.org; GitHub connector reads succeeded.",
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
