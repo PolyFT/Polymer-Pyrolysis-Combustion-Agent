@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -2260,6 +2260,37 @@
     "new_resource_records": 0,
     "new_spectra": 0,
     "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
+  },
+  "latest_ica_atmospheric_ftir_data_review": {
+    "date_utc": "2026-12-12",
+    "scope": "Public civilian atmospheric analytical spectroscopy literature admission; no experiment or algorithm execution.",
+    "main_at_initial_check": "5e22c97d2a1f5e186939e940fee916c47c3b03b9",
+    "paper": {
+      "doi": "10.1155/2020/8920732",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1155/2020/8920732",
+      "first_published": "2020-01-22",
+      "title": "Rapid Identification of Atmospheric Gaseous Pollutants Using Fourier-Transform Infrared Spectroscopy Combined with Independent Component Analysis",
+      "finding": "Sections 2.1–2.2 report 12 measured laboratory mixture samples and plotted spectra. Data Availability explicitly says data available from corresponding author upon request; no separately downloadable numerical measurements or applicable data licence established. Section 4 discussion also notes that their background elimination can remove constant-concentration target signals. No author request made and no figure digitization.",
+      "decision": "Literature-only comparator. Do not admit as a reproducible independent gas benchmark. Do not infer gas identification scores from figures or author-reported results."
+    },
+    "repeat_screen": "Mendeley m7d9bmgjbj v1, NCAR wwxr-tp19 and SRD35 T45K5N already recorded; no duplicate addition. NRC DOI and Zenodo 21811447 retrieval unsuccessful; no unique specimen-to-member mapping or v2 archive bytes.",
+    "ci": {
+      "repository_runs_listed_total": 48,
+      "latest_run_id": 48859943110,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; no repeat download.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "network": "Local DNS lookups for zenodo.org, nrc-publications.canada.ca and raw.githubusercontent.com returned temporary resolution failure.",
+    "new_resource_records": 0,
+    "new_approved_tools": 0,
+    "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
   }
