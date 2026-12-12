@@ -2293,5 +2293,43 @@
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "private_data_accessed": false
+  },
+  "latest_dlr_midir_water_admission_review": {
+    "date_utc": "2026-12-12",
+    "scope": "Public civilian atmospheric water-vapor spectroscopy, source and archive inventory only.",
+    "main_at_initial_check": "20fb5f0a9223b03420c919798696740e8e52c4d0",
+    "source": {
+      "doi": "10.5281/zenodo.14756766",
+      "url": "https://zenodo.org/records/14756766",
+      "preview": "https://zenodo.org/records/14756766/preview/H2O_measurements_700-2000cm-1.zip?include_deleted=0",
+      "version": "v1",
+      "reported_license": "CC BY 4.0",
+      "instrument": "Bruker 125HR",
+      "reported_wavenumber_cm_minus_1": [
+        700,
+        2000
+      ],
+      "reported_resolution_cm_minus_1": 0.003,
+      "archive": "H2O_measurements_700-2000cm-1.zip",
+      "reported_archive_size": "243.9 MB",
+      "publisher_md5": "395e506d638ca513850aa6d3e9c6b6d2",
+      "preview_inventory": "22 numbered H2O transmission ASC files, 22 corresponding info.dat files, one additional offcorr ASC variant of measurement 15, one ils.dat (46 listed entries). Corrected variant is not a separate acquisition. Separate continuum spreadsheet and readme are listed."
+    },
+    "decision": "Unlike the previously reviewed DLR near-IR CO2 source, this mid-IR measured-water candidate overlaps the NRC spectral interval. Potential auxiliary water-only reference/measurement quality-control source; not an independent polymer pyrolysis gas or measured multi-constituent mixture benchmark. Archive bytes, numerical axes, calibration and acquisition independence not verified. Different spectral resolution and measurement conditions preclude direct pointwise comparisons. No model run or score.",
+    "next_local": "Inspect the pinned readme and bounded data-only archive members with their matching metadata; verify archive/member integrity and rights, units, actual axes and acquisition identity; do not count the corrected variant as independent. Keep as auxiliary water spectroscopy only, separate from formal mixture and polymer pyrolysis scoring.",
+    "network": "Local DNS lookups for zenodo.org and nrc-publications.canada.ca failed with temporary resolution failure; no raw file downloaded.",
+    "ci": {
+      "latest_run_id": 48859943110,
+      "latest_run_unchanged": true,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; not redownloaded."
+    },
+    "new_approved_tools": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false
   }
 }
