@@ -2764,5 +2764,73 @@
     "new_spectra": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_bam_water_treatment_tgftir_admission_review_2026_12_13": {
+    "date_utc": "2026-12-13",
+    "scope": "Public civilian water-treatment material spectroscopy, source and input-contract review only; no process optimization, model execution or private experimental data.",
+    "main_at_check": "c149ebe5afc830a653d3ac8cd9f854b2d74c28e0",
+    "source": {
+      "title": "Experimental raw data for Characterization of activated carbons for water treatment using TGA-FTIR for analysis of oxygen-containing functional groups",
+      "doi": "10.5281/zenodo.4923133",
+      "url": "https://zenodo.org/records/4923133",
+      "version": "v1",
+      "published": "2022-07-05",
+      "data_license": "ODC PDDL 1.0 (explicit repository declaration)",
+      "archive": "zenodo_raw-data.zip",
+      "reported_size": "688.3 MB",
+      "publisher_md5": "0072a9a8fae037bdb1b128bf3ddf3e06",
+      "reported_subfolder": "08_TGA-FTIR",
+      "paper": "https://doi.org/10.1007/s13201-022-01723-2",
+      "paper_location": "Thermogravimetry coupled to Fourier-transform infrared spectroscopy (TGA-FTIR)"
+    },
+    "evidence": [
+      "The paper reports time-resolved gas-specific outputs obtained by FTIR analysis with prior calibration, not independent per-spectrum molecular labels for the carbon specimens. Calibration is relevant to a possible separate reference check, but the existence of paired raw wavelength spectra and independently assigned labels in the ZIP remains unverified.",
+      "The BAM companion software is GPL-3.0 per GitHub repository metadata. Its FTIR reader operates on two-column time/channel CSV exports; it takes the channel name from filename suffix and joins later channels by row index without checking their time coordinates, then drops missing rows. It is not a raw wavenumber-spectrum identifier. The class also offers pickle loading; do not deserialize untrusted archive objects.",
+      "A named gas channel and calibrated release profile are derived analytical outputs, not an independently measured constituent label for raw IR recognition. Do not broadcast channel names or align unequal acquisitions by row ordinal."
+    ],
+    "software": {
+      "url": "https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit",
+      "tree_sha": "7f428ee2390ce68309a70e080724ebb6bccabd9a",
+      "tree_truncated": false,
+      "license_reported": "GPL-3.0",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "blob": "05b0ab9d0180847ed41089be12bc9b4593de7ea2"
+        },
+        {
+          "path": "TGA_FTIR_tools/input_output/FTIR.py",
+          "blob": "701bc00273943207c492f89e42b0747c9971a81f"
+        },
+        {
+          "path": "TGA_FTIR_tools/settings/settings.ini",
+          "blob": "bc560b8db07874803f2c5098262a8a1e9444b2bc"
+        },
+        {
+          "path": "TGA_FTIR_tools/classes.py",
+          "blob": "afd2a8b7cb7d47928a91f57e240e9831d4e2c374",
+          "review": "Relevant import, IR and pickle paths checked statically"
+        }
+      ],
+      "executed": false
+    },
+    "access": "Official Zenodo record and article HTML accessible. ZIP preview reports too many files; local DNS lookup of zenodo.org failed. No archive bytes obtained or MD5 verified. No full archive download requested.",
+    "decision": "Record as lower-priority auxiliary candidate for data-contract and calibration-source review only. No new executable registry entry, adapter or scientific score. If the public archive becomes accessible, inspect a bounded data-only member inventory, separating raw wavenumber-resolved acquisitions, derived channel traces and independent calibration evidence. Only eligible civilian analytical samples with verified provenance can advance. NRC unique-member mapping and closed-path FTIR v2 remain the priority; do not displace with derived-channel data.",
+    "ci": {
+      "run_id": 49116248276,
+      "unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously verified; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
