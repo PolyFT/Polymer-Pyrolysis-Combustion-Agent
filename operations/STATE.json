@@ -2690,6 +2690,37 @@
         "registry_files_parsed": 7,
         "resource_records": 170
       }
+    },
+    "final_paper_quality_control_review": {
+      "date_utc": "2026-12-13",
+      "source": "https://amt.copernicus.org/articles/19/5027/2026/",
+      "locations": [
+        "Section 2.3 and Table 2 description",
+        "Section 2.3.1",
+        "Section 3.3 and Figure 5",
+        "Section 3.4"
+      ],
+      "findings": [
+        "Section 2.3.1 specifically reports approximately 1000 FSL_FIREX2016_v2 spectra affected by systematic internal-calibrant (PFMD) contamination. The authors corrected and rereleased these acquisitions as FSL_FIREX2016_v2.2024; this is a measurement-quality issue in addition to the previously recorded label revisions.",
+        "Figure 5 reports a mean 18% positive identification rate combining external-library matches and authentic-standard evidence. This is an average across libraries, not an independently verified standard-only fraction or an exact count of valid test records. Section 3.4 states that chemical-property predictions refer to the underivatized analyte; they are not independent identity truth."
+      ],
+      "decision": "Prefer the corrected release for any eventual quality-controlled environmental EI assessment; do not score the old and corrected versions separately, and do not infer which individual records were corrected without inspecting the fixed archive. Retain separate standard-confirmation, tentative library assignment and unknown identity classes. No change to admission, no new code or benchmark.",
+      "access": "Final article HTML and NOAA publication metadata accessible. Pinned Zenodo record and article PDF not retrievable via web; no dataset bytes or Table 2 workbook inspected.",
+      "ci": {
+        "main_at_check": "f4d813af40f6857b6f499f7136c792acaa39bfec",
+        "latest_run": 49116248276,
+        "jobs_successful": 10,
+        "artifacts_listed": 10,
+        "artifacts_expired": 0,
+        "registry_files_parsed": 7,
+        "resource_records": 170,
+        "artifact_contents": "Prior audit retained; not downloaded again."
+      },
+      "private_data_accessed": false,
+      "third_party_code_executed": false,
+      "new_spectra": 0,
+      "new_scientific_tests": 0,
+      "new_approved_tools": 0
     }
   },
   "latest_ci_schedule_artifact_audit_2026_12_13_1335": {
