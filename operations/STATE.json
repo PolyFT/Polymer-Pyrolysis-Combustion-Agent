@@ -2655,6 +2655,41 @@
       "pinned_compiled_dataset": "https://doi.org/10.5281/zenodo.18176760",
       "filename_as_reported": "ucbglobes2025_v1",
       "finding": "Published Data availability identifies this frozen compiled release, in addition to the individual public MSP links. Zenodo landing not retrievable in this round; no archive rights or bytes verified. This release includes previously reported datasets and does not establish independent acquisitions or confirmed identities. Use as a candidate for bounded rights and record-mapping review only."
+    },
+    "notebook_static_review": {
+      "date_utc": "2026-12-13",
+      "scope": "Public civilian environmental spectral source and software provenance; static inspection only.",
+      "repository": "https://github.com/lyee002/UCB-GLOBES-MS-Data-Visualization-and-Comparison-Tool",
+      "license": {
+        "url": "https://github.com/lyee002/UCB-GLOBES-MS-Data-Visualization-and-Comparison-Tool/blob/main/LICENSE",
+        "blob_sha": "aa89b7743e7f0fb87e1ad20720a04ad1920d4d5b",
+        "software_license": "MIT",
+        "data_license_verified": false
+      },
+      "notebook": {
+        "path": "UCB-GLOBES MS Data Visualization and Comparison Tool_v1.ipynb",
+        "blob_sha": "ee2511d8014d05e5cbed3a42537682d8e5898869",
+        "cells_read": 11,
+        "executed": false
+      },
+      "public_csv_pointer": "https://drive.google.com/uc?id=1gvc36AaicXx_9AzFZE3eRfFoG7fIamEl",
+      "findings": [
+        "Author notebook links a rolling CSV download, distinct from the pinned Zenodo 18176760 release. Code expects UID, Name, X-Values, Y-Values and Retention_index fields. These are static interface expectations, not a verified CSV schema.",
+        "CSV reader silently skips malformed lines (on_bad_lines='skip'); name or UID selection takes the first matching row without asserting unique identity. Interactive match-status entries are manually assigned, not independent experimental truth. Do not use this notebook as an unattended benchmark runner or treat a mutable download as the pinned release.",
+        "Notebook installs unpinned dependencies and downloads data when executed. No execution or installation was performed; MIT software license does not establish rights to referenced data."
+      ],
+      "access": "Public repository contents, README, LICENSE and notebook read via GitHub. Pinned Zenodo landing and DataCite API, rolling CSV landing/download URLs and NRC DOI inaccessible via web retrieval. Local api.github.com DNS failed. No CSV bytes, archive license, sample labels or checksums verified.",
+      "decision": "Retain existing candidate only. Prefer frozen archive and verified rights; require unique measured record/acquisition mapping rather than first name match, account for malformed rows explicitly and preserve unresolved labels. No new code needed before data admission. No score, new registry entry, approved tool or private data access.",
+      "ci": {
+        "main_before_check": "d7c856bf14ce88488d6a00c3517a9a7e8e50c2f4",
+        "run_id": 49116248276,
+        "jobs_successful": 10,
+        "artifacts_listed": 10,
+        "artifacts_expired": 0,
+        "artifacts_redownloaded": false,
+        "registry_files_parsed": 7,
+        "resource_records": 170
+      }
     }
   },
   "latest_ci_schedule_artifact_audit_2026_12_13_1335": {
