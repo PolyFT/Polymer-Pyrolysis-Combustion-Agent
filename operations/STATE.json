@@ -2615,5 +2615,40 @@
     "new_spectra": 0,
     "new_approved_tools": 0,
     "private_data_accessed": false
+  },
+  "latest_firex_ucbglobes_label_admission_review_2026_12_13": {
+    "date_utc": "2026-12-13",
+    "scope": "Public civilian environmental EI literature and label-provenance screen, separate from gas-phase TG-FTIR; no raw spectra accessed.",
+    "sources": {
+      "original_study": "https://doi.org/10.5194/acp-19-1013-2019",
+      "original_label_table": "https://acp.copernicus.org/articles/19/1013/2019/acp-19-1013-2019-supplement.pdf (Table S1, ID Method)",
+      "reanalysis": "https://doi.org/10.1021/jasms.4c00451",
+      "expanded_library": "https://doi.org/10.5194/amt-19-5027-2026",
+      "author_download_index": "https://sites.google.com/berkeley.edu/goldstein-lab/resources",
+      "original_msp_public_link": "https://drive.google.com/file/d/1IQJ9tyL7j0QduH6FpK48E7hXEjxHGTfv/view?usp=sharing",
+      "revised_msp_public_link": "https://drive.google.com/file/d/1-EAzJ0BQKEP0J4BexU9WH7g3Sozu3bTm/view?usp=drive_link"
+    },
+    "observations": [
+      "2019 paper reports 149 identifications using several evidence types, not 149 authentic-standard confirmations. Table S1 visually checked (PDF page index 3): separate parent/derivatized formula and identification-method columns distinguish STD from RI/MS/VUV-only assignments.",
+      "2025 reanalysis reports 4,833 measured chromatographically separated particulate-organic EI spectra and 148 originally identified spectra. Revised labels include library-search reassignment; the 148 and 149 counts are different reported units/versions and require exact record mapping, not reconciliation by assumption.",
+      "2026 UCB-GLOBES paper reports about 27,000 measured EI entries including replicates, unknown identities and predicted metadata; corrected FIREX v2.2024 is a derivative release from the same acquisitions, not independent of original v2. TMS derivative identity is distinct from parent identity. This is not an online gas-phase mixed spectrum."
+    ],
+    "rights_and_access": "Author index provides public MSP links and requests citation. Article and supplement CC BY 4.0 do not by themselves resolve archive-specific redistribution rights. Original public MSP landing title visible; revised link could not be opened by web retrieval. Local HEAD to original public landing failed DNS. No archive bytes, checksums or record-level labels verified.",
+    "decision": "Retain as a targeted public EI candidate only; no new registry count, tool approval or benchmark score. If archive access and research-use rights are established, map original Table S1 STD-labelled entries uniquely to measured records, compare derivative identity and reference-acquisition independence, exclude tentative/reassigned labels from accuracy denominator, and treat original/reprocessed versions as one acquisition group. Unknown labels are not confirmed negatives. No dependence on commercial NIST or new software required at this stage. NRC and closed-path FTIR queues remain unchanged.",
+    "ci": {
+      "main_at_check": "15420b8bb23b8bf5714dc46048fc53f2e0b638d0",
+      "latest_run": 49044565761,
+      "jobs_success": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Prior audit retained; no repeat download.",
+      "registry_files": 7,
+      "resource_records": 170
+    },
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
