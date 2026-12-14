@@ -3043,5 +3043,41 @@
     "new_scientific_tests": 0,
     "private_data_accessed": false,
     "external_code_executed": false
+  },
+  "latest_pnnl_standard_gc_ms_label_admission_review_2026_12_14": {
+    "date_utc": "2026-12-14",
+    "scope": "Public civilian analytical chemistry metadata and label-provenance review; potential standard-mixture subset only.",
+    "main_at_check": "97ae48e0fe84cdd7c0d919c5988adbdd4fc37773",
+    "source": {
+      "catalog": "https://data.pnnl.gov/group/nodes/dataset/33302",
+      "annotation_doi": "https://doi.org/10.25584/PNNL.data/1902325",
+      "raw_archive": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=ec4523526ca1477badafdd3d9ab7b158",
+      "raw_doi": "https://doi.org/10.25345/C53R0PZ0V",
+      "raw_accession": "MSV000089933",
+      "raw_catalog_rights": "CC0 1.0, archive marked Partial Public; distinct annotation archive rights not verified.",
+      "papers": [
+        "https://doi.org/10.1021/acs.analchem.2c05783",
+        "https://doi.org/10.3390/metabo13101101"
+      ],
+      "finding": "PNNL reports 103 standard GC-MS runs within a larger metabolomics collection; matches to reference candidates were manually categorized positive, negative or unknown. These are candidate-match annotations, not counts of unique molecules or independent specimens. The portal reports 4,523,251 candidate matches, while the 2023 spectral similarity paper analyzes 4,521,216; retain separate reported denominators, not a PPCA score. Standards undergo derivatization; parent metabolite labels cannot automatically label measured derivative identities.",
+      "access": "PNNL catalogue and MassIVE task landing page were retrieved. Annotation DOI direct web retrieval failed, and no raw member or annotation file acquired. File-level public access, identity and acquisition metadata, EI modality, sample/reference independence and annotation license not established."
+    },
+    "decision": "A lower-priority candidate for standard-mixture GC-MS identification validation only, not polymer pyrolysis or gas-phase FTIR. Do not use complex biological samples or transfer labels to gas mixtures. Only consider a civilian standard subset after independent mixture membership, raw member-to-label linkage, reference rights and compatible modality are verified. Keep unknown separate from negatives. No scoring, code or executable registry change. NRC member mapping and closed-path FTIR v2 remain priorities.",
+    "ci": {
+      "verified_run_id": 49217214582,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Prior audit retained; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "latest_check_scope": "Queried schedule/push runs for four most recent commits; no newer run returned. Repository-wide Actions page unavailable via web."
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
