@@ -3419,4 +3419,46 @@
     "raw_files_committed": false,
     "formal_benchmark_additions": 0
   }
+,
+  "latest_nrc_supplement_full_review_2026_12_14": {
+    "date_utc": "2026-12-14",
+    "main_at_review": "71d461760bc1fd3b06a46e362bdadbd58b1de761",
+    "scope": "Public civilian environmental microplastic publication evidence only; supersedes access-only supplement finding, not earlier raw-input checks.",
+    "source": {
+      "publication": "https://doi.org/10.1021/acs.analchem.4c06775",
+      "official_record": "https://nrc-publications.canada.ca/eng/view/object/?id=81002e37-fc57-4565-b703-91406acdd365",
+      "supplement": "https://nrc-publications.canada.ca/eng/view/supplement/?id=81002e37-fc57-4565-b703-91406acdd365",
+      "pages_read": 6,
+      "visually_checked_pages": [
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "record_license": "CC BY 4.0 on publication record; underlying raw data separately licensed",
+      "acquisition": "PDF text and selected page renderings successfully retrieved via public web viewer; no local PDF bytes or checksum claimed."
+    },
+    "findings": {
+      "table_s1": "Library/training material table enumerates 10 polymer classes and cellulose, 27 supplier/form rows, including repeated class identities. It is a reference/training inventory, not the raw file index or a held-out sample manifest. Do not count rows as independent acquisitions.",
+      "figure_s4": "Authors illustrate near-threshold false assignments for two absent feed-polymer classes in a four-polymer example. This is published evidence of ambiguity, not a PPCA error rate.",
+      "figure_s5": "Reported augmentation evaluation is on a synthetic library, not independent measured mixtures.",
+      "figure_s6": "Panel headings identify (a) ATR-FTIR and (b) TGA-FTIR, whereas the first caption sentence reverses the modalities; later caption text agrees with the panel headings. Flag the inconsistency; do not infer file identity from captions.",
+      "figure_s7": "Classification limits and complexity evaluation were derived from synthetic thermograms. They must not be reported as measured gas-species detection limits or independent real-sample performance."
+    },
+    "decision": "The supplement supplies useful library provenance and synthetic-vs-measured evaluation boundaries but does not provide a unique Figure 4/6 raw-member mapping or independent gas constituent truth. Do not score or alter matching thresholds. Preserve the new KCL and NIST intake evidence from the preceding commit, and keep NRC raw member mapping pending.",
+    "ci": {
+      "repository_wide_run_list_read": true,
+      "latest_run_id": 49217214582,
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "expired_artifacts": 0,
+      "artifact_contents": "Previously verified; no duplicate download.",
+      "registry_files_read": 7,
+      "resource_records": 170
+    },
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
+  }
 }
