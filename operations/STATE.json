@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -2850,6 +2850,53 @@
       "The IR catalog landing page is reachable, but retrieved HTML exposes no individual dataset inventory or record-level license. No reference or mixture file, axis, independent composition label or acquisition conditions were verified."
     ],
     "decision": "Record as a metadata-only environmental spectroscopy candidate; no change to approved resources or scientific validation. No assumption that LAR standards are independent mixture samples. Continue existing public-only NRC and closed-path FTIR admission queue; no duplicate evaluations or software execution.",
+    "ci": {
+      "run_id": 49116248276,
+      "unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously verified; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
+  },
+  "latest_bam_2020_raw_ftir_archive_screen_2026_12_14": {
+    "date_utc": "2026-12-14",
+    "scope": "Public civilian water-treatment analytical data provenance and licensing review only.",
+    "main_at_check": "6fa5c3ef343144ac96e16d20ba543ec161556535",
+    "source": {
+      "doi": "10.5281/zenodo.3716316",
+      "url": "https://zenodo.org/records/3716316",
+      "version": "v3",
+      "published": "2020-03-19",
+      "data_license": "ODC PDDL 1.0, stated in both repository and readme",
+      "paper": "https://doi.org/10.1038/s41598-020-63481-y",
+      "paper_location": "Materials and Methods: Evolved gas analyses and Fourier-transform infrared spectroscopy",
+      "archive": {
+        "name": "TGA-FTIR.zip",
+        "reported_size": "49.1 MB",
+        "publisher_md5": "6fd3d048906e77b7dfb7c3cd31e3af4a"
+      },
+      "inventory_file": {
+        "name": "overview_measurements.xlsx",
+        "reported_size": "13.7 kB",
+        "publisher_md5": "2bc9f4385ac0dc833af1d41a4e7a829c"
+      },
+      "readme": "https://zenodo.org/records/3716316/preview/readme.txt?include_deleted=0"
+    },
+    "findings": [
+      "This is a distinct 2020 BAM release, not the 2022 BAM channel-trace candidate (4923133). The repository and readme explicitly describe native OMNIC FTIR series and an experiment inventory, with separately archived thermal-analysis and chromatography files. This is stronger evidence of a raw-series source than a derived-channel-only export, but is not file-level proof.",
+      "The paper describes interpretation using a commercial vapor-phase library, with thermal extraction/desorption GC/MS performed on a separate apparatus. The experimental inventory and reported feed identities cannot be treated as independently verified, frame-aligned gas constituent truth. Native series readability, reference acquisition independence and per-sample labeling have not been demonstrated."
+    ],
+    "access": "Official dataset listing, readme preview and publication HTML inspected. ZIP preview inaccessible, local DNS resolution of Zenodo and NRC failed. No archive member or workbook bytes downloaded; publisher hashes not checked against bytes.",
+    "decision": "Retain as secondary public analytical input/provenance candidate only, not a recognized-gas benchmark or new tool. No code changes: retain existing preflight and prioritize the NRC unique-member mapping and closed-path FTIR v2 file-level admission. If access resumes, check data-only inventory and native-format readability before considering any separate evidence qualification. Do not substitute commercial library results for independent truth.",
     "ci": {
       "run_id": 49116248276,
       "unchanged": true,
