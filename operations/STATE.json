@@ -3008,5 +3008,40 @@
     "new_scientific_tests": 0,
     "private_data_accessed": false,
     "external_code_executed": false
+  },
+  "latest_nrc_supplement_and_water_interference_review_2026_12_14": {
+    "date_utc": "2026-12-14",
+    "scope": "Public environmental microplastic and benign water-vapor analytical spectroscopy, publication-level evidence audit only.",
+    "main_at_check": "a0b15cc7ee4f6fe2c0ab160cc772a6811060dfc3",
+    "nrc": {
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+      "dataset": "https://doi.org/10.4224/40003458",
+      "supplement": "ac4c06775_si_001.pdf",
+      "finding": "The article's supporting-information inventory describes a single PDF of material lists, method details, model parameters, figures and classification-limit analysis. The separate data availability statement points to the NRC repository for datasets and code. The PDF itself was not retrieved in this round; its listed contents do not establish a downloadable labelled raw test member or unique Figure 6 sample-to-file mapping. DOI and DataCite web retrieval failed; no new raw bytes.",
+      "decision": "Maintain unresolved feed-sample provenance; do not count the supplement as a recovered test archive."
+    },
+    "water_interference": {
+      "paper": "https://doi.org/10.1021/acs.analchem.5c04584",
+      "published_online": "2025-10-28",
+      "article_license": "CC BY 4.0 per ACS",
+      "finding": "The published Figure 5 compares measured water-vapor spectra and illustrates subtraction artifacts in a biofluid example. This supports treating subtraction residuals as potentially artifactual rather than automatically as evidence of a second constituent. The article concerns a different instrument/sample domain; no independently licensed numerical spectral archive was verified.",
+      "decision": "Literature-only caution consistent with the existing VaporFit screening; no change to preprocessing, thresholds, component assignments or benchmark admission."
+    },
+    "network": "Local DNS failed for api.datacite.org, zenodo.org, nrc-digital-repository.canada.ca, nrc-publications.canada.ca and data.mendeley.com; do not infer permanent source loss.",
+    "ci": {
+      "latest_run_id": 49217214582,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Prior audit retained; no repeated download."
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false,
+    "external_code_executed": false
   }
 }
