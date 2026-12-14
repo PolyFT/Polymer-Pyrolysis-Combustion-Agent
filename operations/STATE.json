@@ -2970,5 +2970,43 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_srd35_and_jung_data_admission_review_2026_12_14": {
+    "date_utc": "2026-12-14",
+    "scope": "Public civilian analytical spectroscopy; source and rights screening only",
+    "main_before_review": "5ca510900c1e50248a824a3c7620d4213e45d4ad",
+    "srd35": {
+      "doi": "10.18434/T45K5N",
+      "official_product": "https://www.nist.gov/srd/nist-standard-reference-database-35",
+      "government_catalog": "https://catalog.data.gov/dataset/nist-epa-gas-phase-infrared-database-jcamp-format-srd-35",
+      "finding": "Data.gov marks accessLevel public and links the NIST open license, but its rights field explicitly identifies a paid resource. NIST product page lists USD 150. It reports 5,228 normalized GC/IR spectra (3,108 EPA and 2,120 NIST); cell concentrations and molar absorptivity are unavailable, and portions of original acquisition metadata are missing.",
+      "decision": "Do not admit as an open downloadable library or quantitative mixture benchmark; do not purchase, obtain or redistribute. No change to open reference counts."
+    },
+    "jung_2023": {
+      "paper": "https://doi.org/10.1016/j.impact.2023.100467",
+      "bibliographic_record": "https://pubmed.ncbi.nlm.nih.gov/37196807/",
+      "finding": "Authors report a TGA-FTIR-GC/MS and Raman reference collection covering 35 plastics in 12 polymer types, including physical mixture and commercial plastic case studies. Only abstract and indexed manuscript excerpts accessible in this review; publisher full text and OSTI full-file fetch failed. No independent downloadable data archive, explicit raw-data license or sample-member linkage verified.",
+      "decision": "Candidate for feed-polymer classification provenance only, pending source files and labels; not gas species or mixture ground truth. Do not score."
+    },
+    "nrc": {
+      "doi": "10.4224/40003458",
+      "finding": "DOI access failed again in web retrieval; no new member mapping. Preserve prior verified PE/PET inputs without re-evaluation."
+    },
+    "ci": {
+      "latest_run_id": 49217214582,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "artifact_contents": "Previously audited; not downloaded again."
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false,
+    "external_code_executed": false
   }
 }
