@@ -2832,5 +2832,39 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_actris_lar_rights_screen_2026_12_14": {
+    "date_utc": "2026-12-14",
+    "scope": "Public civilian atmospheric/environmental data catalog and license screen only; no sample files or executable software accessed.",
+    "main_at_check": "d3e95dbc28e18b1aea368a399ed2bf46755b4480",
+    "source": {
+      "portal": "https://data.eurochamp.org/",
+      "catalog": "https://data.eurochamp.org/data-access/ir-spectra/",
+      "institution": "https://www.actris.eu/topical-centre/data-centre/",
+      "data_policy": "https://data.actris.eu/data-policy",
+      "data_management_plan": "https://github.com/actris/data-management-plan/blob/master/DMP/ACTRIS-DMP.md"
+    },
+    "findings": [
+      "Official ASC portal distinguishes experimental/modelled chamber time series (DASCS) from analytical reference spectra (LAR). It reports that many reference spectra are calibrated. ACTRIS documentation identifies these resources as Level 3 products, not necessarily raw acquisitions or independent query mixtures.",
+      "Official licensing table distinguishes mandatory CC BY 4.0 for Level 0–2 from recommended CC BY 4.0 for Level 3, subject to agreement with the individual data producer. Do not infer rights for legacy or individual LAR records from the portal's free-access statement.",
+      "The IR catalog landing page is reachable, but retrieved HTML exposes no individual dataset inventory or record-level license. No reference or mixture file, axis, independent composition label or acquisition conditions were verified."
+    ],
+    "decision": "Record as a metadata-only environmental spectroscopy candidate; no change to approved resources or scientific validation. No assumption that LAR standards are independent mixture samples. Continue existing public-only NRC and closed-path FTIR admission queue; no duplicate evaluations or software execution.",
+    "ci": {
+      "run_id": 49116248276,
+      "unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously verified; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
