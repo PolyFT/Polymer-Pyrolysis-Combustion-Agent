@@ -3520,5 +3520,43 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_gcgc_standard_mix_admission_review_2026_12_14": {
+    "review_date_utc": "2026-12-14",
+    "scope": "Public civilian analytical chemistry, candidate-level evidence only; GC×GC–TOFMS standards are distinct from single-column Py-GC/MS and TG–FTIR gas mixtures.",
+    "sources": {
+      "benchmark_paper": "https://doi.org/10.1016/j.chroma.2020.461721",
+      "standard_dataset": "https://doi.org/10.7910/DVN/KA5BTU",
+      "later_method": "https://doi.org/10.1093/bib/bbaf080",
+      "later_method_fulltext": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11879434/",
+      "later_validation_dataset": "https://doi.org/10.5281/zenodo.13947810",
+      "repository": "https://github.com/mariallr/GcDuo",
+      "license_metadata": "https://github.com/mariallr/GcDuo/blob/main/DESCRIPTION"
+    },
+    "findings": {
+      "standard_set": "Weggler et al. describe an experimentally measured fragrance/allergen standard mixture of 36 compounds, four levels with triplicate measurements, and netCDF data. The original article compares eight software packages. GcDUO subsequently uses this same dataset for method development, so it cannot serve as independent validation of that method. Mixture preparation labels are not automatically scan-level identities.",
+      "separate_validation": "GcDUO authors report a separate prepared 12-component quality-control mixture on two GC×GC–TOFMS systems and cite Zenodo 13947810. This is a potential independent-acquisition candidate for PPCA only after the deposited files, license, ionization, acquisition identifiers, reference library provenance and label-to-file mapping are checked. The paper's annotation and comparator outputs are not independent chemical truth.",
+      "software": "Public README and DESCRIPTION inspected: R package version 1.1.0 declares GPL v3, accepts CDF data with modulation and mass range metadata, and supports MSP annotation. No standalone LICENSE file is visible in repository root; confirm applicable license scope and pin commit before integration. Its chromatographic deconvolution is not a drop-in TG-MS or TG-FTIR method.",
+      "published_metric_boundary": "The later paper reports 16 correct annotations without retention index and 22 with retention index among 33 library-covered members of the 36-compound development set. These are authors' results, not PPCA scores. Do not silently exclude the three library-missing targets from end-to-end coverage or treat forced library matches as truth."
+    },
+    "rights": "Dataset-specific license for either release not retrieved; public citation and software package license do not grant spectrum redistribution. No raw data acquired or copied.",
+    "access": "Direct web retrieval of Dataverse record/API, DataCite DOI metadata and Zenodo record failed; local DNS tests failed for dataverse.harvard.edu, zenodo.org, api.datacite.org, nrc-digital-repository.canada.ca and data.nist.gov. Public GitHub README and DESCRIPTION available via web; third-party test directory not inspected. No third-party code executed.",
+    "decision": "Retain as auxiliary GC×GC standard mixture/deconvolution candidates. Do not register as tested software or admit to formal polymer evolved gas benchmarks. No new adapter without eligible data. NRC and independently labeled comparable gas references remain the priority.",
+    "local_queue": "When access is restored, retrieve deposited file manifest and license, select a bounded labeled standard acquisition, verify hashes, raw CDF metadata and independently documented identities. Keep instrument and acquisition grouping; do not use a method's development set as its held-out evaluation. Do not score library-generated labels or absent compounds without auditable truth.",
+    "ci": {
+      "main_at_check": "c9c51bae4e71ac4efc78539c7a0c654d453e0df0",
+      "latest_run_id": 49217214582,
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "expired_artifacts": 0,
+      "artifact_contents": "Previously verified; not downloaded again.",
+      "registry_files_read": 7,
+      "resource_records": 170
+    },
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
