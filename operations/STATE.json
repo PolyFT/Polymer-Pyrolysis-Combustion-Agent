@@ -3460,5 +3460,65 @@
     "new_scientific_tests": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_nist_mnp_dart_feed_label_review_2026_12_14": {
+    "date_utc": "2026-12-14",
+    "scope": "Public civilian environmental microplastic feed-label provenance; not gas species recognition or EI library admission.",
+    "source": {
+      "dataset": "https://doi.org/10.18434/mds2-2957",
+      "paper": "https://doi.org/10.1021/acs.analchem.3c01897",
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501441/",
+      "catalog": "https://catalog.data.gov/dataset/microplastic-and-nanoplastic-chemical-characterization-by-thermal-desorption-and-pyrolysis",
+      "readme": "https://data.nist.gov/od/ds/mds2-2957/readme.txt",
+      "archive": "https://data.nist.gov/od/ds/mds2-2957/MNP-MS-ML%20NIST%20Data%20Publication.zip",
+      "rights": "https://www.nist.gov/open/license",
+      "rights_review": "Public NIST research data catalog links non-SRD data terms: attribution and applicable notices; readme separately permits software reuse with notice/disclaimer. Archive-specific third-party material not inspected."
+    },
+    "documented_mapping": {
+      "folder": "MNPs-PCA-GMM-FCM",
+      "low_fragmentation": "[polymer]-#.jsp",
+      "high_fragmentation": "isCID_[polymer]-#.jsp",
+      "profile": "Profiles/profile_[polymer]-#.jpf",
+      "mix1_feed": [
+        "PS",
+        "PP",
+        "PMMA"
+      ],
+      "mix3_feed": [
+        "PP",
+        "PMMA",
+        "PET"
+      ],
+      "provenance": "Readme file-list section B explicitly defines both mixture codes and filename patterns; article Methods reports physical mixtures. Exact numbered members and acquisition identity remain unchecked."
+    },
+    "modality": {
+      "primary": "IRTD-DART-TOF with in-source CID, chromatography-free",
+      "not_ei": true,
+      "not_msms_library": true,
+      "chromatogram_workbook": "Pyrolysis-GC-MS Chromatograms.xlsx",
+      "chromatogram_limitation": "Readme describes GC chromatograms and selected NIST MS Search assignments, not independently certified per-spectrum gas identity or openly licensed EI reference library. Do not transfer library assignments as ground truth."
+    },
+    "evaluation_limits": [
+      "Original GMM/FCM cluster membership is a fitted output, not independently certified gas composition.",
+      "Low/high fragmentation and repeated or processed views must not be treated as independent specimens; establish acquisition grouping before any split.",
+      "Readme supplies a real feed-label mapping candidate but not archive member verification. Do not infer replicate count from file patterns or convert mixture feed labels to gas species."
+    ],
+    "acquisition": "Readme and original HTML paper inspected via web; direct local HTTPS attempts for readme and archive failed at DNS resolution for data.nist.gov; NRC DOI also failed in web retrieval and local DNS. No archive bytes or hashes verified.",
+    "decision": "Retain only as a separate candidate for independently labelled feed-polymer screening after exact member/replicate audit, not an EI/TG-FTIR or gas-mixture benchmark. Do not expand adapters or rerun prior small datasets.",
+    "local_queue": "When public archive access is available, inspect member inventory and explicit Mix1/Mix3 linkage without executing bundled code. Separate centroid/profile and high/low isCID acquisitions, confirm provenance and rights; no score until source/sample-level split and independent labels are established. Keep NRC and qualified measured gas references ahead of this auxiliary candidate.",
+    "ci": {
+      "latest_run_id": 49217214582,
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "expired_artifacts": 0,
+      "artifact_contents": "Previously verified; not downloaded again.",
+      "registry_files_read": 7,
+      "resource_records": 170
+    },
+    "new_scientific_tests": 0,
+    "new_spectra": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
