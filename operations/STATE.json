@@ -3079,5 +3079,344 @@
     "new_scientific_tests": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_public_gas_label_intake_2026_12_14": {
+    "scope": "Public civil environmental gas spectroscopy; input and provenance checks only.",
+    "updated_at_utc": "2026-12-14T13:14:16.193Z",
+    "kcl": {
+      "source": "https://zenodo.org/records/21811447",
+      "record_license": "MIT as listed on the v2 archive record; original bytes not redistributed",
+      "original_zip_publisher_md5": "fe329e91a029e7f94b690dfe847cb952",
+      "original_zip_size_bytes": 7501922933,
+      "whole_zip_verified": false,
+      "archive_catalog_entries": 13555,
+      "independent_calibration_source": "https://d197for5662m48.cloudfront.net/documents/publicationstatus/308236/preprint_pdf/8f6f84667cb1a50e615c07c797898e9a.pdf#page=37",
+      "cylinder_conditions_documented": {
+        "nitrogen_blank": 1,
+        "physical_mixtures": 4
+      },
+      "sampled_member_count": 11,
+      "numeric_grids": {
+        "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733": 11
+      },
+      "not_per_frame_labelled": true,
+      "spectrum_members": [
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250819/(2025_08_19_13_01_08)_CalGas0_Init2/Spectra/030_(2025_08_19_13_01_08_475)_CalGas0_Init2_progression.prn",
+          "bytes": 847223,
+          "sha256": "cea13a66c105a82e70296cd13de943838977ed4df077726cb615def28a35d5e0",
+          "crc32": "36e06179",
+          "frame_index": 30,
+          "directory_run_label": "CalGas0_Init2",
+          "file_run_label": "CalGas0_Init2",
+          "elapsed_seconds_if_local_tim_available": null,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250819/(2025_08_19_13_01_08)_CalGas0_Init2/Spectra/110_(2025_08_19_13_01_08_475)_CalGas0_Init2_progression.prn",
+          "bytes": 847223,
+          "sha256": "e7fe2cb05dae045b7025ada12d0145ec0bf54ea6c4f85002a3394849ccab7208",
+          "crc32": "ae43dfbd",
+          "frame_index": 110,
+          "directory_run_label": "CalGas0_Init2",
+          "file_run_label": "CalGas0_Init2",
+          "elapsed_seconds_if_local_tim_available": null,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_10_32_17)_CalGas2/Spectra/001_(2025_08_20_10_32_17_842)_CalGas1_progression.prn",
+          "bytes": 847223,
+          "sha256": "2e5059d4e69456165ffcc8467b2952e0a169ba2abaf85e6a23b78538d6538c91",
+          "crc32": "88785db1",
+          "frame_index": 1,
+          "directory_run_label": "CalGas2",
+          "file_run_label": "CalGas1",
+          "elapsed_seconds_if_local_tim_available": 0,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_10_32_17)_CalGas2/Spectra/100_(2025_08_20_10_32_17_842)_CalGas1_progression.prn",
+          "bytes": 847223,
+          "sha256": "f7892f918e0d58f46b9bf11f54c3a3ab75b24dc38c3fa3ac06a15ba6afeefb19",
+          "crc32": "8e281f3c",
+          "frame_index": 100,
+          "directory_run_label": "CalGas2",
+          "file_run_label": "CalGas1",
+          "elapsed_seconds_if_local_tim_available": 185.049,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_10_32_17)_CalGas2/Spectra/140_(2025_08_20_10_32_17_842)_CalGas1_progression.prn",
+          "bytes": 847223,
+          "sha256": "457665ab08601b6ea6cb34e6d672b662def9f64a8010fa1dd3914b7ddc9a5de4",
+          "crc32": "c009cac4",
+          "frame_index": 140,
+          "directory_run_label": "CalGas2",
+          "file_run_label": "CalGas1",
+          "elapsed_seconds_if_local_tim_available": 259.818,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_11_26_19)_CalGas3/Spectra/001_(2025_08_20_11_26_19_727)_CalGas3_progression.prn",
+          "bytes": 847223,
+          "sha256": "a58344c0c677312daec2521e774a39dbf268fc486c29282077b6de3f2985a405",
+          "crc32": "339f4104",
+          "frame_index": 1,
+          "directory_run_label": "CalGas3",
+          "file_run_label": "CalGas3",
+          "elapsed_seconds_if_local_tim_available": 0,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_11_26_19)_CalGas3/Spectra/100_(2025_08_20_11_26_19_727)_CalGas3_progression.prn",
+          "bytes": 847223,
+          "sha256": "4eed9fabbd73f51a3fe257ee85a92d703f3898eb2d28c81e0e99b223c055ce7a",
+          "crc32": "e1e1622c",
+          "frame_index": 100,
+          "directory_run_label": "CalGas3",
+          "file_run_label": "CalGas3",
+          "elapsed_seconds_if_local_tim_available": 185.188,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_11_26_19)_CalGas3/Spectra/140_(2025_08_20_11_26_19_727)_CalGas3_progression.prn",
+          "bytes": 847223,
+          "sha256": "8f6689873c4ec66504eea93e7b678207798c0f706f106a6098e4d9dbb8827a7d",
+          "crc32": "84373f99",
+          "frame_index": 140,
+          "directory_run_label": "CalGas3",
+          "file_run_label": "CalGas3",
+          "elapsed_seconds_if_local_tim_available": 260.011,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_14_06_40)_CalGas4/Spectra/001_(2025_08_20_14_06_41_400)_CalGas4_progression.prn",
+          "bytes": 847223,
+          "sha256": "1b686923a44703d20936195a365ef62c6a37fcd222530b73b755dc9a3d9abaf3",
+          "crc32": "f8feb3db",
+          "frame_index": 1,
+          "directory_run_label": "CalGas4",
+          "file_run_label": "CalGas4",
+          "elapsed_seconds_if_local_tim_available": 0,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_14_06_40)_CalGas4/Spectra/100_(2025_08_20_14_06_41_400)_CalGas4_progression.prn",
+          "bytes": 847223,
+          "sha256": "f9fd2ca33f3c9c7f146825c3a2feb59f6039c080b1110a65be45d141be567549",
+          "crc32": "89aa8726",
+          "frame_index": 100,
+          "directory_run_label": "CalGas4",
+          "file_run_label": "CalGas4",
+          "elapsed_seconds_if_local_tim_available": 186.282,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        },
+        {
+          "archive_member": "FTIR_tests/data/calibration/MATRIX/20250820/(2025_08_20_14_06_40)_CalGas4/Spectra/140_(2025_08_20_14_06_41_400)_CalGas4_progression.prn",
+          "bytes": 847223,
+          "sha256": "9de0b144d530f1836a3e1f6f344b91d01ea281cfa2d76af83486511a519ad963",
+          "crc32": "155181d2",
+          "frame_index": 140,
+          "directory_run_label": "CalGas4",
+          "file_run_label": "CalGas4",
+          "elapsed_seconds_if_local_tim_available": 261.173,
+          "numeric_axis_sha256_float64_le": "60df16b5d6cee8d35dbd737c7e8c7a47bf1e43d0340046562593be92d3075733",
+          "grid_first_last": [
+            0,
+            7897.786
+          ],
+          "mid_ir_point_count_above_800": 29442,
+          "candidate_only": true
+        }
+      ],
+      "composition_member": {
+        "name": "FTIR_tests/data/calibration/Calibration_Composition.csv",
+        "sha256": "9a8a3de4db5c829ee5673e82bbf13c6b66628e752fffb59a299e88838d48f0f4",
+        "crc32": "a1614211",
+        "bytes": 329
+      },
+      "same_acquisition_not_independent": true,
+      "admitted_plateau_count": 0,
+      "blank_for_scoring_admitted": false,
+      "condition_labels_frozen": false,
+      "calgas_2_conflict": "CalGas2 archive directory vs CalGas1 file metadata: preserve unresolved; pressure/temperature stability or a fitted plateau is not independent cylinder evidence."
+    },
+    "nist": {
+      "source": "https://doi.org/10.18434/mds2-3323",
+      "paper": "https://doi.org/10.1016/j.jqsrt.2025.109567",
+      "original_zip": "https://data.nist.gov/od/ds/mds2-3323/jqsrt_data.zip",
+      "verified_zip_crc": true,
+      "join_type": "one-to-one by original local_time from dcs_metadata.csv and mlo_met.csv, in spectral column order",
+      "zip_bytes": 15053673,
+      "zip_sha256": "d70a0022d2ec04bd3319c378f3cec11ec4e09d3a3372b61333c2f368318f9eaf",
+      "members_sha256": {
+        "mlo_dcs_spectra.npy": "b21b38c7524b3016058ead908a82756f88e0855ebd880209c5ab358a19d96a0e",
+        "dcs_metadata.csv": "45cf3f4f494c56a4b357ecb4fce3ff4e2166d162f0c32e5258dd84945bc210fe",
+        "mlo_met.csv": "b67585e530b9e07b8c72e612a3e788fabdd2adc48436224a17efeaf27e1f8b28"
+      },
+      "spectral_shape_points_by_hour": [
+        103430,
+        17
+      ],
+      "all_spectra_finite": true,
+      "join_fields": [
+        "crds_co2_ppm",
+        "crds_ch4_ppb",
+        "noaa_x_h2o"
+      ],
+      "join_matches": 17,
+      "metadata_mapping": [
+        {
+          "spectrum_column_0_index": 0,
+          "local_time": "2021-04-27T18:00"
+        },
+        {
+          "spectrum_column_0_index": 1,
+          "local_time": "2021-04-27T19:00"
+        },
+        {
+          "spectrum_column_0_index": 2,
+          "local_time": "2021-04-27T20:00"
+        },
+        {
+          "spectrum_column_0_index": 3,
+          "local_time": "2021-04-27T21:00"
+        },
+        {
+          "spectrum_column_0_index": 4,
+          "local_time": "2021-04-27T22:00"
+        },
+        {
+          "spectrum_column_0_index": 5,
+          "local_time": "2021-04-27T23:00"
+        },
+        {
+          "spectrum_column_0_index": 6,
+          "local_time": "2021-04-28T00:00"
+        },
+        {
+          "spectrum_column_0_index": 7,
+          "local_time": "2021-04-28T01:00"
+        },
+        {
+          "spectrum_column_0_index": 8,
+          "local_time": "2021-04-28T02:00"
+        },
+        {
+          "spectrum_column_0_index": 9,
+          "local_time": "2021-04-28T03:00"
+        },
+        {
+          "spectrum_column_0_index": 10,
+          "local_time": "2021-04-28T04:00"
+        },
+        {
+          "spectrum_column_0_index": 11,
+          "local_time": "2021-04-28T05:00"
+        },
+        {
+          "spectrum_column_0_index": 12,
+          "local_time": "2021-04-28T06:00"
+        },
+        {
+          "spectrum_column_0_index": 13,
+          "local_time": "2021-04-28T07:00"
+        },
+        {
+          "spectrum_column_0_index": 14,
+          "local_time": "2021-05-08T00:00"
+        },
+        {
+          "spectrum_column_0_index": 15,
+          "local_time": "2021-05-08T01:00"
+        },
+        {
+          "spectrum_column_0_index": 16,
+          "local_time": "2021-05-08T02:00"
+        }
+      ],
+      "wavenumber_min": 5699.999008,
+      "wavenumber_max": 6389.992588069,
+      "scoring_scope": "Near-IR open-path spectra vs independent NOAA tower point CRDS; time-aligned but different sampling volume. Input/reference verification only; not a TG–FTIR validation set."
+    },
+    "optica": {
+      "source": "https://doi.org/10.6084/m9.figshare.30597290.v1",
+      "original_rar_md5_verified": "74fc907a9b7a9461cf2c4c7a6b7bde6d",
+      "mixed_groups": 3,
+      "mixed_spectral_files": 208,
+      "identical_bytes_across_conflicting_labels": 73,
+      "first_group_name_vs_label_conflict": true,
+      "disposition": "All three mixed-gas groups held out; no changes to the archive labels. Single/outdoor groups are not assessed here."
+    },
+    "technical_sources": [
+      "https://github.com/NAEO-KCL/PyroSpectra/blob/v2.0/io_utils.py",
+      "https://github.com/NAEO-KCL/PyroSpectra/blob/v2.0/preprocessing.py"
+    ],
+    "third_party_code_executed": false,
+    "next_gate": "Select one traceably certified stable window with a time-aligned PT log, measured grid and separately verified background; keep background distinct from any independently scored blank. Exclude unresolved runs, transitions and unsupported gas labels. A fit-derived concentration is not truth; documented nonzero below detection remains present.",
+    "recognized_or_scored": false,
+    "performance_claim": null,
+    "raw_files_committed": false,
+    "formal_benchmark_additions": 0
   }
 }
