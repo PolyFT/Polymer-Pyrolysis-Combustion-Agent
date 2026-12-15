@@ -3832,5 +3832,46 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_hrei_standard_source_partition_review_2026_12_15": {
+    "date_utc": "2026-12-15",
+    "scope": "Public civilian environmental analytical chemistry reference provenance review only; no model execution or new spectra.",
+    "main_before_review": "11c6b06e41ddc99a8941ee963c728d34b4498d67",
+    "existing_registry_id": "hrei-msdb",
+    "paper": "https://doi.org/10.1021/jasms.6c00114",
+    "published_online": "2026-07-27",
+    "issue_date": "2026-09-02",
+    "source_location": "Materials and Methods, Sample Preparation; Results and Discussion, Data Set; Table 2",
+    "archive": "https://doi.org/10.6084/m9.figshare.29713460",
+    "author_reported_spectrum_counts": {
+      "pure_sample_source": 130,
+      "standard_mixture_source": 61,
+      "essential_oil_source": 116,
+      "coffee_source": 22,
+      "total": 329,
+      "standard_source_candidates": 191
+    },
+    "provenance": "The paper reports known pure-source compounds (mostly commercial standards), and a reference-material certificate for the commercial mixture. Essential oil and coffee assignments rely on NIST23 and retention indices. Overlap occurs between categories; counts are spectra, not unique structures or independent acquisitions. The mixture subset consists of extracted chromatographically resolved spectra, not unresolved gas mixtures.",
+    "file_level_plan": "If archive access and dataset-specific rights are verified, inspect data.xlsx (identity and sample-source fields) and quality_assessment.xlsx, then match each eligible civil reference spectrum to its source identity and acquisition, exclude uncertain or duplicated identities and prevent reference/test source leakage. Restrict evaluation to separated EI spectra and compatible conditions. Published paper reports CSV, MSP, SDF, JDX, mzML and TXT exports; raw chromatograms not established. No new adapter before inspecting the actual files.",
+    "decision": "191 is an author-reported upper bound on potential standard-source spectra, not an admitted count. 138 other spectra remain library-dependent reference candidates, not independent ground truth. No score, no increase in registered or approved tools.",
+    "access": "Full article text indexed by web search; archive DOI, Figshare landing and metadata API retrieval failed. Local GitHub API DNS lookup also failed; repository connector remains usable. Dataset-specific license and files not obtained. NRC DOI and KCL v2 landing page web retrieval failed; no new member mapping.",
+    "ci": {
+      "repository_wide_run_list_read": true,
+      "repository_run_count": 53,
+      "latest_run_id": 49444357741,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifacts_redownloaded": false,
+      "main_schedule_runs_returned": 0,
+      "main_push_runs_returned": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
