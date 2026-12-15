@@ -3920,5 +3920,124 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_mtbls4827_mzqc_file_mapping_review_2026_12_15": {
+    "date_utc": "2026-12-15",
+    "scope": "Public civilian GC-MS instrument QC and candidate admission, processed QC JSON provenance only",
+    "paper_preprint": "https://doi.org/10.64898/2026.10.02.756144",
+    "study": "https://www.ebi.ac.uk/metabolights/MTBLS4827",
+    "catalog": "https://www.omicsdi.org/dataset/metabolights_dataset/MTBLS4827",
+    "catalog_date": "2026-10-22",
+    "source_commit": "9d17a28d75d6131d69994da6923f93f36d731b22",
+    "source": "https://github.com/MS-Quality-Hub/mzqc-use-cases/tree/9d17a28d75d6131d69994da6923f93f36d731b22/gc-ms",
+    "code_license": "MIT root LICENSE; independent study-specific data rights not yet verified. MetaboLights policy defaults CC0 for submissions initiated from April 2025, but submission initiation date and study-specific terms are not confirmed.",
+    "rights_policy": "https://doi.org/10.1093/nar/gkag1199",
+    "target_list_blob": "3a695d858f9899b1f5de2403c2c652f5b7867e73",
+    "expected_target_count": 9,
+    "qc_files_parsed": 15,
+    "unique_mzml_links": 15,
+    "acquisition_date_range_from_names": [
+      "2025-09-25",
+      "2026-03-17"
+    ],
+    "all_reported_target_counts_match_expected": true,
+    "all_target_ids_match_expected": true,
+    "all_rt_intensity_id_arrays_agree": true,
+    "max_absolute_reported_rt_deviation_seconds": 6.783797359466462,
+    "files": [
+      {
+        "qc_file": "20250925_01_START_06-9Mix-0_01-Splitless-20250925.mzQC",
+        "qc_blob_sha": "58ca87a50eb1ebad9656b4f9ceed11f143a7f971",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20250925_01_START_06-9Mix-0_01-Splitless-20250925.mzML"
+      },
+      {
+        "qc_file": "20251002_01_63-QC-Mix-0_01.mzQC",
+        "qc_blob_sha": "35483a452f7d1ce455392f7eec09854fb825966b",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251002_01_63-QC-Mix-0_01.mzML"
+      },
+      {
+        "qc_file": "20251008_01_120-QC-Mix-0_01.mzQC",
+        "qc_blob_sha": "91d6dea93b5f1e103ea8b64712a1512e72c096dd",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251008_01_120-QC-Mix-0_01.mzML"
+      },
+      {
+        "qc_file": "20251010_01_51-QC-Mix-0_01-1-10.mzQC",
+        "qc_blob_sha": "866c9ef337d1200c6d355c56c9bd2aeb49d5af1b",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251010_01_51-QC-Mix-0_01-1-10.mzML"
+      },
+      {
+        "qc_file": "20251015_01_42-QC-Mix-0_01-1-6qgd.mzQC",
+        "qc_blob_sha": "59d31f99e5d582ed96174d26345593ca7d094a79",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251015_01_42-QC-Mix-0_01-1-6qgd.mzML"
+      },
+      {
+        "qc_file": "20251015_02_00a-SAR289-R2a-QC-Mix0_01.mzQC",
+        "qc_blob_sha": "c5f1e589ab0f9ded8e4d721b51c0617080e3c533",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251015_02_00a-SAR289-R2a-QC-Mix0_01.mzML"
+      },
+      {
+        "qc_file": "20251018_01_63-R2a-ende-QC-Mix-0_01.mzQC",
+        "qc_blob_sha": "470e2c57dd4082adde21c2be42da8c4c66c18459",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251018_01_63-R2a-ende-QC-Mix-0_01.mzML"
+      },
+      {
+        "qc_file": "20251020_01_00a-SAR289-R3a-QC-Mix0_01.mzQC",
+        "qc_blob_sha": "fbe3673c2f228fd2c51bff19eb9b4c80e3bec992",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251020_01_00a-SAR289-R3a-QC-Mix0_01.mzML"
+      },
+      {
+        "qc_file": "20251023_01_63-R3a-ende-QC-Mix-0_01.mzQC",
+        "qc_blob_sha": "3fd4272eccf674e9e0c2dca26d7b155dcb7ac50d",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251023_01_63-R3a-ende-QC-Mix-0_01.mzML"
+      },
+      {
+        "qc_file": "20251023_02_00a-SAR289-R2b-QC-Mix0_01.mzQC",
+        "qc_blob_sha": "9992e46044d216a68cb943e2362eea1d2e03a24e",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251023_02_00a-SAR289-R2b-QC-Mix0_01.mzML"
+      },
+      {
+        "qc_file": "20251027_01_98-R2b-ende-QC-Mix-0_01.mzQC",
+        "qc_blob_sha": "eef8686b8ba2ff8f4a761ae5339ae19d7707a901",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251027_01_98-R2b-ende-QC-Mix-0_01.mzML"
+      },
+      {
+        "qc_file": "20251027_02_00c-SAR289-R2b-nach-ende-new_dilution-QC-Mix0_01.mzQC",
+        "qc_blob_sha": "95cc7998904c7b14f22ce03dfb747f8d61352cab",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251027_02_00c-SAR289-R2b-nach-ende-new_dilution-QC-Mix0_01.mzML"
+      },
+      {
+        "qc_file": "20251027_03_00a-SAR289-R3b-QC-Mix0_01.mzQC",
+        "qc_blob_sha": "8904f5f83ebdc32cf89a0788da2c921fd2e7a4a7",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251027_03_00a-SAR289-R3b-QC-Mix0_01.mzML"
+      },
+      {
+        "qc_file": "20251029_01_ENDE_56-R3b-ende-QC-Mix-0_01.mzQC",
+        "qc_blob_sha": "3c6a0fe97612dafe90151fc9610ab0f82ed95c74",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20251029_01_ENDE_56-R3b-ende-QC-Mix-0_01.mzML"
+      },
+      {
+        "qc_file": "20260317_01_RESTART_04-VON012-QC-Mix-S1.mzQC",
+        "qc_blob_sha": "8e72c700cc6a42b864d5202e5dbf52a5afa19fae",
+        "mzml_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS4827/FILES/DERIVED_FILES/20260317_01_RESTART_04-VON012-QC-Mix-S1.mzML"
+      }
+    ],
+    "method_boundary": "Source inspection gc-ms/py_scripts/gcms_analysis.py lines 202–285: author matches picked TIC peaks to expected retention times using SpectrumAlignment and bias correction, not spectral molecular identification. Nine reported detections per run are author QC outputs, not PPCA accuracy or independent peak identities. No negative controls identified in this inspected subset. Fifteen distinct file URLs do not establish fifteen independent preparation batches.",
+    "access": "MetaboLights study page, API and FTP directory web requests failed; no mzML bytes acquired. Source mzQC JSONs read and parsed, not executed. Local DNS fresh checks for Figshare, Zenodo, NRC, GitHub and NIST failed temporarily.",
+    "next_gate": "Candidate for retention-time drift and raw GC-MS input checks only. Confirm study license, ionization, energy, actual sample/preparation labels and chromatographic method before bounded mzML intake; keep QC outputs apart from independently established identity. Do not score until appropriate external reference and truth are available. Do not register new tools solely for this QC candidate.",
+    "ci": {
+      "repository_run_count": 53,
+      "latest_run_id": 49444357741,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifacts_redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_raw_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
