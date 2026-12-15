@@ -3716,5 +3716,63 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_luthi_maire_tds_pygcms_admission_review_2026_12_15": {
+    "date_utc": "2026-12-15",
+    "main_before_review": "6ee45ae0550b696fd4f0e5ed8b1ee3dd826035c7",
+    "scope": "Public civilian environmental polymer analytical spectroscopy; source and label admission review only",
+    "source": {
+      "doi": "10.5281/zenodo.17401864",
+      "url": "https://zenodo.org/records/17401864",
+      "version": "v2",
+      "published": "2026-01-09",
+      "license": "CC BY 4.0 (record declaration)",
+      "paper": "https://doi.org/10.1038/s44454-025-00023-z",
+      "publication": "npj Emerging Contaminants 2, 3 (2026), 2026-01-09",
+      "archives": [
+        {
+          "filename": "ALM_PS results.zip",
+          "size_reported": "3.3 GB",
+          "md5_reported": "2d4d66e6a3ce7f4bc1dffac01c852796"
+        },
+        {
+          "filename": "ALM_PVC results.zip",
+          "size_reported": "5.4 GB",
+          "md5_reported": "7044a3633529b2de6d0a2e428cfbc895"
+        }
+      ],
+      "nomenclature": {
+        "filename": "ALM_read me.pdf",
+        "size_reported": "243.7 kB",
+        "md5_reported": "4c5d8933461821d41f9b299242bbdd4b",
+        "retrieved": false
+      }
+    },
+    "label_audit": [
+      "Paper describes sequential thermodesorption and Py-GC/MS; distinguish the stages and do not merge spectra from the same sample into independent observations.",
+      "Paper reports pure culture medium negative control, pure PS and PVC feed positive controls, PS internal standard and calibration specimens. These provide potential feed/blank provenance, not independent identities of every evolved molecule.",
+      "Reported compound assignments use MassHunter deconvolution and NIST17 library match factor >80%; these are library-based annotations, not independently certified gas-component truth. No confirmation of ionization mode from raw metadata in this review.",
+      "Some biodegradation observations have n=1 and a reported PS response outside the calibration range; no generalization or quantitative scoring from these observations."
+    ],
+    "decision": "Potential auxiliary measured TDS/Py-GC/MS feed/blank and stage-specific provenance case; not admitted to the independent gas molecular identification benchmark. No commercial software or library required or acquired for this review. Prioritize obtaining the small nomenclature file, checking archive member mappings, raw acquisition mode, independent physical sample IDs, blank and standard identity, and exact bounded members before any baseline. Do not acquire full 8.7 GB archives merely for a metadata check.",
+    "access": "Zenodo landing page and paper methods accessible; nomenclature PDF web fetch failed, direct HTTPS to Zenodo and GitHub API failed DNS. No archive bytes or member checksums verified; listed MD5 values are publisher metadata only.",
+    "ci": {
+      "run_id": 49444357741,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited, not downloaded again",
+      "current_main_schedule_runs": 0,
+      "current_main_push_runs": 0,
+      "repository_wide_latest": "Not independently verified; public API inaccessible this run",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
