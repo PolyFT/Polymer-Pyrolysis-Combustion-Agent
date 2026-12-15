@@ -3671,5 +3671,50 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_amos_source_and_hrei_admission_review_2026_12_15": {
+    "date_utc": "2026-12-15",
+    "scope": "Public civil environmental analytical spectroscopy source admission only; no spectrum matching or model execution.",
+    "amos": {
+      "source": "https://hcd.rtpnc.epa.gov/amos/about",
+      "guide": "https://www.epa.gov/comptox-tools/analytical-methods-and-open-spectral-amos-database-user-guide",
+      "batch_metadata": "https://hcd.rtpnc.epa.gov/amos/batch_search",
+      "reported_gc_ms_records": 28779,
+      "reported_ftir_records": 359,
+      "reported_lc_ms_records": 2795195,
+      "access": "Official overview, guide and batch metadata form inspected via public web search. Batch workbook contains record/source links and optional ionization metadata, not the spectra themselves; individual digital spectra may be downloaded separately. No actual batch or spectral download performed.",
+      "rights_and_provenance": "EPA describes a prototype aggregating diverse original sources and explicitly states that records are not reviewed by EPA; not all are open access. Record-level modality, actual EI energy, experimental provenance, source rights and cross-library duplicates require separate verification. No assumption that all GC/MS are EI or independent, or that FTIR records are gas-phase.",
+      "decision": "Potential source-index aid only, not a new approved library or benchmark. Do not submit user data to remote comparison or automatically bulk import. No registry expansion before a relevant licensed civilian reference with independent acquisition is identified."
+    },
+    "hrei_msdb": {
+      "existing_registry_id": "hrei-msdb",
+      "paper": "https://doi.org/10.1021/jasms.6c00114",
+      "publication_date": "2026-09-02",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/42690742/",
+      "archive": "https://doi.org/10.6084/m9.figshare.29713460",
+      "reported_spectra": 329,
+      "decision": "Existing reference candidate confirmed in registry. Article reports manually curated experimental high-resolution GC-EI spectra, m/z 40–500. Treat lower mass cutoff and differing instruments as applicability limitations. Authors distinguish pure-sample identities from library-dependent identifications; neither published library assignments nor reuse of source spectra establish a held-out benchmark. Archive DOI and Figshare metadata API unavailable in web retrieval; dataset-specific license, exact members and independent provenance not verified. No import or scoring."
+    },
+    "ci": {
+      "main_at_check": "3cb22897be1733654913c58a941537eb391484f3",
+      "repository_wide_run_list_read": true,
+      "repository_run_count": 53,
+      "latest_run_id": 49444357741,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously verified; not downloaded again.",
+      "main_schedule_runs_returned": 0,
+      "main_push_runs_returned": 0,
+      "main_manual_runs_returned": 0,
+      "registry_files_read": 7,
+      "resource_records": 170
+    },
+    "blockers": "NRC DOI retrieval failed; current local DNS lookup yielded no addresses for NRC data, Figshare API, Zenodo and GitHub API. NRC unique member labels and KCL independent certified stable-window admission remain pending. No new eligible dataset; no new evaluation or adapter.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
