@@ -3774,5 +3774,63 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_gnps_mshub_standard_admission_review_2026_12_15": {
+    "date_utc": "2026-12-15",
+    "scope": "Public civilian analytical chemistry literature and standard-mixture metadata review; no gas-phase identification test or external code execution.",
+    "main_before_review": "a1c5cdd50956863c4681a819c0f3a5d9a79afee9",
+    "method": {
+      "paper": "https://doi.org/10.1038/s41587-020-0700-3",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7971188/",
+      "publication": "Nature Biotechnology 39, 169–173 (2021); first online 2020-11-09",
+      "documentation": "https://ccms-ucsd.github.io/GNPSDocumentation/gc-ms-deconvolution/",
+      "existing_registry_ids": [
+        "gnps",
+        "massive",
+        "mzmine",
+        "msdial-source"
+      ],
+      "finding": "MSHub performs joint chromatographic deconvolution and is intended for one-dimensional EI GC-MS. The paper and documentation advise about ten files or more under a common GC protocol; smaller sets use existing alternative deconvolution tools. The published annotations remain molecular-family level, even with retention index; the balance score reflects reproducibility rather than independently confirmed chemical identity. Paper reports 19,808 reference spectra for 19,708 standards; this is a historical author-reported figure, not a new PPCA library count, and file-level rights and duplicate provenance have not been reviewed. No transfer of the published thresholds to PPCA."
+    },
+    "candidates": [
+      {
+        "accession": "MSV000082093",
+        "url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=455607a98bfa466f914e06b166515efc",
+        "file_listing": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=455607a98bfa466f914e06b166515efc",
+        "date_reported_secondary": "2018-02-23",
+        "license_reported": "CC0 1.0",
+        "access_status": "Partial Public",
+        "decision": "Repository explicitly describes this as a prepared fragrance standard mix collected for MSHub training. Do not use it as independent MSHub validation. The word synthetic in the title does not establish computational simulation, nor does the description alone verify the actual file-level identities."
+      },
+      {
+        "accession": "MSV000099562",
+        "doi": "10.25345/C5B27Q46B",
+        "url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000099562",
+        "file_listing": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=c210bd8147954364825c90a2e3de43d0",
+        "date_reported_index": "2025-10-22",
+        "license_reported": "CC0 1.0",
+        "access_status": "Partial Public",
+        "decision": "Workflow test standard mixture with reported trimethylsilylation; derivatized molecular identity must be distinguished from parent analyte. Related trial/final deposits MSV000099563 and MSV000099588 appear in GNPS explorer; do not assume independent acquisitions across deposits. No raw file manifest, identities or train/test separation verified."
+      }
+    ],
+    "access": "Both file-browser pages returned only the FTP instructions, not member names. No archive, sample, acquisition metadata or checksum verified. Local DNS checks for massive.ucsd.edu, massive-ftp.ucsd.edu, nrc-digital-repository.canada.ca, zenodo.org and mona.fiehnlab.ucdavis.edu failed temporarily. NRC unique-member mapping and KCL labelled gas-window admission remain unresolved.",
+    "decision": "Retain the two records as auxiliary provenance candidates, not as admitted benchmarks. Use the existing GNPS/MassIVE registrations; no new software, reference spectra or scientific metrics. No remote analysis job, no commercial data, no user-owned data. No rerun of already evaluated data.",
+    "ci": {
+      "repository_wide_run_list_read": true,
+      "repository_run_count": 53,
+      "latest_run_id": 49444357741,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; not downloaded again.",
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_resource_records": 0,
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
