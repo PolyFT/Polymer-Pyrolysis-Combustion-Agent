@@ -3558,5 +3558,58 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_pangaea_pvc_indicator_provenance_review_2026_12_14": {
+    "review_date": "2026-12-14",
+    "scope": "Public civilian environmental polymer analytical chemistry; published processed-response provenance only, no model or spectrum recognition test.",
+    "sources": {
+      "bundle": "https://doi.org/10.1594/PANGAEA.984614",
+      "authors": "Goßmann, Isabel; Wirth, Corinna; Scholz-Böttcher, Barbara M (2025)",
+      "published": "2025-12-05",
+      "paper": "https://doi.org/10.1186/s43591-025-00162-5",
+      "paper_published": "2025-12-19",
+      "dataset_license": "CC BY 4.0 on bundle and all three constituent records",
+      "tables": [
+        {
+          "doi": "10.1594/PANGAEA.984611",
+          "html": "https://doi.pangaea.de/10.1594/PANGAEA.984611?format=html",
+          "reported_data_points": 452,
+          "columns": 4
+        },
+        {
+          "doi": "10.1594/PANGAEA.984612",
+          "html": "https://doi.pangaea.de/10.1594/PANGAEA.984612?format=html",
+          "reported_data_points": 273,
+          "columns": 7
+        },
+        {
+          "doi": "10.1594/PANGAEA.984613",
+          "html": "https://doi.pangaea.de/10.1594/PANGAEA.984613?format=html",
+          "reported_data_points": 350,
+          "columns": 7
+        }
+      ]
+    },
+    "finding": "Successfully opened all three official HTML data-table views. They provide measured, processed indicator peak-area ratios with known feed-material labels, not raw full-scan EI spectra or independently confirmed molecular identities. The first table contains 113 visible rows across eight named polymer labels (HDPE, PP, PET, PS, PC, PA6, PMMA, PVC), not 452 independent samples; repeated mass/label combinations have no unique acquisition identifiers in that table. Nonzero published indicator responses occur in multiple non-target polymer labels. The paper explicitly documents interfering organic matrices and use of library-based compound assignments; some experiments use chemical pretreatment and online derivatization, so responses do not transfer unqualified to untreated evolved gases.",
+    "decision": "Keep as a candidate source of real negative/control evidence for feed-polymer indicator specificity only. Do not score a model using processed responses, threshold nonzero ratios as detections, treat metadata point counts as independent specimens, or use the compound assignments as independent gas ground truth. No new registry entry or adapter; no import, parameter change, or new approved tool.",
+    "limitations": "No original TSV or raw instrument data downloaded or hash verified; HTML table inspection is not raw archive verification. Original full spectra, independent acquisition grouping and detection-limit provenance remain unresolved. NRC raw sample mapping and KCL certified-window admission remain higher priority. Current local DNS checks failed for zenodo.org, nrc-digital-repository.canada.ca, api.github.com, data.nist.gov and dataverse.harvard.edu; not evidence of permanent source loss.",
+    "ci": {
+      "main_at_check": "7ce3e1a16f12d32e75cfe5262a650c1f3be0a044",
+      "verified_run_id": 49217214582,
+      "jobs_successful": 10,
+      "artifact_metadata_count": 10,
+      "expired_artifacts": 0,
+      "main_push_runs_returned": 0,
+      "main_schedule_runs_returned": 0,
+      "repository_wide_latest_verified": false,
+      "artifact_contents": "Prior audit retained; no repeat download.",
+      "registry_files_read": 7,
+      "resource_records": 170
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
