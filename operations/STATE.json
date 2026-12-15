@@ -3873,5 +3873,52 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_gchrmsexplain_source_review_2026_12_15": {
+    "date_utc": "2026-12-15",
+    "scope": "Public civilian analytical chemistry spectral quality-control candidate; source/rights/interface documentation review only, not execution or registration.",
+    "main_before_review": "3f129e6433fd6ed10f1e60824b40eb6da13f4516",
+    "paper": "https://doi.org/10.1002/jms.70096",
+    "publication_date": "2026-08-04",
+    "source": "https://github.com/mtshn/gchrmsexplain/tree/gchrmsexplain-0.0.4",
+    "release": "https://github.com/mtshn/gchrmsexplain/releases/tag/gchrmsexplain-0.0.4",
+    "release_date": "2026-03-17",
+    "source_commit": "c5e2f0cc9ba0aef55b555a8f8f6dab18841d20c7",
+    "license": "MIT, LICENSE read at release tag; dependency and bundled example data rights not separately cleared.",
+    "linux_asset": {
+      "filename": "gchrmsexplain-linux-0.0.4.tgz",
+      "size_bytes": 40418601,
+      "publisher_sha256": "34ae9a7b4458aa5a0b209413e8b00bc72b1dd58d11682fa234e23024aaef58d3",
+      "downloaded": false
+    },
+    "interface_review": {
+      "inputs": [
+        "TXT",
+        "MSP",
+        "CSV",
+        "MSP1",
+        "SDF"
+      ],
+      "build": "Java 8 target, Maven; CDK 2.9 and logging dependencies; no build or security audit performed.",
+      "boundary": "Potential post-identification quality control of chromatographically separated high-resolution EI spectra against proposed structures; not independent identity ground truth, not an unresolved mixture detector, not a substitute for gas-phase IR or low-resolution EI validation."
+    },
+    "literature_evidence": "Authors report applying the software to 1811 spectra in six datasets including HREI-MSDB, RECETOX and MassBank subsets; this is their curation study, not PPCA execution or a held-out evaluation set. They report impurity signals, systematic mass errors and invalid spectra.",
+    "decision": "Keep as a deferred QC candidate in this receipt, not a new registered resource, adapter or approved tool. Prioritize existing independent measured sample admission over integration; if a genuinely eligible high-resolution EI sample becomes available, first review pinned source and dependencies and compare one bounded QC result without treating annotation consistency as molecular confirmation. Do not use illustrative bundled examples as independent experimental data.",
+    "public_data_access": "Fresh local DNS checks failed temporarily for api.figshare.com, zenodo.org and nrc-digital-repository.canada.ca. Figshare DOI and metadata API web requests also failed. HREI sample-level rights, NRC member labels and KCL gas identity remain unresolved.",
+    "ci": {
+      "repository_run_count": 53,
+      "latest_run_id": 49444357741,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifacts_redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
