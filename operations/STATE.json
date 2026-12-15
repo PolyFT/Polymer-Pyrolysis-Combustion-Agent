@@ -4039,5 +4039,63 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_recetox_exposome_version_rights_review_2026_12_15": {
+    "date_utc": "2026-12-15",
+    "scope": "Public civilian environmental analytical chemistry metadata and rights review only; no data import, spectral matching, or model execution.",
+    "main_before_review": "56c0bc81b45b625dcc45f2e0f23a5f23609d8ee6",
+    "source": {
+      "name": "RECETOX Exposome HR-[EI+]-MS library",
+      "paper": "https://doi.org/10.3389/fpubh.2021.622558",
+      "paper_date": "2021-03-09",
+      "paper_reported_compounds": "over 350 across 56 classes; applies to original publication, not a verified v2 count",
+      "original_release": {
+        "doi": "10.5281/zenodo.4471217",
+        "version": "1.0.0",
+        "published": "2020-11-28",
+        "files": [
+          {
+            "name": "RECETOX_GC-EI-MS_20201028.sdf",
+            "reported_md5": "a4d9b17ecb7ad8c20fa31ab150c9f141"
+          },
+          {
+            "name": "RECETOX_GC-EI_MS_20201028.msp",
+            "reported_md5": "8482439a8872f9abed185bad0e9286d7"
+          }
+        ]
+      },
+      "current_release": {
+        "doi": "10.5281/zenodo.14285896",
+        "url": "https://zenodo.org/records/14285896",
+        "version": "v2",
+        "published": "2024-12-05",
+        "file": "RECETOX_Exposome_GC-EI-MS_v2.msp",
+        "reported_md5": "b4a14cd68aa33b953f948b70cccac9a4",
+        "reported_size": "1.2 MB",
+        "file_count_listed": 1,
+        "structured_license": "CC BY 4.0",
+        "description_license": "CC BY-NC",
+        "sdf_listed": false
+      },
+      "institution_terms": "https://www.recetox.muni.cz/sluzby/centralni-laboratore-recetox/laboratore-analyzy-biomarkeru/recetox-mass-spectrum-reference-library",
+      "institution_terms_reported": "CC BY-NC",
+      "modality": "Author reports authentic compound GC-EI Orbitrap spectra, 70 eV, resolving power 60000; record-level evidence unverified."
+    },
+    "finding": "Exposome is distinct from previously audited derivatized Metabolome library. Current v2 archive has conflicting structured and descriptive rights; unlike v1 it lists no SDF companion. Do not transfer v1 compound count or labels to v2 or infer all record identities. Restrict to metadata until rights and intended scope clarified; do not download, redistribute, import or score. Any future evaluation needs authenticated record IDs, exact source and acquisition isolation, and independent comparator, not library self-retrieval.",
+    "admission": "held_metadata_only_rights_and_record_mapping",
+    "runtime": "Local DNS resolution failed for api.figshare.com, zenodo.org, api.github.com and nrc-digital-repository.canada.ca. Public Zenodo record and institutional terms accessible via web search. No binary acquisition attempted for the rights-conflicted data.",
+    "ci": {
+      "latest_listed_run": 49444357741,
+      "repository_run_count": 53,
+      "jobs_successful": 10,
+      "artifacts_not_expired": 10,
+      "registry_files": 7,
+      "registry_records": 170,
+      "new_artifact_bytes_reviewed": false
+    },
+    "new_approved_tools": 0,
+    "new_scientific_scores": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
