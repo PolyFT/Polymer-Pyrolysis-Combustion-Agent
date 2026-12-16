@@ -13,7 +13,7 @@ from orchestrator.analyze import analyze, read_case, render
 from orchestrator.control import snapshot_id
 
 
-def server(case, catalog=None):
+def server(case, catalog=None, deepcpr=None):
     tools = FastMCP('PPCA')
     cfg, paths, records, artifacts = read_case(case, catalog)
     snapshot = snapshot_id(cfg['request_id'], artifacts)
@@ -129,6 +129,19 @@ def server(case, catalog=None):
                     scans={k:[e['scan'] for e in r['events']] for k,r in report['runs'].items()},
                     review=report['scientific_review'])
 
+    if deepcpr is not None:
+        @tools.tool()
+        def gc_resolve_segment(run_id: str, start: int, stop: int) -> dict[str, Any]:
+            """DeepCPR profile diagnostics and EI re-screening on GC scans [start,stop)."""
+            from integrations.deepcpr import segment
+            check_snapshot()
+            if run_id not in runs:
+                raise ValueError('unknown run')
+            result = segment(paths[run_id],runs[run_id],records,origin,cfg.get('elements',[]),
+                             deepcpr,start,stop)
+            check_snapshot()
+            return dict(scope=scope,snapshot=snapshot,run_id=run_id,**result)
+
     return tools
 
 
@@ -138,6 +151,7 @@ if __name__ == '__main__':
     group.add_argument('--case', type=Path)
     group.add_argument('--demo', action='store_true')
     parser.add_argument('--catalog',type=Path)
+    parser.add_argument('--deepcpr', type=Path)
     args = parser.parse_args()
     if args.demo and args.catalog:
         parser.error('demo supplies its own synthetic catalog')
@@ -145,4 +159,4 @@ if __name__ == '__main__':
         if args.demo:
             from cases.synthetic import catalog_demo
             args.case, args.catalog = catalog_demo(Path(tmp))
-        server(args.case, args.catalog).run(transport='stdio')
+        server(args.case, args.catalog, args.deepcpr).run(transport='stdio')

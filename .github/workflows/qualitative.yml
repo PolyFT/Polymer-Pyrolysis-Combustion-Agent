@@ -38,7 +38,7 @@ jobs:
           import unittest
           suite = unittest.defaultTestLoader.discover('tests')
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 59:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 61:
               raise SystemExit('Incomplete regression suite')
           PY
       - name: Process three simulated acquisitions and replay the exported case
@@ -72,6 +72,13 @@ jobs:
           echo 'MCP stdio · 8 tools · 3 synthetic acquisition types · replay identical' >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           cat local_data/demo/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Check DeepCPR profile inference, pyMCR spectral recovery and EI lookup via MCP
+        run: |
+          python -m pip install onnxruntime==1.23.2
+          model="$RUNNER_TEMP/DeepCPR.onnx"
+          trap 'rm -f "$model"' EXIT
+          curl -fsSL --max-time 100 --retry 2 --max-filesize 75000000 'https://github.com/YuChuanxiu/DeepCPR/releases/download/v1.2.0/DeepCPR.onnx' -o "$model"
+          PYTHONPATH=. python tests/test_deepcpr.py "$model" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check 27 pinned MassBank sources and query PubChem by public CID
         run: |
           python -m cases.public_catalog --out local_data/empa/catalog.json | tee -a "$GITHUB_STEP_SUMMARY"
