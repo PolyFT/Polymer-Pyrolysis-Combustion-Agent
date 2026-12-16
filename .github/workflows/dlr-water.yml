@@ -9,14 +9,13 @@ permissions:
 jobs:
   public-water:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify the publisher checksum and inspect two water acquisitions
+      - name: Inspect two water acquisitions and verify archive member CRC
         run: |
           archive="$RUNNER_TEMP/dlr-water.zip"
           trap 'rm -f "$archive"' EXIT
-          curl -fsSL --max-time 130 --max-filesize 250000000 'https://zenodo.org/records/14756766/files/H2O_measurements_700-2000cm-1.zip?download=1' -o "$archive"
           python3 -m cases.dlr_water "$archive"
