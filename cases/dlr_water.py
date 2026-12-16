@@ -71,24 +71,78 @@ def verify(path):
         print('Archive SHA256',file_digest(f,'sha256').hexdigest())
 
 
-def inspect(path):
+# Each pair is fixed by its original filenames and SHA256. No duplicated corrected variants.
+PAIRS = {
+    '10_FTS_H2O_trans_294.2_15.34_40.1785': (
+        'a05dfd88641890eedbbd60dcd9860ef1074c4acf02d0d92e550cd32fde9cd254',
+        'd5c3d5930ea6e0c9db57463c37cf5192540614daf2134d72f9ae25b3015115ec'),
+    '11_FTS_H2O_trans_294.2_20.05_14.5677': (
+        '3328e44c42989d286c3862bf83d702e6c8ccc87e8314077726b2914f0c3ae865',
+        'b6077dbd4f58c2d67c5c2bc2486b00011f290b1682cf1caac19407983b73aa05')
+}
+
+
+def read_pair(z, name):
+    import numpy as np
+    files = [name+'.asc',name+'_info.dat']
+    pair = []
+    for filename, checksum in zip(files, PAIRS[name]):
+        if z.namelist().count(filename)!=1 or z.getinfo(filename).file_size>90000000:
+            raise ValueError('missing or oversized DLR member')
+        raw = z.read(filename)
+        if sha256(raw).hexdigest()!=checksum:
+            raise ValueError('unverified archive member')
+        pair.append(raw)
+    filename,*lines = pair[1].decode('ascii').splitlines()
+    meta = dict(line.split('=',1) for line in lines)
+    if filename!=files[0] or meta['target']!='H2O' or meta['temperature']!='294.2 K':
+        raise ValueError('unmatched measurement conditions')
+    w,t = np.loadtxt(io.BytesIO(pair[0]),unpack=True)
+    if (not np.isfinite([w,t]).all() or not np.all(np.diff(w)>0)
+            or w[0]>1350 or w[-1]<1900):
+        raise ValueError('invalid spectrum')
+    print('Acquisition',filename,meta['temperature'],meta['partPressure'],meta['absPath'],
+          'points',len(w),'nonpositive',int((t<=0).sum()),'above unity',int((t>1).sum()))
+    return w,t,meta
+
+
+def compare(path,out=None):
+    import numpy as np
+    from integrations.paper_methods import rank
     if path.exists():
         verify(path)
     with ZipFile(Archive(path)) as z:
-        names=z.namelist()
-        print('Inventory',json.dumps(names)[:3500],flush=True)
-        for ext in ('info.dat','.asc'):
-            entries = [n for n in names if n.lower().endswith(ext) and 'offcorr' not in n.lower()]
-            if len(entries)!=22:
-                raise ValueError('unexpected DLR inventory')
-            for name in sorted(entries)[:2]:
-                if z.getinfo(name).file_size>90000000:
-                    raise ValueError('unexpected member size')
-                raw=z.read(name)
-                print('Member',json.dumps(name),sha256(raw).hexdigest(),
-                      json.dumps(raw[:220 if ext=='.asc' else 1100].decode('latin1')),flush=True)
-        print('DLR water vapor, CC BY 4.0',SOURCE,'metadata review only')
+        (w1,t1,m1),(w2,t2,m2) = [read_pair(z,n) for n in PAIRS]
+    # Compare only positive, non-saturated signals. Never impute, clip or extrapolate.
+    # Match to the nearest recorded point within half the larger local sampling step.
+    sel = np.flatnonzero((w1>=1350)&(w1<=1900))
+    ref = w1[sel]
+    j = np.searchsorted(w2,ref)
+    j = np.where(abs(w2[j-1]-ref)<abs(w2[j]-ref),j-1,j)
+    a,b = t1[sel],t2[j]
+    ok = ((abs(w2[j]-ref)<=.00048)&(a>.05)&(b>.05)&(a<=1)&(b<=1))
+    # Discard any repeated nearest-neighbor indices rather than counting one sample twice.
+    ok &= np.r_[True,np.diff(j)>0]
+    if ok.sum()<1000:
+        raise ValueError('too few usable paired points')
+    axis = ref[ok]
+    absorption = -np.log10(np.vstack([a[ok],b[ok]]))
+    names = list(PAIRS)
+    scored = rank('ftir_correlation',axis,absorption[1],absorption[:1],names[:1])
+    if scored['status']!='scored':
+        raise ValueError('undefined correlation')
+    result = dict(source=SOURCE,authors='Röske, Birk and Wagner (DLR)',license='CC BY 4.0',
+                  scope='water_positive_QC_only',query=names[1],reference=names[0],
+                  available=len(sel),paired=int(ok.sum()),excluded=int(len(sel)-ok.sum()),
+                  method=scored['method'],pearson=scored['hits'][0]['score'],
+                  conditions=[m1,m2],members=PAIRS,accuracy=None)
+    if out:
+        with out.open('xb') as f:
+            np.savez_compressed(f,wn1=axis,wn2=w2[j[ok]],absorbance=absorption,
+                                provenance=json.dumps(result))
+    print('DLR water',json.dumps(result,ensure_ascii=False))
+    return result
 
 
 if __name__=='__main__':
-    inspect(Path(sys.argv[1]))
+    compare(Path(sys.argv[1]),Path(sys.argv[2]) if len(sys.argv)>2 else None)
