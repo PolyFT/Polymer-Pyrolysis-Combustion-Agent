@@ -1,0 +1,59 @@
+name: PPCA qualitative screening
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/qualitative-screening, main]
+    paths:
+      - '.github/workflows/qualitative.yml'
+      - 'cases/synthetic.py'
+      - 'integrations/**'
+      - 'orchestrator/**'
+      - 'tests/**'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PIP_NO_CACHE_DIR: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical and MCP dependencies
+        run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0 mcp==1.29.0
+          python -m pip install --no-deps "pyMCR @ git+https://github.com/usnistgov/pyMCR.git@ad49381573c27a1e3502589f62f1817c988dcb13"
+          python -c 'import numpy, scipy, mcp, pymcr; print(numpy.__version__, scipy.__version__, pymcr.__version__)'
+      - name: Run tests including numerical integration
+        run: |
+          python - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover('tests')
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 39:
+              raise SystemExit('Incomplete regression suite')
+          PY
+      - name: Process three simulated acquisitions and replay the exported case
+        run: |
+          python -m orchestrator.analyze --demo --out local_data/demo
+          python -m orchestrator.analyze --case local_data/demo/inputs/case.json --out local_data/replay
+          for output in report.md report.json profiles.csv; do
+            cmp "local_data/demo/$output" "local_data/replay/$output"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path('local_data/demo/report.json').read_text())
+          assert data['scope'] == 'synthetic' and data['accuracy'] is None
+          assert set(data['runs']) == {'gc','ftir','tgms'}
+          for run in data['runs'].values():
+              known = {c['id'] for e in run['events'] if e['status']=='candidate' for c in e['candidates']}
+              assert known == {'A', 'B'} and run['events'][-1]['status']=='unresolved'
+          PY
+          cat local_data/demo/report.md >> "$GITHUB_STEP_SUMMARY"
