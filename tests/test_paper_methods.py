@@ -59,7 +59,8 @@ class PaperMethods(unittest.TestCase):
             async with ClientSession(*pipes) as client:
                 await client.initialize()
                 names = {tool.name for tool in (await client.list_tools()).tools}
-                self.assertEqual(names,{'ei_weighted','ftir_correlation','tg_nnls','screen_case'})
+                self.assertEqual(names,{'ei_weighted','ftir_correlation','tg_nnls','screen_case',
+                                       'lookup_compounds','get_retention_index','search_references'})
 
                 async def run(method, **payload):
                     response = await client.call_tool(method,payload)
@@ -69,6 +70,17 @@ class PaperMethods(unittest.TestCase):
                 report = await run('screen_case')
                 self.assertEqual(set(report['candidate_index']),{'A','B'})
                 self.assertIn('未归属',report['report'])
+                info = await run('lookup_compounds',field='id',value='A')
+                self.assertEqual({r['kind'] for r in info['records']},{'MS','IR'})
+                self.assertFalse((await run('get_retention_index',candidate_id='A'))['records'])
+                for rid in ('gc','ftir','tgms'):
+                    scans = report['scans'][rid]
+                    found = await run('search_references',run_id=rid,scan=scans[0])
+                    self.assertEqual(found['compatible_count'],3)
+                    self.assertEqual(found['evidence']['candidates'][0]['id'],'A')
+                    self.assertTrue(any(r['id']=='A' for r in found['references']))
+                    missing = await run('search_references',run_id=rid,scan=scans[-1])
+                    self.assertEqual(missing['evidence']['status'],'unresolved')
                 for method, rid in [('ei_weighted','gc'),('ftir_correlation','ftir')]:
                     result = await run(method, run_id=rid, scan=report['scans'][rid][0])
                     self.assertEqual(result['snapshot'],report['snapshot'])

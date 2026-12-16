@@ -45,3 +45,25 @@ def make_demo(directory):
     case = directory/'case.json'
     case.write_text(json.dumps(inputs,ensure_ascii=False,indent=2), encoding='utf8')
     return case
+
+
+def catalog_demo(directory):
+    """Keep the query manifest independent of the screened compound list."""
+    case = make_demo(directory)
+    cfg = json.loads(case.read_text(encoding='utf8'))
+    refs = cfg.pop('references')
+    for r in refs:
+        r.update(record_id=r['kind']+'-'+r['id'])
+    for template in (refs[0],refs[2]):
+        a = np.array([p[0] for p in template['profile']])
+        if template['kind']=='MS':
+            y = np.array([.0,1,0,0,0,0,0,.8])
+        else:
+            y = np.exp(-.5*((a-1130)/7)**2)+np.exp(-.5*((a-1290)/7)**2)
+        refs.append(dict(template,id='D', name='干扰候选 D', record_id=template['kind']+'-D',
+                         profile=list(zip(a.tolist(), y.tolist()))))
+    catalog = directory/'catalog.json'
+    catalog.write_text(json.dumps(dict(schema='ppca.references.1',scope='synthetic',
+                            release='sim-1',records=refs),ensure_ascii=False),encoding='utf8')
+    case.write_text(json.dumps(cfg,ensure_ascii=False,indent=2),encoding='utf8')
+    return case, catalog

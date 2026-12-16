@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/qualitative.yml'
       - 'cases/synthetic.py'
+      - 'cases/public_catalog.py'
+      - 'cases/empa-2026.11.json'
       - 'integrations/**'
       - 'orchestrator/**'
       - 'tests/**'
@@ -36,13 +38,13 @@ jobs:
           import unittest
           suite = unittest.defaultTestLoader.discover('tests')
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 44:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 50:
               raise SystemExit('Incomplete regression suite')
           PY
       - name: Process three simulated acquisitions and replay the exported case
         run: |
           python -m orchestrator.analyze --demo --out local_data/demo
-          python -m orchestrator.analyze --case local_data/demo/inputs/case.json --out local_data/replay
+          python -m orchestrator.analyze --case local_data/demo/inputs/case.json --catalog local_data/demo/inputs/catalog.json --out local_data/replay
           for output in report.md report.json profiles.csv; do
             cmp "local_data/demo/$output" "local_data/replay/$output"
           done
@@ -50,6 +52,8 @@ jobs:
           import json
           from pathlib import Path
           data = json.loads(Path('local_data/demo/report.json').read_text())
+          assert 'references' not in json.loads(Path('local_data/demo/inputs/case.json').read_text())
+          assert data['retrieval']=='catalog' and len(data['references'])==6
           assert data['scope'] == 'synthetic' and data['accuracy'] is None
           assert set(data['runs']) == {'gc','ftir','tgms'}
           assert data['runs']['gc']['events'][0]['paper_search']['method'] == 'ei_weighted'
@@ -60,6 +64,17 @@ jobs:
               known = {c['id'] for e in run['events'] if e['status']=='candidate' for c in e['candidates']}
               assert known == {'A', 'B'} and run['events'][-1]['status']=='unresolved'
           PY
-          echo 'MCP stdio · 4 tools · 3 synthetic acquisition types · replay identical' >> "$GITHUB_STEP_SUMMARY"
+          echo 'MCP stdio · 7 tools · 3 synthetic acquisition types · replay identical' >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           cat local_data/demo/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Check nine pinned MassBank sources and query PubChem by public CID
+        run: |
+          python -m cases.public_catalog --out local_data/empa/catalog.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          rows = json.loads(Path('local_data/empa/catalog.json').read_text())['records']
+          assert len(rows)==9
+          if not all(r['pubchem_status']=='matched' for r in rows):
+              print('::warning::Incomplete PubChem verification. See step summary.')
+          PY

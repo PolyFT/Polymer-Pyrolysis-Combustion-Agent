@@ -9,16 +9,20 @@ import tempfile
 from integrations.acquisition import digest, load_records, local
 from integrations.qualitative import analyze_run, LIMITS
 from integrations.paper_methods import METHODS
+from integrations.catalog import read_catalog
 from orchestrator.control import fingerprint, snapshot_id, validate_answer_coverage
 
 
-def read_case(case):
+def read_case(case, catalog=None):
     root = case.resolve().parent
     cfg = json.loads(case.read_text(encoding='utf-8'))
     scope = cfg['scope']
     if scope not in ('synthetic', 'authorized_public'):
         raise ValueError('only synthetic or authorized_public cases')
-    records = load_records(root, cfg.get('references', []))
+    if catalog is not None and cfg.get('references'):
+        raise ValueError('do not mix a catalog with sample-specific references')
+    records = (read_catalog(catalog, scope) if catalog is not None else
+               load_records(root, cfg.get('references', [])))
     identities = {}
     index = set()
     keys = {}
@@ -36,6 +40,8 @@ def read_case(case):
         index.add(key)
     artifacts = [dict(artifact_id='manifest', content_sha256=digest(case)),
                  dict(artifact_id='references', content_sha256=fingerprint(records))]
+    if catalog is not None:
+        artifacts.append(dict(artifact_id='catalog',content_sha256=digest(catalog)))
     paths = {}
     for entry in cfg['runs']:
         rid = entry['id']
@@ -54,8 +60,8 @@ def read_case(case):
     return cfg, paths, records, artifacts
 
 
-def analyze(case):
-    cfg, paths, records, artifacts = read_case(case)
+def analyze(case, catalog=None):
+    cfg, paths, records, artifacts = read_case(case, catalog)
     scope = cfg['scope']
     origin = 'synthetic' if scope=='synthetic' else 'measured'
     runs, coverage, hits = {}, [], {}
@@ -79,6 +85,7 @@ def analyze(case):
     return dict(scope=scope, request_id=cfg['request_id'], question=cfg['question'],
                 sample=cfg['sample'], elements=cfg.get('elements', []),
                 snapshot=snapshot_id(cfg['request_id'], artifacts), artifacts=artifacts,
+                retrieval='catalog' if catalog is not None else 'inline',
                 method_catalog=METHODS, limits=LIMITS, runs=runs, coverage=coverage,
                 references=[{k:v for k,v in r.items() if k!='profile'} for r in records],
                 candidate_index=hits, scientific_review='not_performed', accuracy=None)
@@ -107,6 +114,8 @@ def render(report):
     lines = [f"# 逸出气体定性筛查（{kind}）", '', report['question'], '',
              '仅报告候选。相似度不代表概率，拟合系数不代表浓度。尚未经独立科学复核。', '',
              '## 候选物质与依据', '']
+    if report['retrieval']=='catalog':
+        lines.extend([f"本次从独立参考库检索 {len(report['references'])} 条记录。样品文件未指定候选。", ''])
     for cid, hits in report['candidate_index'].items():
         modes = sorted({h['method'] for h in hits})
         lines.append(f"- {hits[0]['name']}（{cid}）见于 " + '、'.join(modes))
@@ -175,17 +184,20 @@ def main():
     src.add_argument('--case', type=Path)
     src.add_argument('--demo', action='store_true')
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--catalog',type=Path)
     args = parser.parse_args()
+    if args.demo and args.catalog:
+        parser.error('demo supplies its own synthetic catalog')
     try:
         if args.demo:
-            from cases.synthetic import make_demo
+            from cases.synthetic import catalog_demo
             with tempfile.TemporaryDirectory() as tmp:
-                case = make_demo(Path(tmp))
-                report = analyze(case)
+                case, catalog = catalog_demo(Path(tmp))
+                report = analyze(case, catalog)
                 write_report(report, args.out)
                 shutil.copytree(tmp, args.out/'inputs')
         else:
-            report = analyze(args.case)
+            report = analyze(args.case, args.catalog)
             write_report(report, args.out)
     except (ValueError, KeyError, OSError, TypeError, RuntimeError, IndexError) as e:
         parser.error(str(e))
