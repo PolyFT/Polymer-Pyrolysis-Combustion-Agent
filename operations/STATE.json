@@ -1431,7 +1431,9 @@
     "resource_records": 170,
     "checked_date_utc": "2026-12-16",
     "main_at_check": "7592af5bf96e591f8ce9fcb601b468a8b276cb41",
-    "scope": "Ten ZIPs verified against API SHA-256, CRC and JSON; 27 regression tests. New scheduled run verified, exact creation timestamp unavailable, two-hour cadence remains unverified. No measured-spectrum recognition. Legacy last_actions_run remains separate MassBank census."
+    "scope": "Ten ZIPs previously verified against API SHA-256, CRC and JSON; 27 regression tests. Exact scheduled creation timestamp recovered from repository-wide list on 2026-12-16; interval 10h 4m 37s, not regular two-hour cadence. No measured-spectrum recognition. Legacy last_actions_run remains separate MassBank census.",
+    "created_at_utc": "2026-12-16T19:57:19Z",
+    "schedule_interval_seconds": 36277
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -4532,6 +4534,41 @@
     "previous_scheduled_run_id": 49768635364,
     "previous_scheduled_run_created_at_utc": "2026-12-16T09:52:42Z",
     "limitations": "Current schedule-filtered run returned, exact run creation timestamp not exposed by connector; observed regression log start is approximately ten hours after previous scheduled creation time, not proof of regular two-hour cadence. 142/170 records reachable versus 138 in prior push and 141 in prior scheduled audit. Reachability, query metadata and synthetic regression are not scientific integration. Same 1088 DOI count as prior push, not cumulative. Fresh DNS attempts for Dryad, Zenodo and NRC failed temporarily; public literature search found previously reviewed HREI-MSDB and UCB-GLOBES, no new registration or independent sample admission.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
+  },
+  "latest_repository_run_timestamp_and_method_metadata_screen_2026_12_16": {
+    "date_utc": "2026-12-16",
+    "scope": "Civilian environmental analytical metadata screening and CI timestamp reconciliation only; no scientific execution.",
+    "main_observed": "95e96e1d97b1676106c911b993cbcc92c18b617b",
+    "ci": {
+      "repository_run_list_total": 66,
+      "run_id": 49890782230,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49890782230",
+      "created_at_utc": "2026-12-16T19:57:19Z",
+      "prior_schedule_created_at_utc": "2026-12-16T09:52:42Z",
+      "schedule_interval_seconds": 36277,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited; no repeat download.",
+      "registry_files_read": 7,
+      "registry_records_added": 0,
+      "decision": "Exact creation timestamp now available from repository-wide runs API; interval 10h 4m 37s, not two hours. No newer repository run returned."
+    },
+    "source_screen": {
+      "paper": "https://doi.org/10.1038/s41597-026-07530-7",
+      "published": "2026-06-01",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/42225646/",
+      "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13521947/",
+      "dataset_doi_as_data_availability": "10.57760/sciencedb.msdc.00077",
+      "classification": "Secondary method metadata, not measured query/reference spectra. Article reports 3,000 GC-MS(/MS) and 7,010 LC-MS(/MS) method records, not acquisitions. Package manifest described in publication includes method tables, provenance, schema, quality summaries and scripts. No raw wavelength- or m/z-resolved independent labelled acquisitions established.",
+      "decision": "Exclude from independent measured recognition benchmark; no new tool or reference-spectrum count. No file bytes, dataset license, or code execution verified."
+    },
+    "local_access": "Fresh DNS checks returned temporary resolution failure for Dryad, Zenodo, NRC and data.nist.gov; no new dataset bytes.",
     "new_spectra": 0,
     "new_scientific_tests": 0,
     "new_approved_tools": 0,
