@@ -6,7 +6,7 @@ import tempfile
 
 import numpy as np
 from mcp.server.fastmcp import FastMCP
-from integrations.qualitative import prepare, LIMITS, screen
+from integrations.qualitative import prepare, LIMITS, screen, gc_apices
 from integrations.catalog import candidate_evidence, lookup, retention, metadata
 from integrations.paper_methods import METHODS, rank, resolve
 from orchestrator.analyze import analyze, read_case, render
@@ -77,6 +77,15 @@ def server(case, catalog=None):
                     candidate_evidence=linked,
                     compatible_count=len(ids), evidence=event,
                     references=[metadata(index[i]) for i in sorted(relevant)])
+
+    @tools.tool()
+    def gc_ion_apices(run_id: str) -> dict[str, Any]:
+        """Review GC ion maxima and query their spectra. Do not override original calls."""
+        check_snapshot()
+        if run_id not in runs:
+            raise ValueError('unknown run')
+        return dict(scope=scope, snapshot=snapshot, run_id=run_id,
+                    **gc_apices(paths[run_id], runs[run_id], records, origin, cfg.get('elements', [])))
 
     @tools.tool()
     def ei_weighted(run_id: str, scan: int) -> dict[str, Any]:

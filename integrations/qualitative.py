@@ -220,3 +220,24 @@ def analyze_run(path, run, library, origin, elements):
                 channel_unit='cm-1' if mode=='TG-FTIR' else 'm/z', excluded=excluded,
                 compatible_count=len(refs), shape=list(x.shape),
                 counts=dict(Counter(e['status'] for e in events)))
+
+
+def gc_apices(path, run, library, origin, elements):
+    """Biller-Biemann ion maxima on the original GC grid, followed by the same EI gates."""
+    mode, t, grid, x, refs, s, excluded = prepare(path, run, library, origin)
+    if mode != 'Py-GC/MS' or len(t) < 5:
+        raise ValueError('requires at least five GC scans')
+    from importlib.metadata import version
+    from pyms.IntensityMatrix import IntensityMatrix
+    from pyms.BillerBiemann import get_maxima_matrix
+    im = IntensityMatrix((60*t).tolist(), grid.tolist(), x.tolist())
+    apex = get_maxima_matrix(im, points=5, scans=1)
+    if apex.shape != x.shape or not np.all(np.isfinite(apex)) or np.any(apex < 0):
+        raise ValueError('invalid ion maxima')
+    events = []
+    for i in np.flatnonzero(apex.sum(axis=1)):
+        result = screen(apex[i], grid, refs, s, mode, run, elements)
+        events.append(dict(scan=int(i), position=float(t[i]), **result))
+    return dict(implementation='PyMassSpec/'+version('pymassspec'), doi='10.1186/1471-2105-13-115',
+                points=5, scans=1, axis='rt_min', events=events, excluded=excluded,
+                interpretation='diagnostic_only_same_acquisition')

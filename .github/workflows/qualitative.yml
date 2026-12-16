@@ -29,16 +29,16 @@ jobs:
           python-version: '3.12'
       - name: Install numerical and MCP dependencies
         run: |
-          python -m pip install numpy==2.3.5 scipy==1.17.0 mcp==1.29.0
+          python -m pip install numpy==2.3.5 scipy==1.17.0 mcp==1.29.0 pymassspec==2.7.0.post1
           python -m pip install --no-deps "pyMCR @ git+https://github.com/usnistgov/pyMCR.git@ad49381573c27a1e3502589f62f1817c988dcb13"
-          python -c 'import numpy, scipy, mcp, pymcr; print(numpy.__version__, scipy.__version__, pymcr.__version__)'
+          python -c 'import numpy, scipy, mcp, pymcr, pyms.BillerBiemann; print(numpy.__version__, scipy.__version__, pymcr.__version__)'
       - name: Check MCP discovery, tool calls, invalid requests and numerical regressions
         run: |
           python - <<'PY'
           import unittest
           suite = unittest.defaultTestLoader.discover('tests')
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 53:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 59:
               raise SystemExit('Incomplete regression suite')
           PY
       - name: Process three simulated acquisitions and replay the exported case
@@ -69,17 +69,39 @@ jobs:
                   assert known == set(run['series_fit']['candidate_ids'])
               assert known == {'A', 'B'} and run['events'][-1]['status']=='unresolved'
           PY
-          echo 'MCP stdio · 7 tools · 3 synthetic acquisition types · replay identical' >> "$GITHUB_STEP_SUMMARY"
+          echo 'MCP stdio · 8 tools · 3 synthetic acquisition types · replay identical' >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           cat local_data/demo/report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Check nine pinned MassBank sources and query PubChem by public CID
+      - name: Check 27 pinned MassBank sources and query PubChem by public CID
         run: |
           python -m cases.public_catalog --out local_data/empa/catalog.json | tee -a "$GITHUB_STEP_SUMMARY"
           python - <<'PY'
           from pathlib import Path
           import json
           rows = json.loads(Path('local_data/empa/catalog.json').read_text())['records']
-          assert len(rows)==9
+          assert len(rows)==27
           if not all(r['pubchem_status']=='matched' for r in rows):
               print('::warning::Incomplete PubChem verification. See step summary.')
           PY
+  followup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PIP_NO_CACHE_DIR: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run one CPU model decision with synthetic evidence only
+        run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0 pymassspec==2.7.0.post1 'https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=9a27213ff2b65614f3a25d87cf1721829588ed475650e84ded16a8dedb033426'
+          model="$RUNNER_TEMP/qwen.gguf"
+          trap 'rm -f "$model"' EXIT
+          curl -fsSL --max-time 150 --retry 2 --max-filesize 510000000 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$model"
+          python -m orchestrator.followup --demo --model "$model" --out local_data/decision
+          echo 'Qwen2.5 CPU · synthetic search expansion · unknown peaks retained' >> "$GITHUB_STEP_SUMMARY"
+          cat local_data/decision/final/report.md >> "$GITHUB_STEP_SUMMARY"

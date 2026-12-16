@@ -60,7 +60,7 @@ class PaperMethods(unittest.TestCase):
                 await client.initialize()
                 names = {tool.name for tool in (await client.list_tools()).tools}
                 self.assertEqual(names,{'ei_weighted','ftir_correlation','tg_nnls','screen_case',
-                                       'lookup_compounds','get_retention_index','search_references'})
+                                       'gc_ion_apices','lookup_compounds','get_retention_index','search_references'})
 
                 async def run(method, **payload):
                     response = await client.call_tool(method,payload)
@@ -70,6 +70,13 @@ class PaperMethods(unittest.TestCase):
                 report = await run('screen_case')
                 self.assertEqual(set(report['candidate_index']),{'A','B'})
                 self.assertIn('未归属',report['report'])
+                if importlib.util.find_spec('pyms'):
+                    review = await run('gc_ion_apices',run_id='gc')
+                    self.assertEqual(report['snapshot'],review['snapshot'])
+                    self.assertEqual({c['id'] for e in review['events'] if e['status']=='candidate'
+                                      for c in e['candidates']}, {'A','B'})
+                    self.assertEqual(review['events'][-1]['status'], 'unresolved')
+                    self.assertTrue((await client.call_tool('gc_ion_apices',{'run_id':'ftir'})).isError)
                 # Follow returned scan -> candidate -> structure -> RI or mixture, without fixture IDs.
                 for rid, scans in report['scans'].items():
                     selected = set()
