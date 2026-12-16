@@ -4453,5 +4453,41 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_golm_record_provenance_review_2026_12_16": {
+    "date_utc": "2026-12-16",
+    "scope": "Public civilian analytical reference metadata review only; no spectrum acquisition, model evaluation or private data.",
+    "main_before_review": "b4ec54ef2e8810315ec25556698ba1617976e7af",
+    "source": {
+      "homepage": "https://gmd.mpimp-golm.mpg.de/",
+      "record": "https://gmd.mpimp-golm.mpg.de/Analytes/4f0fa9b6-514f-4ff4-98cc-0009bc08eb80",
+      "record_id": "A153002",
+      "reported_analyte": "Pyroglutamic acid (2TMS)",
+      "reported_derivative_inchikey": "QACGFKAUSXGLCU-UHFFFAOYSA-N",
+      "reported_spectrum_count": 31,
+      "provenance": "Indexed official analyte page separately lists MassBank GC 2010 Tsujimoto, M[NIST], Fiehn_GC_2010, reference substance, standard, standard addition and biological samples under the same derivative identity. These are mixed provenance, not 31 independent pure-standard acquisitions. Derivative identity is explicitly different from mapped parent metabolite."
+    },
+    "decision": "Existing Golm candidate only. Preserve source-level origin and acquisition type; exclude commercial-library entries absent rights, and do not count repeated source records or parent/derivative as independent validation. No new registry entry. Indexed official pages are readable, but direct homepage fetch and local DNS failed; terms and downloadable bytes not verified.",
+    "other_exclusion": {
+      "doi": "10.5281/zenodo.21257250",
+      "release_date": "2026-07-08",
+      "reason": "Open Mass Spectrometry reference library release contains only positive/negative LC MSP/MGF archives, compiled from existing sources including authentic-standard ESI MS/MS. No separately identified EI archive; not an independent EI dataset and not admitted."
+    },
+    "ci": {
+      "latest_repo_run": 49830213953,
+      "latest_main_run": 49826722939,
+      "latest_main_jobs_successful": 10,
+      "latest_main_artifacts_listed": 10,
+      "latest_main_artifacts_expired": 0,
+      "latest_main_artifact_contents": "Previously audited, unchanged metadata; not downloaded again.",
+      "current_main_head_runs_returned": 0,
+      "registry_json_files_parsed": 7
+    },
+    "local_access": "Fresh DNS resolution failed temporarily for gmd.mpimp-golm.mpg.de, zenodo.org, nrc-digital-repository.canada.ca and datadryad.org.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
