@@ -97,3 +97,7 @@ See [the pinned intake receipt in STATE.json](STATE.json) under `latest_public_g
 [Vottero 等公开数据](https://doi.org/10.5281/zenodo.20812847)（2026-06-23，CC BY 4.0）列有 33.9 MB 原位红外归档，发布方 MD5 为 `4a1a7305cd24b7252bad71af8376b47b`，对应[论文](https://doi.org/10.1016/j.jcat.2026.117024)及[预印本](https://doi.org/10.26434/chemrxiv.15005433/v1)。该研究同时测量气相与催化剂表面物种，归档包括实测参考谱和 MCR-ALS 分析文件。下一步仅审查气相参考谱的数据结构、条件、原始采集标识及标签来源；表面吸附谱另列，作者同谱拟合的浓度曲线不能自动作为独立真值。未取得归档字节，未验证公布 MD5 或实际文件成员。
 
 [GC-MS Screening Data](https://doi.org/10.6084/m9.figshare.28635920)（2025-04-21）虽明确 70 eV 全扫描采集，公开说明只列总离子流、保留时间与实验设计 CSV，未列逐 m/z 质谱矩阵。排除出结构鉴定评分队列，不开展仪器优化。既有 [Flow Matching IR 数据](https://doi.org/10.17632/m7d9bmgjbj.1)仍只作模拟/合成参考，重复发现不计新增。Dryad 标准混合物的原始文件仍待取得。此次未新增实测谱或科学测试；主分支最近运行仍为 [49768635364](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49768635364)，10 项作业成功，10 个产物未过期，原件核验沿用上一轮记录。详见 STATE.json 的 `latest_operando_ir_and_tic_admission_review_2026_12_16`。
+
+### 2026-12-16 · 定性解析开发分支的独立日志回读
+
+[DLR 水蒸气正样本 QC](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49830213953) 已在开发分支实际运行，两个独立采集编号但同一公开来源；回读日志确认 479,085/584,090 个窗口波数点满足筛选条件，相关系数 0.99656。仅一个正参考和一个正查询，不能估计物质鉴定准确率、阴性误报或混合气识别能力。两个谱及对应元数据的固定成员 SHA-256 由运行代码检查；未见整档校验输出，不作整档核验声明。主分支尚未合并该开发代码。本轮只回读既有运行，不重复执行；[STATE.json](STATE.json) 中 `latest_qualitative_branch_evidence_audit_2026_12_16` 记录此结果及 61 项软件测试、库内回查和 Qwen 模拟补充分析的边界。Q2 后续优先独立阴性及有独立真值的气相混合样本；不以此水蒸气正例替代气相组分验证。NRC、Dryad 真实文件及 KCL 校准样品标签仍待核验。
