@@ -12,7 +12,13 @@
 
 支持在线 FTIR–MS、Py-GC/MS、TG-FTIR、TG-MS、TD-MS 等；优先解决气相产物鉴定，不将 EI 碎片离子等同于真实燃烧自由基。
 
-## 项目状态
+## 逸出气体定性解析原型
+
+[五层架构、当前实现与输入格式](architecture/QUALITATIVE-RUNTIME.md) · [三种方法的模拟报告](cases/qualitative-demo.md)
+
+安装 NumPy 和 SciPy 后，在仓库根目录执行 `python -m orchestrator.analyze --demo --out local_data/demo`。全程离线，不需要实测数据。此入口按文件结构调度三种定性筛查流程，尚未接入自由问答或独立科学复核。
+
+## 主分支既有项目状态
 
 以 [STATE.json](operations/STATE.json) 的 `current_ci_evidence_pointer` 定位最新已核查的开放资源集成 CI；详细验收保留在对应历史记录。独立 MassBank census 的 `last_actions_run` 不代表最新开放资源集成运行。最新已审查的 [Actions 49656232762](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49656232762) 为 2026-12-15 21:50 UTC 的定时运行；10 项作业、27 项软件回归测试和 10 个产物完整性验证通过。与上次已核查定时运行 [49444357741](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49444357741) 间隔 19 小时 41 分 33 秒。检出提交及产物验证见状态文件；此为软件回归和运行证据，不是状态文档更新后 main 的重新测试或独立科学性能验证。资源可访问性、候选文献、真实数据导入、工具准入和独立科学性能分别记录。完整运行时验收仍未完成，两小时定时周期尚未稳定验证。现阶段只使用公开且授权的数据，用户自有实验数据不属于验证依赖。
 
