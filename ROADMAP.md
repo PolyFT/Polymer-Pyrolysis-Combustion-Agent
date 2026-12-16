@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-第一版限定在 Py-GC/MS、TG-FTIR 与 TG-MS 的定性筛查。单份文件的处理、候选查询、固定参考谱拟合及报告输出已经完成软件联调。工作处于下表第 2 阶段，独立样品验证仍待完成。
+第一版限定在 Py-GC/MS、TG-FTIR 与 TG-MS 的定性筛查。单份文件的处理、候选查询、固定参考谱拟合及报告输出已经完成软件联调。已用模拟样品验证一次模型选路与扩库重检，DeepCPR 轮廓已接入 EI 检索。工作处于下表第 2 阶段，独立样品验证仍待完成。
 
 | 目前的缺口 | 下一项工作 | 判断是否有用的依据 |
 |---|---|---|
@@ -11,7 +11,7 @@
 | TG 混合谱的剩余信号可能有多种来源 | 补充同条件气相参考谱与具有独立标签的混合物，比较固定参考谱拟合和补充检索 | 分别检查候选排序、组分识别与残差，防止用残差代替结构证据 |
 | 尚未验证自主决策的增益 | 将受限的补充查询与现有固定流程放到同一测试集比较 | 比较有新增证据的查询比例、额外成本和错误结论变化 |
 
-[本轮运行](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227) · [系统架构](architecture/SYSTEM-ARCHITECTURE.md) · [主分支资源审查记录](operations/STATE.json)
+[本轮运行](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546) · [系统架构](architecture/SYSTEM-ARCHITECTURE.md) · [主分支资源审查记录](operations/STATE.json)
 
 ## 阶段与验收
 

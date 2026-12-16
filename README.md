@@ -2,11 +2,11 @@
 
 给定高分子材料的 Py-GC/MS、TG-FTIR 或 TG-MS 数据，筛查可能的气相产物，列出支持该归属的谱峰、参考谱和未能解释的信号。三种方法可以分别运行，也可以按同一候选物对照结果。
 
-**[运行代码](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/feature/qualitative-screening)　[模拟报告](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/qualitative-demo.md)　[工具接口](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/architecture/QUALITATIVE-RUNTIME.md)　[GitHub Actions 验收](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227)**
+**[运行代码](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/feature/qualitative-screening)　[模拟报告](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/qualitative-demo.md)　[工具接口](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/architecture/QUALITATIVE-RUNTIME.md)　[GitHub Actions 验收](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546)**
 
 | 从哪里开始 | 当前内容 |
 |---|---|
-| [开发分支](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/feature/qualitative-screening) | 可执行的定性筛查、七个 MCP 工具、模拟数据及完整测试。代码尚未合入 main |
+| [开发分支](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/feature/qualitative-screening) | 可执行的定性筛查、8 个常规 MCP 工具及可选的 DeepCPR 接口、模拟数据及完整测试。代码尚未合入 main |
 | [主分支](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/main) | 项目导航、公开资源核查、工具登记、基础计算和长期设计。定时任务核查记录见 [STATE.json](operations/STATE.json) |
 | [研究路线](ROADMAP.md) | 现有证据、独立样品验证要求与后续方法选择 |
 | [系统架构](architecture/SYSTEM-ARCHITECTURE.md) | 当前工具间的数据传递，以及尚待部署的科研智能体 |
@@ -21,15 +21,22 @@
 
 候选 ID 连接原始扫描、匹配记录和结构信息。参考库自身的保留指数只在条件相符时显示数值。程序保留并列候选与未归属峰，不从拟合系数推断气体浓度。
 
+## 首轮筛查留下未知峰时
+
+[补充分析](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/orchestrator/followup.py)最多再执行一步。Qwen 只读取未匹配峰、可能共洗脱峰和可用新增参考谱的数量，在扩库重检、复查 GC 离子峰、停止三项中选择。程序检查工况、输入哈希和工具权限，再执行选择。模拟测试中，首轮小库缺少 A，扩库重检后找回 A，三种仪器均保留了最后一个库外峰。
+
+GC 复核另有两个入口。PyMassSpec 按离子流的局部极大值查询 EI 谱。指定短色谱片段后，[DeepCPR](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/integrations/deepcpr.py) 可预测色谱轮廓，再由 pyMCR 估算各轮廓对应的 EI 谱并检索。两项结果都保留为同一次采集的补充解释，不能独立确认化合物。
+
 ## 怎样看验证结果
 
-[七工具联调记录](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227)中，53 项测试通过。9 条公开参考谱的库内回查与 PubChem 结构核对均完成。主分支的[资源核查记录](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49768635364)另行统计。
+[定性解析联调记录](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546)中，61 项测试通过。27 条公开 EI 参考谱的分子式和 InChI 全部通过 PubChem 核对。库内回查命中 26 条，四氟化碳因强特征不足保留为未归属。主分支的[资源核查记录](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49768635364)另行统计。
 
 - **功能验证**用独立存放的模拟参考库检查三种分析流程。MCP 客户端把上一步返回的候选 ID 传给下一步，再与整案输出对照。[测试代码](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/tests/test_paper_methods.py)
-- **参考库验证**用九条 MassBank 记录检查来源、库内回查、PubChem 结构信息与色谱条件。[公开数据核查](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/public_catalog.py)
-- **科学性能验证**尚缺带独立组分标签的实测样品。上述两类测试都不能给出真实未知样品的鉴定准确率。
+- **参考库验证**用 27 条 MassBank 记录检查来源、库内回查、PubChem 结构信息与色谱条件。[公开数据核查](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/public_catalog.py)
+- **气相红外核查**用两组公开水蒸气实测谱检查波数对齐、吸光度转换和相关检索。[核查记录](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49830213953)
+- **科学性能验证**尚缺带独立组分标签的实测样品。上述测试都不能给出真实未知样品的鉴定准确率。
 
-GitHub Actions 使用临时运行器。当前仅使用模拟数据及经授权的公开资料，公开仓库、运行日志和摘要均不存放未公开的实验数据。项目还未部署大语言模型自主规划及独立科学复核。
+GitHub Actions 使用临时运行器。当前仅使用模拟数据及经授权的公开资料，公开仓库、运行日志和摘要均不存放未公开的实验数据。开放式多轮规划和独立科学复核尚未部署。
 
 ## 资源与维护
 

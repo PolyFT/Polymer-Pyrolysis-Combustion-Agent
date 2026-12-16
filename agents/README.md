@@ -1,6 +1,6 @@
 # 智能体与工具分工
 
-实际部署范围见[系统架构](../architecture/SYSTEM-ARCHITECTURE.md)。当前由规则调度程序按仪器选择分析方法。七个 MCP 接口共用谱图和结构证据。资源维护任务只负责来源、版本和许可核查，未自动参与样品判断。
+实际部署范围见[系统架构](../architecture/SYSTEM-ARCHITECTURE.md)。当前由规则调度程序按仪器选择分析方法。8 个常规 MCP 接口与可选的 DeepCPR 接口共用谱图和结构证据。[补充分析](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/orchestrator/followup.py)可让 Qwen 根据首轮结果选择一次后续操作，执行范围由程序核验，结构归属仍由谱学证据决定。资源维护任务只负责来源、版本和许可核查，未自动参与样品判断。
 
 ## 长期角色设计
 

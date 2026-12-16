@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "date": "2026-12-07",
+  "version": "1.1",
+  "date": "2026-12-16",
   "policy": "Local download only by default. No automatic bulk downloads or redistribution. Small authorized CI fixtures may be fetched separately. Unknown fields are null; landing page is not a direct file link.",
   "resources": [
     {
@@ -127,7 +127,9 @@
       "execution": "sample/local",
       "direct_file_url": null,
       "downloaded": false,
-      "verification": "landing/index recorded; confirm exact file and current license before download"
+      "verification": "27 GC-EI-TOF 70 eV records checked by SHA256 and PubChem identity, 26 self-hits, CID6393 unresolved. Full library not installed.",
+      "subset": "cases/empa-2026.11.json",
+      "subset_run": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546"
     },
     {
       "id": "mona-gc",
@@ -458,6 +460,100 @@
       "direct_file_url": null,
       "downloaded": false,
       "verification": "landing/index recorded; confirm exact file and current license before download"
+    },
+    {
+      "id": "pymassspec",
+      "name": "PyMassSpec 2.7.0.post1",
+      "kind": "GC-MS software",
+      "landing_url": "https://pypi.org/project/PyMassSpec/2.7.0.post1/",
+      "filename": "pymassspec-2.7.0.post1-py3-none-any.whl",
+      "reported_size": null,
+      "md5": null,
+      "sha256": null,
+      "terms": "GPL-2.0, install separately via pip",
+      "execution": "temporary CI or local only",
+      "direct_file_url": null,
+      "downloaded": false,
+      "verification": "GC matrix -> Biller-Biemann ion maxima -> EI screening via gc_ion_apices",
+      "interface": "e2e_tested (synthetic only)",
+      "run": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546"
+    },
+    {
+      "id": "deepcpr-onnx",
+      "name": "DeepCPR v1.2.0",
+      "kind": "GC-MS profile model",
+      "landing_url": "https://github.com/YuChuanxiu/DeepCPR/releases/tag/v1.2.0",
+      "filename": "DeepCPR.onnx",
+      "reported_size": "74721205 bytes",
+      "md5": null,
+      "sha256": "6d64c62e901063d87a74ce18dd83028a3719912d56ace1436a43622b671c9a4b",
+      "terms": "Upstream project BSD-3-Clause. Official release inference only. No weight redistribution.",
+      "execution": "temporary CI or local only",
+      "direct_file_url": "https://github.com/YuChuanxiu/DeepCPR/releases/download/v1.2.0/DeepCPR.onnx",
+      "downloaded": false,
+      "verification": "gc_resolve_segment -> pyMCR -> EI ranking -> lookup_compounds. Partial workflow, no DeepCS.",
+      "interface": "e2e_tested (synthetic only)",
+      "run": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546"
+    },
+    {
+      "id": "qwen-followup",
+      "name": "Qwen2.5-0.5B-Instruct Q4_K_M",
+      "kind": "bounded tool choice",
+      "landing_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "reported_size": "491 MB",
+      "md5": null,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "terms": "Apache-2.0, no weight redistribution by this project",
+      "execution": "temporary CI or local only",
+      "direct_file_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "downloaded": false,
+      "verification": "Three evidence counts -> single permitted action -> rerun on a compatible superset. No structure assignment.",
+      "interface": "e2e_tested (synthetic only)",
+      "run": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546"
+    },
+    {
+      "id": "llama-cpp-python",
+      "name": "llama-cpp-python 0.3.38",
+      "kind": "CPU inference runtime",
+      "landing_url": "https://github.com/abetlen/llama-cpp-python/releases/tag/v0.3.38",
+      "filename": "llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "reported_size": "33.1 MB",
+      "md5": null,
+      "sha256": "9a27213ff2b65614f3a25d87cf1721829588ed475650e84ded16a8dedb033426",
+      "terms": "MIT project, upstream wheel installed separately",
+      "execution": "temporary CI or local only",
+      "direct_file_url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "downloaded": false,
+      "verification": "Constrained CPU generation for Qwen tool selection",
+      "interface": "e2e_tested (synthetic only)",
+      "run": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546"
+    },
+    {
+      "id": "dlr-water-v1",
+      "name": "DLR H2O gas transmission 10 and 11",
+      "kind": "FTIR QC",
+      "landing_url": "https://doi.org/10.5281/zenodo.14756766",
+      "filename": "H2O_measurements_700-2000cm-1.zip",
+      "reported_size": "243871730 bytes",
+      "md5": "395e506d638ca513850aa6d3e9c6b6d2",
+      "member_sha256_asc_then_info": {
+        "10_FTS_H2O_trans_294.2_15.34_40.1785": [
+          "a05dfd88641890eedbbd60dcd9860ef1074c4acf02d0d92e550cd32fde9cd254",
+          "d5c3d5930ea6e0c9db57463c37cf5192540614daf2134d72f9ae25b3015115ec"
+        ],
+        "11_FTS_H2O_trans_294.2_20.05_14.5677": [
+          "3328e44c42989d286c3862bf83d702e6c8ccc87e8314077726b2914f0c3ae865",
+          "b6077dbd4f58c2d67c5c2bc2486b00011f290b1682cf1caac19407983b73aa05"
+        ]
+      },
+      "direct_file_url": "https://zenodo.org/records/14756766/files/H2O_measurements_700-2000cm-1.zip?download=1",
+      "downloaded": false,
+      "terms": "CC BY 4.0. Christian Röske, Manfred Birk and Georg Wagner, DLR. Aligned and converted to absorbance.",
+      "execution": "temporary selected members only",
+      "verification": "Paired transmission and metadata SHA256, common valid band subset only. Not a polymer gas benchmark or negative control.",
+      "interface": "interface_tested, FTIR correlation only",
+      "run": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49830213953"
     }
   ]
 }

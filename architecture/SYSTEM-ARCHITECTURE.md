@@ -25,29 +25,48 @@ flowchart TD
     L --> M
 ```
 
-### 七个工具如何衔接
+### 首轮筛查之后
 
-MCP 对外提供七个接口。整案分析直接复用相同的 Python 函数，避免在同一进程中反复传输谱图。另用真实 MCP 客户端检查工具之间的数据传递。
+[补充分析](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/orchestrator/followup.py)只允许一次操作。大模型不接收谱图、文件名或用户文本。扩大参考库时，原有记录必须原样保留，样品与工况保持不变。前后两次报告单独保存，便于核查新增及消失的候选。
+
+```mermaid
+flowchart TD
+    A["未归属峰及残差"] --> B{"有可用补充工具吗"}
+    B -->|"无"| C["保留未归属"]
+    B -->|"有"| D["Qwen 选择一次操作"]
+    D --> E{"检查权限与输入"}
+    E -->|"扩库"| F["重新筛查及全程拟合"]
+    E -->|"可能共洗脱"| G["PyMassSpec 离子峰复核"]
+    E -->|"停止或无效"| C
+    F --> H["对照前后报告"]
+    G --> H
+```
+
+### 工具如何衔接
+
+常规配置提供 8 个接口，启动时绑定 DeepCPR 权重可使用第 9 个接口。整案分析直接复用相同的 Python 函数，避免在同一进程中反复传输谱图。另用真实 MCP 客户端检查工具之间的数据传递。
 
 | 工具 | 接收什么 | 输出交给谁 |
 |---|---|---|
 | `screen_case` | 绑定的样品与参考库 | 输出各记录的扫描序号、候选物索引、证据和 TG 拟合摘要。扫描序号可用于逐峰复查 |
 | `search_references` | 记录 ID、扫描序号 | 给出候选 ID、得分、所用谱库和未归属原因。候选 ID 供结构、保留指数及拟合工具使用 |
+| `gc_ion_apices` | GC 扫描序列 | 按离子峰顶重建查询谱，交给同一 EI 检索与拒识程序 |
+| `gc_resolve_segment` | GC 扫描起止位置和预先绑定的权重 | DeepCPR 预测轮廓，pyMCR 回归谱图，候选 ID 接入结构查询。该项由客户端按需调用 |
 | `ei_weighted` | GC 扫描和已校准的 EI 参考谱 | 加权排序与同一扫描的余弦排序对照，必要时保留歧义 |
 | `ftir_correlation` | 同一波数范围内的红外吸光度 | 相关排序用于单组分核查。混合谱还需检查各组分特征吸收带和残差 |
 | `lookup_compounds` | 候选 ID 或精确结构字段 | 把当前模态的原记录号、分子式、结构标识和来源传给报告 |
 | `get_retention_index` | GC 候选 ID、色谱柱、柱温、指数类型 | 单列条件一致、条件不同、缺少工况或无记录，不改变谱图排序 |
 | `tg_nnls` | 同一条 TG 记录筛出的候选集合 | 输出全温程拟合、信号峰温及残差。整案与逐项调用使用同一候选集合核对 |
 
-[接口与输入文件](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/architecture/QUALITATIVE-RUNTIME.md) · [七工具联调测试](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/tests/test_paper_methods.py) · [查看报告](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/qualitative-demo.md)
+[接口与输入文件](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/architecture/QUALITATIVE-RUNTIME.md) · [常规工具联调测试](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/tests/test_paper_methods.py) · [查看报告](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/qualitative-demo.md)
 
 ## 长期设计 V2.2
 
-以下设计涵盖开放科研问答、九类专业角色及反应推理。规划器可以生成任务图，执行任意任务图、按残差自动扩展候选、调用大语言模型重新规划和独立科学复核仍待实现。
+以下设计涵盖开放科研问答、九类专业角色及反应推理。规划器可以生成任务图，现有补充分析限于两个预设工具及停止选项。任意任务图执行、从头生成结构、多轮规划和独立科学复核仍待实现。
 
 ### 顶层开放科研任务
 
-顶层控制以 [TOP-LEVEL-CONTROL.md](TOP-LEVEL-CONTROL.md) 为准。详见 [TASK-ORCHESTRATION.md](TASK-ORCHESTRATION.md) 和 [SCIENTIFIC-ASSESSMENT.md](SCIENTIFIC-ASSESSMENT.md)。Chief Agent 识别开放科研意图、分解任务与调度；九类专业能力按需共享工具，程序合并证据后直接进入全局综合科学研判，按复杂度审查后由 chief 组织答案。研判与审查均可反馈补充任务。以下谱图流程是其中一类路线，而非所有问题的必经流程。结构化 DAG 已定义；真实 LLM 调度、研判及执行器仍待部署。
+顶层控制以 [TOP-LEVEL-CONTROL.md](TOP-LEVEL-CONTROL.md) 为准。详见 [TASK-ORCHESTRATION.md](TASK-ORCHESTRATION.md) 和 [SCIENTIFIC-ASSESSMENT.md](SCIENTIFIC-ASSESSMENT.md)。Chief Agent 识别开放科研意图、分解任务与调度；九类专业能力按需共享工具，程序合并证据后直接进入全局综合科学研判，按复杂度审查后由 chief 组织答案。研判与审查均可反馈补充任务。以下谱图流程是其中一类路线，而非所有问题的必经流程。结构化 DAG 已定义；开放科研问题的综合研判和通用执行器仍待部署。
 
 ### 定位
 
@@ -105,4 +124,4 @@ Paper2Agent/Paper2Skill 按任务学习文献；PubChem/RDKit 统一结构；NIS
 
 ### 能力扩充
 
-发现论文及代码 → 核查来源与许可 → 封装 → 复现 → 目标体系测试 → 审查准入。优先已有 API；Paper2Agent 按需调用，不必将每篇论文变成 Agent。工具清单含待验证的研究资源，已接入的功能见文首七工具表。
+发现论文及代码 → 核查来源与许可 → 封装 → 复现 → 目标体系测试 → 审查准入。优先已有 API；Paper2Agent 按需调用，不必将每篇论文变成 Agent。工具清单含待验证的研究资源，已接入的功能见文首工具表。

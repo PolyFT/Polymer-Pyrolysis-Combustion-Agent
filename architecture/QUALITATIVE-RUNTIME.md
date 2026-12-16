@@ -4,7 +4,7 @@
 
 ## 一、当前执行架构
 
-[系统架构与工具关系图](SYSTEM-ARCHITECTURE.md)展示七个接口之间的数据传递。这里说明调用时的输入、输出和验证方法。
+[系统架构与工具关系图](SYSTEM-ARCHITECTURE.md)展示常规接口与可选模型之间的数据传递。这里说明调用时的输入、输出和验证方法。
 
 [主控](../orchestrator/analyze.py) 读取任务文件，[数据接口](../integrations/acquisition.py) 检查仪器格式，[定性分析](../integrations/qualitative.py) 依据实测通道进行筛查，[论文方法](../integrations/paper_methods.py) 和 [MCP 服务](../orchestrator/paper_mcp.py) 共用数值实现。输入单个文件只走相应分支。
 
@@ -16,6 +16,8 @@
 
 | MCP 工具 | 方法及实现边界 | 输入与结果 |
 |---|---|---|
+| `gc_ion_apices` | [PyMS 论文](https://doi.org/10.1186/1471-2105-13-115)及 [PyMassSpec 2.7.0.post1](https://github.com/PyMassSpec/PyMassSpec/tree/v2.7.0.post1) 的 Biller–Biemann 离子极大值矩阵 | 指定 GC 记录，使用五帧窗口，不合并相邻扫描，重新检索峰顶离子谱。弱峰及肩峰仍需复核 |
+| `gc_resolve_segment` | [DeepCPR 论文](https://doi.org/10.1021/acs.analchem.6c04440)的[官方 ONNX 轮廓模型](https://github.com/YuChuanxiu/DeepCPR/releases/tag/v1.2.0)，后接固定轮廓 NNLS 和 EI 检索 | 预绑定模型，传入 GC 记录及从 0 开始的半开区间，5 至 128 帧，等时间间隔，标称 m/z 1 至 800。限制见下文 |
 | `ei_weighted` | [Stein 和 Scott，1994](https://doi.org/10.1016/1044-0305%2894%2987009-8) 的加权点积部分，按[公开公式](https://rformassspectrometry.github.io/MsCoreUtils/reference/distance.html)实现。标称 m/z 的三次方乘强度的 0.6 次方，归一化点积取平方。未复现完整商业检索程序 | 指定 GC 记录与扫描序号，输出前五条库谱得分 |
 | `ftir_correlation` | [Morozov 等，2015](https://doi.org/10.18287/0134-2452-2015-39-4-614-621) 使用的 Pearson 相关检索，按公式实现。未移用原文的概率或阈值 | 指定 TG-FTIR 记录与扫描序号。常量谱返回无效，混合谱分数仅作参考 |
 | `tg_nnls` | [Camp，2019](https://doi.org/10.6028/jres.124.018) 的 [pyMCR 原仓库回归器](https://github.com/usnistgov/pyMCR/blob/ad49381573c27a1e3502589f62f1817c988dcb13/pymcr/regressors.py)。使用 NNLS 固定参考谱回归，未运行完整交替优化 | 指定 TG 记录和候选 ID，返回信号峰温与相对残差。没有安装 pyMCR 时标明 SciPy 替代路径，Actions 验收要求实际使用 pyMCR |
@@ -46,9 +48,15 @@
 
 ### 公开数据的获取与限制
 
-[公开参考库导入器](../cases/public_catalog.py) 按[固定清单](../cases/empa-2026.11.json)下载 [MassBank 2026.11 Empa](https://github.com/MassBank/MassBank-data/tree/2026.11/Empa_Air_Pollution) 的九条 CC BY 记录，校验 SHA-256、记录号、EI MS1、能量、峰数和采集条件。作者信息随每条记录保留。谱图只在作业临时目录中处理。只向 [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) 发送这九个公开 CID，核对分子式和标准 InChI。接口未响应时保留“未核对”状态，若结构冲突则中止生成参考库。按 CID 核对结构没有提供新的实测谱证据。
+[公开参考库导入器](../cases/public_catalog.py) 按[固定清单](../cases/empa-2026.11.json)下载 [MassBank 2026.11 Empa](https://github.com/MassBank/MassBank-data/tree/2026.11/Empa_Air_Pollution) 的 27 条 CC BY 记录，校验 SHA-256、记录号、EI MS1、能量、峰数和采集条件。作者信息随每条记录保留。谱图只在作业临时目录中处理。只向 [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) 发送这 27 个公开 CID，核对分子式和标准 InChI。接口未响应时保留“未核对”状态，若结构冲突则中止生成参考库。按 CID 核对结构没有提供新的实测谱证据。
 
 **适用范围。** 同一条公开谱作为查询谱和库谱的回查只能验证程序。它不能评估新样品的鉴定准确率。公开实测库和模拟库须分开，尚未接入完整的实测气相红外谱库。TG 仍适用于小候选集合，超过 24 个重叠参考谱保留未归属。各模态内候选 ID 唯一，跨模态同一 ID 的结构身份需预先核对。当前每次使用一个完整快照，不支持在不同站点无限制地实时搜索。
+
+### 气相红外实测谱的处理范围
+
+[DLR 水蒸气数据](https://doi.org/10.5281/zenodo.14756766)由 Christian Röske、Manfred Birk 和 Georg Wagner 提供，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。[导入器](../cases/dlr_water.py)只选第 10 和 11 次采集及相应工况文件。两次均为 294.2 K，水蒸气分压分别为 15.34 和 20.05 mbar，光程分别为 40.1785 和 14.5677 m。首次整包下载超时后改用 HTTP 分段读取，按文件逐一检查 ZIP CRC 和 SHA-256。整包 MD5 只在完整下载时核验。
+
+[实测谱对照](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49830213953)采用 1350–1900 cm⁻¹ 区间，最近波数偏差上限 0.00048 cm⁻¹。两谱均满足 0.05 < T ≤ 1 时才换算为 −log₁₀(T)，丢弃重复配对。保留 479085 对，排除 105005 对，调用现有 `ftir_correlation` 得到 Pearson r = 0.99656。结果只描述该波段经过筛选的两条水蒸气谱的相似程度。压力和光程存在差异，不能用于组分定量或证明其他气体不存在。未将其混入 TG-FTIR 默认参考库。
 
 ### 复用参考库
 
@@ -63,7 +71,7 @@ python -m orchestrator.analyze --case local_data/public/case.json --catalog loca
 
 ## 三、GitHub Actions 功能验证
 
-[工作流](../.github/workflows/qualitative.yml) 在临时 Linux 运行器中安装锁定的依赖，启动 MCP 服务并通过标准输入输出调用七个工具。服务只读启动时指定的样品，客户端无法传入任意文件路径。接着执行三条完整流程，把模拟输入重新读入，逐字节核对报告、数据表和 JSON。结果写入 Summary，不占用上传产物或依赖缓存配额。
+[工作流](../.github/workflows/qualitative.yml) 在临时 Linux 运行器中安装锁定的依赖，启动 MCP 服务并通过标准输入输出调用 8 个常规工具，再单独绑定权重验证第 9 个工具。服务只读启动时指定的样品，客户端无法传入任意文件路径。接着执行三条完整流程，把模拟输入重新读入，逐字节核对报告、数据表和 JSON。结果写入 Summary，不占用上传产物或依赖缓存配额。
 
 当前 [模拟报告](../cases/qualitative-demo.md) 使用 A、B 和一个库外信号。已知组分和参考谱来自同一模拟器。它适合检查代码、数据传递与拒识逻辑，无法用来估算真实样品准确率。运行器结束后服务关闭。开发分支的自动触发依赖代码变更，网页手动启动通常需要工作流先进入默认分支。
 
@@ -88,14 +96,27 @@ python -m orchestrator.paper_mcp --demo
 - 公开实测参考谱需 origin 为 measured、reviewed 为 true，并提供不同于本次采集的 acquisition、source 和 license。EI 可用相对路径 file 和 record_id 代替 profile，读取 MSP、单条 MassBank TXT 或 open_spectra 生成的 JSONL。核对原记录能量、身份、来源及许可后方可声明 reviewed。IR 使用 signal=absorbance、resolution_cm1 和 cell_temp_c，MS 使用 ionization=EI、ms_level=1 和 energy_ev。可在参考记录的 requires 中指定其他需逐项相等的工况。未声明的条件无法自动验证。
 - 仅用于小规模候选库。TG 同时命中超过 24 条重叠参考谱、参考谱近共线、有效特征少于两处或拟合残差较大时保留未归属。阈值见代码 LIMITS，尚未用独立样品标定。首尾不完整峰和复杂共洗脱需另行审查。
 
+### 补充分析与色谱轮廓
+
+```bash
+python -m orchestrator.followup --demo --model /path/to/qwen.gguf --out local_data/decision
+python -m orchestrator.paper_mcp --demo --deepcpr /path/to/DeepCPR.onnx
+```
+
+[权重与版本](../resources/DOWNLOAD-MANIFEST.json)只在运行器临时目录使用。第一条命令也可以把 `--demo` 换成 `--case`、`--catalog` 和可选的 `--expanded` 所指定的文件。Qwen 仅根据三个计数选择一次操作。只有新增工况相容的参考谱且存在未匹配或高残差峰才允许扩库。仅有疑似共洗脱的 GC 记录可进入离子峰复核。无可行操作时跳过模型，非法响应保留未知，权重校验失败则终止。输出 initial、final 两份报告与 decision.json。离子峰复核只写入诊断记录。
+
+第二条命令提供可选的片段复核接口。主机预先绑定权重，客户端仅选择扫描范围。沿用本项目的扣空白和逐通道去噪，按作者的整数质量偏移与居中方式输入模型。截回原扫描区间后，保留最大响应超过 0.003 的轮廓。近共线时停止，其他情况沿时间维度对各 m/z 进行非负回归。估算谱送入同一 EI 检索，保留残差及各轮廓，不写入正式候选表。未启用 DeepCS 自动分段、作者的 airPLS 及完整迭代解卷积。估算谱不可作为独立参考谱。
+
 ## 四、运行证据
 
-[七工具串联复核](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227) 对应 [df7f599e](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/df7f599e11722411d3e1901918419a47bdde2f34)。53 项测试通过。客户端使用上游返回的候选集合完成结构和色谱核查、TG 复算与报告比对。模拟数据三种输出逐字节复现。九条 MassBank 谱库记录回查命中，九条 PubChem 核对一致，未上传构建产物。现有测试未覆盖独立未知样品的鉴定性能。
+[本轮 Actions](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49828906546) 对应 [e34c992d](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/e34c992d42ca17872b9735a4c3157fc30191c9d9)。61 项回归测试通过。另通过 MCP 传入模拟 GC 第 5 至 70 帧，DeepCPR 输出 5 条轮廓，经 pyMCR 回归得到相对残差 0.01816，各估算谱首选 ID 去重后为 A、B。该数值只表示该片段的重构误差。独立的 Qwen 作业选择扩库，补回 A，三个末峰仍为未归属。27 条 Empa 参考谱通过来源校验和 PubChem 结构核对，26 条库内回查命中。四氟化碳在当前阈值下强特征不足。
 
 ### 历次验证
+
+[七工具串联复核](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227) 对应 [df7f599e](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/df7f599e11722411d3e1901918419a47bdde2f34)。53 项测试通过。客户端使用上游返回的候选集合完成结构和色谱核查、TG 复算与报告比对。模拟数据三种输出逐字节复现。九条 MassBank 谱库记录回查命中，九条 PubChem 核对一致，未上传构建产物。现有测试未覆盖独立未知样品的鉴定性能。
 
 [七工具验收](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49762214237) 对应 [代码版本 106764e9](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/106764e925d5f9c22794ad0cc88c6b3312e8e383)。50 项测试通过。模拟库为每种谱提供 A、B 和干扰项 D，样品文件没有候选名单。三条流程均找到 A、B 并保留库外信号。另测删除 A 后首个 GC 峰是否回到未归属。九份 MassBank 原件哈希通过，九条库内回查命中，PubChem 结构核对成功 9/9。
 
 2026 年 12 月 16 日，[GitHub Actions 运行记录 49757638301](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49757638301) 对应[代码提交 088a838](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/088a83815cf0d8f08655a70b5ea84306ad6f80e8)。44 项测试通过，无跳过。运行器使用 Python 3.12、NumPy 2.3.5、SciPy 1.17.0、MCP 1.29.0 和 pyMCR 0.5.1。四个工具完成调用，错误仪器、越界扫描和未知记录受到拦截，三种模拟输入均保留库外信号。三份输出复算一致，上传的构建产物为 0。
 
-尚未验证独立实测样品的结构鉴定性能。没有接入厂商专有格式、全量参考库、独立科学复核和大语言模型自主规划。
+尚未验证独立实测样品的结构鉴定性能。没有接入厂商专有格式、全量参考库、独立科学复核和开放式多轮自主规划。
