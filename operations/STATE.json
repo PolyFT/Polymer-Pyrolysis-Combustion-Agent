@@ -4153,5 +4153,37 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_synced_experimental_prediction_partition_review_2026_12_16": {
+    "date_utc": "2026-12-16",
+    "scope": "Public civilian environmental and polymer analytical chemistry reference-source screening; aggregate provenance and rights review only.",
+    "paper": "https://doi.org/10.1093/nar/gkag1246",
+    "publication_date": "2026-11-20",
+    "source": "https://syncedb.ca/spectra_search",
+    "source_list": "https://syncedb.ca/w/databases",
+    "reported_paper_counts": {
+      "experimental_ei_ms": 1805,
+      "predicted_ei_ms_underivatized": 285457,
+      "predicted_ei_ms_derivatized": 674820
+    },
+    "current_search_page_ei_ms_total": 1087953,
+    "decision": "Paper reports matching experimental entries by name and InChI. This is secondary collection identity mapping, not independent acquisition or certified sample provenance. The live aggregate cannot be reconciled to the published partition without a versioned export; do not subtract across snapshots or count predictions, derivatives, or duplicate original records as additional measured spectra. Existing source libraries already overlap. Defer registration and model work; no independent gas mixture or separated EI test set admitted.",
+    "rights": "Article CC BY-NC 4.0; database says freely accessible and describes CSV exports, but record-specific original data licenses, acquisition metadata and a versioned experimental export were not obtained. No spectrum downloads or redistribution.",
+    "access": "Paper HTML and indexed search page inspected; download and prediction-tools pages failed direct web retrieval. NRC DOI and Figshare HREI API also failed web retrieval. Fresh local DNS checks for api.figshare.com, zenodo.org, nrc-digital-repository.canada.ca and syncedb.ca returned temporary name-resolution failures.",
+    "ci": {
+      "main_before_review": "06e91e49c6f74abb5154f4248d5582a8d0bb0ed4",
+      "repository_run_count": 54,
+      "latest_run_id": 49656232762,
+      "jobs_successful": 10,
+      "artifacts_not_expired": 10,
+      "artifacts_redownloaded": false,
+      "registry_files": 7,
+      "registry_records": 170
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
