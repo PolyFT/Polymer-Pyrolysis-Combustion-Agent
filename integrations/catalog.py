@@ -99,3 +99,28 @@ def empa_record(path, sha):
                 acquisition=(f.get('SP$LINK') or [item['record_id']])[0],
                 ri=dict(type='KOVATS_RTI', index=float(ri), column=column, temperature_c=200),
                 profile=item['peaks'])
+
+
+def candidate_evidence(records, method, run, candidate_id):
+    """Attach the actual matched row. Chromatography never changes a spectral call."""
+    kind = 'IR' if method == 'TG-FTIR' else 'MS'
+    matches = [r for r in lookup(records, 'id', candidate_id) if r['kind'] == kind]
+    if len(matches) != 1:
+        raise ValueError('candidate needs exactly one reference for this modality')
+    evidence = dict(reference=matches[0], retention=dict(status='not_applicable'))
+    if method != 'Py-GC/MS':
+        return evidence
+    gc = run.get('chromatography', {})
+    conditions = (gc.get('column'), gc.get('temperature_c'), gc.get('index_type'))
+    options = [r for r in retention(records, candidate_id, *conditions)
+               if r['reference']['kind'] == 'MS']
+    if not options:
+        evidence['retention'] = dict(status='no_record')
+    else:
+        row, = options
+        if not conditions[0] or conditions[1] is None or not conditions[2]:
+            status = 'missing_conditions'
+        else:
+            status = 'conditions_match' if row['conditions_match'] else 'conditions_differ'
+        evidence['retention'] = dict(status=status, reference_index=row['ri'])
+    return evidence

@@ -9,7 +9,7 @@ import tempfile
 from integrations.acquisition import digest, load_records, local
 from integrations.qualitative import analyze_run, LIMITS
 from integrations.paper_methods import METHODS
-from integrations.catalog import read_catalog
+from integrations.catalog import candidate_evidence, read_catalog
 from orchestrator.control import fingerprint, snapshot_id, validate_answer_coverage
 
 
@@ -33,10 +33,10 @@ def read_case(case, catalog=None):
         identity = (r['name'], r.get('formula'))
         if identities.setdefault(r['id'], identity) != identity:
             raise ValueError('conflicting identities across methods')
-        if r.get('inchikey'):
-            ik = r['inchikey']
-            if keys.setdefault(r['id'], ik) != ik:
-                raise ValueError('conflicting InChIKeys for the same ID')
+        for field in ('inchikey','inchi','cid'):
+            value = r.get(field)
+            if value is not None and keys.setdefault((r['id'],field), str(value)) != str(value):
+                raise ValueError('conflicting structure identifier: '+field)
         index.add(key)
     artifacts = [dict(artifact_id='manifest', content_sha256=digest(case)),
                  dict(artifact_id='references', content_sha256=fingerprint(records))]
@@ -65,6 +65,7 @@ def analyze(case, catalog=None):
     scope = cfg['scope']
     origin = 'synthetic' if scope=='synthetic' else 'measured'
     runs, coverage, hits = {}, [], {}
+    evidence = {}
     for entry in cfg['runs']:
         rid = entry['id']
         result = analyze_run(paths[rid], entry, records, origin, cfg.get('elements', []))
@@ -75,7 +76,11 @@ def analyze(case, catalog=None):
                 continue
             supported.append(event)
             for item in event['candidates']:
-                hits.setdefault(item['id'], []).append(dict(run=rid, method=result['method'],
+                cid = item['id']
+                by_id = evidence.setdefault(rid, {})
+                if cid not in by_id:
+                    by_id[cid] = candidate_evidence(records, result['method'], entry, cid)
+                hits.setdefault(cid, []).append(dict(run=rid, method=result['method'],
                     acquisition=entry['acquisition'], scan=event['scan'], position=event['position'],
                     name=item['name'], channels=item['channels'], cosine=item['cosine']))
         coverage.append(dict(subquestion_id=rid, status='partial' if supported else 'unresolved',
@@ -88,7 +93,7 @@ def analyze(case, catalog=None):
                 retrieval='catalog' if catalog is not None else 'inline',
                 method_catalog=METHODS, limits=LIMITS, runs=runs, coverage=coverage,
                 references=[{k:v for k,v in r.items() if k!='profile'} for r in records],
-                candidate_index=hits, scientific_review='not_performed', accuracy=None)
+                evidence=evidence, candidate_index=hits, scientific_review='not_performed', accuracy=None)
 
 
 MESSAGES = {
@@ -107,6 +112,29 @@ MESSAGES = {
 
 def reasons(flags):
     return '、'.join(MESSAGES.get(x, x) for x in flags)
+
+
+def evidence_table(report):
+    if not report['evidence']:
+        return []
+    lines = ['', '## 从候选追溯到参考谱', '',
+             '| 记录 | 候选 ID | 参考谱 | 分子式 | PubChem CID | 结构核对 | 保留指数条件 |',
+             '|---|---|---|---|---|---|---|']
+    statuses = {'not_applicable':'不适用', 'no_record':'无记录',
+                'missing_conditions':'缺少工况', 'conditions_match':'条件一致',
+                'conditions_differ':'条件不符'}
+    for rid, entries in report['evidence'].items():
+        for cid, evidence in entries.items():
+            row = evidence['reference']
+            ri = evidence['retention']
+            label = statuses[ri['status']]
+            if ri['status'] == 'conditions_match':
+                label += f"（库值 {ri['reference_index']['index']:g}）"
+            check = {'matched':'分子式和 InChI 一致', 'missing':'未返回记录',
+                     'unavailable':'未连接'}.get(row.get('pubchem_status'), '未核对')
+            lines.append(f"| {rid} | {cid} | {row.get('record_id',cid)} | "
+                         f"{row.get('formula') or '—'} | {row.get('cid') or '—'} | {check} | {label} |")
+    return lines + ['', '保留指数仅列出可比的参考库值。未用保留时间推算样品指数，也未据此确认结构。']
 
 
 def render(report):
@@ -153,6 +181,7 @@ def render(report):
                 base, other = '—', '—'
             lines.append(f"| {e['position']:.4g} | {signals} | {label} | {base} | {other} | {value} | "
                          + reasons(e['flags']) + ' |')
+    lines.extend(evidence_table(report))
     if used:
         lines += ['', '## 采用的论文方法', '']
     for key in sorted(used):

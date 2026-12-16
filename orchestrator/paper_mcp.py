@@ -7,7 +7,7 @@ import tempfile
 import numpy as np
 from mcp.server.fastmcp import FastMCP
 from integrations.qualitative import prepare, LIMITS, screen
-from integrations.catalog import lookup, retention, metadata
+from integrations.catalog import candidate_evidence, lookup, retention, metadata
 from integrations.paper_methods import METHODS, rank, resolve
 from orchestrator.analyze import analyze, read_case, render
 from orchestrator.control import snapshot_id
@@ -21,11 +21,14 @@ def server(case, catalog=None):
     origin = 'synthetic' if scope == 'synthetic' else 'measured'
     runs = {run['id']:run for run in cfg['runs']}
 
+    def check_snapshot():
+        if read_case(case, catalog)[3] != artifacts:
+            raise ValueError('inputs changed, rebind the case')
+
     def acquire(run_id, methods):
         if run_id not in runs:
             raise ValueError('unknown run')
-        if read_case(case, catalog)[3] != artifacts:
-            raise ValueError('inputs changed, rebind the case')
+        check_snapshot()
         mode, t, grid, x, refs, s, _ = prepare(paths[run_id], runs[run_id], records, origin)
         if mode not in methods:
             raise ValueError('method incompatible with acquisition')
@@ -43,6 +46,7 @@ def server(case, catalog=None):
     @tools.tool()
     def lookup_compounds(field: str, value: str) -> dict[str, Any]:
         """Exact id/name/formula/inchikey/cid/record_id/smiles lookup. Return all isomers."""
+        check_snapshot()
         return dict(scope=scope, snapshot=snapshot, records=lookup(records,field,value),
                     interpretation='reference_metadata_only')
 
@@ -50,6 +54,7 @@ def server(case, catalog=None):
     def get_retention_index(candidate_id: str, column: str | None = None,
                             temp_c: float | None = None, index_type: str | None = None) -> dict[str, Any]:
         """Look up reported indices. Never infer them from raw retention times."""
+        check_snapshot()
         return dict(scope=scope, snapshot=snapshot,
                     records=retention(records,candidate_id,column,temp_c,index_type),
                     interpretation='reference_metadata_only')
@@ -66,7 +71,10 @@ def server(case, catalog=None):
                        runs[run_id],cfg.get('elements',[]))
         relevant = {x['id'] for x in event['matches'] + event['candidates']}
         relevant.update(h['id'] for h in event.get('paper_search',{}).get('hits',[]))
+        linked = {c['id']:candidate_evidence(records, mode, runs[run_id], c['id'])
+                  for c in event['candidates'] if event['status']=='candidate'}
         return dict(scope=scope,snapshot=snapshot,method=mode,run_id=run_id,scan=scan,
+                    candidate_evidence=linked,
                     compatible_count=len(ids), evidence=event,
                     references=[metadata(index[i]) for i in sorted(relevant)])
 
@@ -105,7 +113,10 @@ def server(case, catalog=None):
         if report['snapshot'] != snapshot:
             raise ValueError('inputs changed, rebind the case')
         return dict(scope=scope, snapshot=snapshot, report=render(report),
-                    candidate_index=report['candidate_index'],
+                    candidate_index=report['candidate_index'], evidence=report['evidence'],
+                    fits={k:{field:r['series_fit'][field] for field in
+                             ('backend','candidate_ids','relative_residual')}
+                          for k,r in report['runs'].items() if r['series_fit']},
                     scans={k:[e['scan'] for e in r['events']] for k,r in report['runs'].items()},
                     review=report['scientific_review'])
 

@@ -70,25 +70,46 @@ class PaperMethods(unittest.TestCase):
                 report = await run('screen_case')
                 self.assertEqual(set(report['candidate_index']),{'A','B'})
                 self.assertIn('未归属',report['report'])
-                info = await run('lookup_compounds',field='id',value='A')
-                self.assertEqual({r['kind'] for r in info['records']},{'MS','IR'})
-                self.assertFalse((await run('get_retention_index',candidate_id='A'))['records'])
-                for rid in ('gc','ftir','tgms'):
-                    scans = report['scans'][rid]
-                    found = await run('search_references',run_id=rid,scan=scans[0])
-                    self.assertEqual(found['compatible_count'],3)
-                    self.assertEqual(found['evidence']['candidates'][0]['id'],'A')
-                    self.assertTrue(any(r['id']=='A' for r in found['references']))
-                    missing = await run('search_references',run_id=rid,scan=scans[-1])
-                    self.assertEqual(missing['evidence']['status'],'unresolved')
-                for method, rid in [('ei_weighted','gc'),('ftir_correlation','ftir')]:
-                    result = await run(method, run_id=rid, scan=report['scans'][rid][0])
-                    self.assertEqual(result['snapshot'],report['snapshot'])
-                    self.assertEqual(result['hits'][0]['id'],'A')
-                for rid in ('tgms','ftir'):
-                    fit = await run('tg_nnls',run_id=rid,candidate_ids=['A','B'])
-                    self.assertEqual(fit['peak_c'],{'A':235,'B':310})
-                    self.assertGreater(fit['relative_residual'],.25)
+                # Follow returned scan -> candidate -> structure -> RI or mixture, without fixture IDs.
+                for rid, scans in report['scans'].items():
+                    selected = set()
+                    for scan in scans:
+                        result = await run('search_references',run_id=rid,scan=scan)
+                        self.assertEqual(result['snapshot'],report['snapshot'])
+                        self.assertEqual(result['compatible_count'],3)
+                        event = result['evidence']
+                        if event['status']=='unresolved':
+                            self.assertFalse(result['candidate_evidence'])
+                            continue
+                        if 'paper_search' in event:
+                            scored = await run(event['paper_search']['method'],run_id=rid,scan=scan)
+                            self.assertEqual(scored['hits'],event['paper_search']['hits'])
+                        for candidate in event['candidates']:
+                            cid = candidate['id']
+                            selected.add(cid)
+                            evidence = result['candidate_evidence'][cid]
+                            self.assertEqual(evidence,report['evidence'][rid][cid])
+                            info = await run('lookup_compounds',field='id',value=cid)
+                            self.assertIn(evidence['reference'],info['records'])
+                            self.assertEqual(info['snapshot'],report['snapshot'])
+                            if result['method']=='Py-GC/MS':
+                                ri = await run('get_retention_index',candidate_id=cid,
+                                               column='simulation',temp_c=120,index_type='demo')
+                                if ri['records']:
+                                    self.assertTrue(ri['records'][0]['conditions_match'])
+                                    self.assertEqual(ri['records'][0]['ri'],evidence['retention']['reference_index'])
+                                else:
+                                    self.assertEqual(evidence['retention']['status'],'no_record')
+                    self.assertEqual(selected,set(report['evidence'][rid]))
+                    self.assertEqual(event['status'],'unresolved')
+                    if rid in report['fits']:
+                        fit = await run('tg_nnls',run_id=rid,candidate_ids=sorted(selected))
+                        self.assertEqual(set(report['fits'][rid]['candidate_ids']),selected)
+                        self.assertEqual(fit['snapshot'],report['snapshot'])
+                        self.assertAlmostEqual(fit['relative_residual'],report['fits'][rid]['relative_residual'])
+                        self.assertEqual(fit['peak_c'],{'A':235,'B':310})
+                        self.assertGreater(fit['relative_residual'],.25)
+                self.assertEqual(set(report['fits']),{'tgms','ftir'})
                 for rid, scan in [('tgms',27),('gc',-1),('unknown',0)]:
                     response = await client.call_tool('ei_weighted',dict(run_id=rid, scan=scan))
                     self.assertTrue(response.isError)

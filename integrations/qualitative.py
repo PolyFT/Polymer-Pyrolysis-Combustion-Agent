@@ -209,6 +209,7 @@ def analyze_run(path, run, library, origin, elements):
         if idx and len(idx) <= LIMITS['max_active'] and np.linalg.matrix_rank(s[idx]) == len(idx):
             ids = [refs[j]['id'] for j in idx]
             series_fit = resolve(x, s[idx], ids)
+            series_fit['candidate_ids'] = ids
             profiles = series_fit.pop('profiles')
             if series_fit['relative_residual'] > LIMITS['max_residual']:
                 flags.append('unexplained_series_signal')

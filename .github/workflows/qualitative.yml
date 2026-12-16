@@ -38,7 +38,7 @@ jobs:
           import unittest
           suite = unittest.defaultTestLoader.discover('tests')
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 50:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 53:
               raise SystemExit('Incomplete regression suite')
           PY
       - name: Process three simulated acquisitions and replay the exported case
@@ -60,8 +60,13 @@ jobs:
           assert data['runs']['ftir']['events'][0]['paper_search']['method'] == 'ftir_correlation'
           for rid in ('ftir','tgms'):
               assert data['runs'][rid]['series_fit']['backend'].startswith('pymcr.regressors.NNLS/')
-          for run in data['runs'].values():
+          assert data['evidence']['gc']['A']['retention']['status']=='conditions_match'
+          assert data['evidence']['gc']['B']['retention']['status']=='no_record'
+          for rid, run in data['runs'].items():
               known = {c['id'] for e in run['events'] if e['status']=='candidate' for c in e['candidates']}
+              assert known == set(data['evidence'][rid])
+              if run['series_fit']:
+                  assert known == set(run['series_fit']['candidate_ids'])
               assert known == {'A', 'B'} and run['events'][-1]['status']=='unresolved'
           PY
           echo 'MCP stdio · 7 tools · 3 synthetic acquisition types · replay identical' >> "$GITHUB_STEP_SUMMARY"

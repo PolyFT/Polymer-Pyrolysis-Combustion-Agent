@@ -54,12 +54,16 @@ def catalog_demo(directory):
     refs = cfg.pop('references')
     for r in refs:
         r.update(record_id=r['kind']+'-'+r['id'])
+        if r['id']=='A' and r['kind']=='MS':
+            r['ri'] = dict(column='simulation',temperature_c=120,type='demo',index=500)
+    cfg['runs'][0]['chromatography'] = dict(column='simulation',temperature_c=120,index_type='demo')
     for template in (refs[0],refs[2]):
         a = np.array([p[0] for p in template['profile']])
         if template['kind']=='MS':
             y = np.array([.0,1,0,0,0,0,0,.8])
         else:
             y = np.exp(-.5*((a-1130)/7)**2)+np.exp(-.5*((a-1290)/7)**2)
+        template = {k:v for k,v in template.items() if k!='ri'}
         refs.append(dict(template,id='D', name='干扰候选 D', record_id=template['kind']+'-D',
                          profile=list(zip(a.tolist(), y.tolist()))))
     catalog = directory/'catalog.json'

@@ -72,3 +72,32 @@ class CatalogTest(unittest.TestCase):
         with patch('cases.public_catalog.fetch',side_effect=TimeoutError):
             pubchem(rows)
         self.assertEqual(rows[0]['pubchem_status'],'unavailable')
+
+    def test_linked_reference_by_modality(self):
+        report = self.run_catalog()
+        for rid, rows in report['evidence'].items():
+            self.assertEqual(set(rows),{'A','B'})
+            for cid, evidence in rows.items():
+                kind = 'IR' if rid=='ftir' else 'MS'
+                self.assertEqual(evidence['reference']['record_id'],kind+'-'+cid)
+                if rid!='gc':
+                    self.assertEqual(evidence['retention']['status'],'not_applicable')
+        self.assertEqual(report['evidence']['gc']['A']['retention']['status'],'conditions_match')
+        self.assertEqual(report['evidence']['gc']['B']['retention']['status'],'no_record')
+
+    def test_incomparable_ri_never_promotes_or_discards(self):
+        before = self.run_catalog()
+        cfg = json.loads(self.case.read_text(encoding='utf8'))
+        for column, state in [('different','conditions_differ'),(None,'missing_conditions')]:
+            cfg['runs'][0]['chromatography']['column']=column
+            self.case.write_text(json.dumps(cfg),encoding='utf8')
+            after = self.run_catalog()
+            self.assertEqual(after['candidate_index'],before['candidate_index'])
+            self.assertEqual(after['evidence']['gc']['A']['retention']['status'],state)
+
+    def test_identity_must_agree_before_join(self):
+        for i, item in enumerate(self.data['records']):
+            if item['id']=='A':
+                item['cid']=i+1
+        with self.assertRaisesRegex(ValueError,'conflicting structure'):
+            self.run_catalog()

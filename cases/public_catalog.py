@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 import numpy as np
 
 from integrations.acquisition import project
-from integrations.catalog import empa_record, lookup, read_catalog, retention
+from integrations.catalog import candidate_evidence, empa_record, lookup, read_catalog, retention
 from integrations.qualitative import compatible, screen
 
 
@@ -85,21 +85,35 @@ def probe(rows):
     if len(refs)!=9:
         raise ValueError('incomplete collection')
     matched = 0
+    linked = []
     for r in rows:
         result = screen(project(r,grid),grid,refs,basis,'Py-GC/MS',run,[])
         if result['status']=='candidate' and result['candidates'][0]['id']==r['id']:
             matched += 1
+            cid = result['candidates'][0]['id']
+            evidence = candidate_evidence(rows, 'Py-GC/MS', run, cid)
+            identity = evidence['reference']
+            assert identity['record_id']==r['record_id']
+            assert evidence['retention']['status']=='missing_conditions'
+            assert evidence['retention']['reference_index']==r['ri']
+            linked.append(identity)
         assert len(lookup(rows,'cid',str(r['cid']))) == 1
         assert not retention(rows,r['id'])[0]['conditions_match']
     assert not compatible('Py-GC/MS',dict(run,energy_ev=20),rows,grid,'measured')[0]
     assert not lookup(rows,'formula','C9999H7777')
-    assert matched > 0
+    assert matched == len(rows) == len(linked)
     verified = sum(r.get('pubchem_status')=='matched' for r in rows)
     print('### 公开数据库接口检查\n')
     print(f'- MassBank 2026.11 原件哈希通过 {len(rows)}/9，库内回查命中 {matched}/9。')
     print(f'- PubChem 分子式与 InChI 核对成功 {verified}/9。其余记录不标为已核对。')
     print('- 20 eV 查询排除了全部 70 eV 记录。未提供色谱条件时保留指数只供查阅。')
     print('- 以上为参考库自身回查，未计算独立样品鉴定准确率。\n')
+    print('| 回查命中 | 分子式 | CID | PubChem 核对 | 保留指数 |')
+    print('|---|---|---|---|---|')
+    for row in linked:
+        print(f"| {row['name']} | {row['formula']} | {row['cid']} | "
+              f"{row.get('pubchem_status','offline')} | 缺少样品色谱条件，仅供查阅 |")
+    print()
     print('来源为 [MassBank Empa](https://github.com/MassBank/MassBank-data/tree/2026.11/Empa_Air_Pollution)（CC BY）。')
     for authors in sorted({a for r in rows for a in r['authors']}):
         print(authors)
