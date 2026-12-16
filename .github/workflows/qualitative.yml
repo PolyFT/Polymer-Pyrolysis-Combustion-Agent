@@ -30,13 +30,13 @@ jobs:
           python -m pip install numpy==2.3.5 scipy==1.17.0 mcp==1.29.0
           python -m pip install --no-deps "pyMCR @ git+https://github.com/usnistgov/pyMCR.git@ad49381573c27a1e3502589f62f1817c988dcb13"
           python -c 'import numpy, scipy, mcp, pymcr; print(numpy.__version__, scipy.__version__, pymcr.__version__)'
-      - name: Run tests including numerical integration
+      - name: Check MCP discovery, tool calls, invalid requests and numerical regressions
         run: |
           python - <<'PY'
           import unittest
           suite = unittest.defaultTestLoader.discover('tests')
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 39:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 44:
               raise SystemExit('Incomplete regression suite')
           PY
       - name: Process three simulated acquisitions and replay the exported case
@@ -52,8 +52,14 @@ jobs:
           data = json.loads(Path('local_data/demo/report.json').read_text())
           assert data['scope'] == 'synthetic' and data['accuracy'] is None
           assert set(data['runs']) == {'gc','ftir','tgms'}
+          assert data['runs']['gc']['events'][0]['paper_search']['method'] == 'ei_weighted'
+          assert data['runs']['ftir']['events'][0]['paper_search']['method'] == 'ftir_correlation'
+          for rid in ('ftir','tgms'):
+              assert data['runs'][rid]['series_fit']['backend'].startswith('pymcr.regressors.NNLS/')
           for run in data['runs'].values():
               known = {c['id'] for e in run['events'] if e['status']=='candidate' for c in e['candidates']}
               assert known == {'A', 'B'} and run['events'][-1]['status']=='unresolved'
           PY
+          echo 'MCP stdio · 4 tools · 3 synthetic acquisition types · replay identical' >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
           cat local_data/demo/report.md >> "$GITHUB_STEP_SUMMARY"

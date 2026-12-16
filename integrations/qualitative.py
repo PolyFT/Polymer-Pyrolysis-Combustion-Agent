@@ -7,6 +7,7 @@ from scipy.signal import find_peaks
 
 from integrations.acquisition import conditions, project, read_run
 from integrations.baseline import fit_reference
+from integrations.paper_methods import rank, resolve
 
 LIMITS = dict(prominence_fraction=.04, support_fraction=.08, max_residual=.25,
               min_gc_cosine=.90, gc_margin=.04, near_parallel=.985,
@@ -79,6 +80,9 @@ def screen(y, grid, refs, s, mode, run, elements):
     result = dict(status='unresolved', candidates=[], matches=[],
                   observed=[float(grid[i]) for i in obs], relative_residual=None,
                   residual_channels=[], flags=[])
+    if gc or ir:
+        method = 'ei_weighted' if gc else 'ftir_correlation'
+        result['paper_search'] = rank(method, grid, y, s, [r['id'] for r in refs])
     if not refs or not obs:
         result['flags'].append('no_compatible_reference' if not refs else 'no_features')
         return result
@@ -128,6 +132,14 @@ def screen(y, grid, refs, s, mode, run, elements):
         result['candidates'].append(dict(id=refs[i]['id'], name=refs[i]['name'],
             formula=refs[i].get('formula'), channels=[float(grid[p]) for p in matched],
             unaccounted_elements=missing, cosine=float(scores[i])))
+    # The same scan under a different metric is a sensitivity check, not a vote.
+    if (gc or ir) and len(result['candidates']) == 1:
+        hits = result['paper_search']['hits']
+        if not hits:
+            result['flags'].append('undefined_secondary_metric')
+        elif hits[0]['id'] != result['candidates'][0]['id'] or (
+                len(hits) > 1 and np.isclose(hits[0]['score'], hits[1]['score'])):
+            result['flags'].append('rank_conflict')
     if result['candidates'] and not result['flags']:
         result['status'] = 'candidate'
     if not result['candidates'] and not result['flags']:
@@ -136,7 +148,7 @@ def screen(y, grid, refs, s, mode, run, elements):
     return result
 
 
-def analyze_run(path, run, library, origin, elements):
+def prepare(path, run, library, origin):
     mode, t, grid, raw = read_run(path)
     if run.get('method', mode) != mode:
         raise ValueError('declared method conflicts with input')
@@ -151,6 +163,11 @@ def analyze_run(path, run, library, origin, elements):
     if not np.isfinite(floor) or floor <= 0:
         raise ValueError('specify a positive per-channel noise threshold')
     x[x < floor] = 0
+    return mode, t, grid, x, refs, s, excluded
+
+
+def analyze_run(path, run, library, origin, elements):
+    mode, t, grid, x, refs, s, excluded = prepare(path, run, library, origin)
     gc = mode == 'Py-GC/MS'
     trace = x.sum(axis=1) if gc else np.linalg.norm(x, axis=1)
     indices = set()
@@ -184,21 +201,21 @@ def analyze_run(path, run, library, origin, elements):
         events.append(event)
     if not events:
         flags.append('no_resolved_peak')
-    profiles = {}
+    profiles, series_fit = {}, None
     if not gc:
         # Fit all scans on the locally supported union; diagnostic signals only.
         chosen = {c['id'] for e in events if e['status']=='candidate' for c in e['candidates']}
         idx = [j for j,r in enumerate(refs) if r['id'] in chosen]
         if idx and len(idx) <= LIMITS['max_active'] and np.linalg.matrix_rank(s[idx]) == len(idx):
             ids = [refs[j]['id'] for j in idx]
-            fit = fit_reference(x, s[idx].T, ids)
-            profiles = {k: v.tolist() for k,v in zip(ids,fit['coefficients'].T)}
-            if fit['relative_residual'] > LIMITS['max_residual']:
+            series_fit = resolve(x, s[idx], ids)
+            profiles = series_fit.pop('profiles')
+            if series_fit['relative_residual'] > LIMITS['max_residual']:
                 flags.append('unexplained_series_signal')
         elif idx:
             flags.append('series_fit_not_identifiable')
     return dict(method=mode, axis='rt_min' if gc else 'temp_c', positions=t.tolist(),
-                trace=trace.tolist(), profiles=profiles, flags=flags, events=events,
+                trace=trace.tolist(), profiles=profiles, series_fit=series_fit, flags=flags, events=events,
                 channel_unit='cm-1' if mode=='TG-FTIR' else 'm/z', excluded=excluded,
                 compatible_count=len(refs), shape=list(x.shape),
                 counts=dict(Counter(e['status'] for e in events)))

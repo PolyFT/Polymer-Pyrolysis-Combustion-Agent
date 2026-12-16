@@ -8,19 +8,20 @@ import tempfile
 
 from integrations.acquisition import digest, load_records, local
 from integrations.qualitative import analyze_run, LIMITS
+from integrations.paper_methods import METHODS
 from orchestrator.control import fingerprint, snapshot_id, validate_answer_coverage
 
 
-def analyze(case):
+def read_case(case):
     root = case.resolve().parent
     cfg = json.loads(case.read_text(encoding='utf-8'))
     scope = cfg['scope']
     if scope not in ('synthetic', 'authorized_public'):
         raise ValueError('only synthetic or authorized_public cases')
-    origin = 'synthetic' if scope=='synthetic' else 'measured'
     records = load_records(root, cfg.get('references', []))
     identities = {}
     index = set()
+    keys = {}
     for r in records:
         key = (r['kind'], r['id'])
         if r['kind'] not in ('IR', 'MS') or key in index or not r['id'] or not r['name']:
@@ -28,13 +29,17 @@ def analyze(case):
         identity = (r['name'], r.get('formula'))
         if identities.setdefault(r['id'], identity) != identity:
             raise ValueError('conflicting identities across methods')
+        if r.get('inchikey'):
+            ik = r['inchikey']
+            if keys.setdefault(r['id'], ik) != ik:
+                raise ValueError('conflicting InChIKeys for the same ID')
         index.add(key)
     artifacts = [dict(artifact_id='manifest', content_sha256=digest(case)),
                  dict(artifact_id='references', content_sha256=fingerprint(records))]
-    runs, coverage, hits = {}, [], {}
+    paths = {}
     for entry in cfg['runs']:
         rid = entry['id']
-        if not isinstance(rid, str) or not rid or rid in runs:
+        if not isinstance(rid, str) or not rid or rid in paths:
             raise ValueError('unique run ID required')
         if not all(entry.get(k) for k in ('source','license','acquisition')):
             raise ValueError('source, license and acquisition required')
@@ -43,7 +48,20 @@ def analyze(case):
         if any(a['content_sha256']==sha for a in artifacts) or any(r.get('sha256')==sha for r in records):
             raise ValueError('repeated input or self-reference')
         artifacts.append(dict(artifact_id='scan/'+rid,content_sha256=sha))
-        result = analyze_run(path, entry, records, origin, cfg.get('elements', []))
+        paths[rid] = path
+    if not paths:
+        raise ValueError('at least one run required')
+    return cfg, paths, records, artifacts
+
+
+def analyze(case):
+    cfg, paths, records, artifacts = read_case(case)
+    scope = cfg['scope']
+    origin = 'synthetic' if scope=='synthetic' else 'measured'
+    runs, coverage, hits = {}, [], {}
+    for entry in cfg['runs']:
+        rid = entry['id']
+        result = analyze_run(paths[rid], entry, records, origin, cfg.get('elements', []))
         runs[rid] = dict(metadata=entry, **result)
         supported = []
         for event in result['events']:
@@ -52,7 +70,8 @@ def analyze(case):
             supported.append(event)
             for item in event['candidates']:
                 hits.setdefault(item['id'], []).append(dict(run=rid, method=result['method'],
-                    acquisition=entry['acquisition'], scan=event['scan'], position=event['position']))
+                    acquisition=entry['acquisition'], scan=event['scan'], position=event['position'],
+                    name=item['name'], channels=item['channels'], cosine=item['cosine']))
         coverage.append(dict(subquestion_id=rid, status='partial' if supported else 'unresolved',
                             limitations=['screening_only', *result['flags']],
                             evidence_ids=['scan/'+rid]))
@@ -60,12 +79,14 @@ def analyze(case):
     return dict(scope=scope, request_id=cfg['request_id'], question=cfg['question'],
                 sample=cfg['sample'], elements=cfg.get('elements', []),
                 snapshot=snapshot_id(cfg['request_id'], artifacts), artifacts=artifacts,
-                limits=LIMITS, runs=runs, coverage=coverage,
+                method_catalog=METHODS, limits=LIMITS, runs=runs, coverage=coverage,
                 references=[{k:v for k,v in r.items() if k!='profile'} for r in records],
                 candidate_index=hits, scientific_review='not_performed', accuracy=None)
 
 
 MESSAGES = {
+    'rank_conflict': '谱图排序有分歧或出现并列，保留备选',
+    'undefined_secondary_metric': '复核指标无有效值',
     'no_resolved_peak': '未检出可解析峰', 'signal_at_boundary': '记录边界存在信号',
     'no_compatible_reference': '无相容参考谱', 'no_features': '有效特征不足',
     'no_overlap': '与库谱无明显重叠', 'low_similarity_or_coelution': '相似度低或共洗脱',
@@ -85,28 +106,52 @@ def render(report):
     kind = '模拟数据' if report['scope']=='synthetic' else '公开数据'
     lines = [f"# 逸出气体定性筛查（{kind}）", '', report['question'], '',
              '仅报告候选。相似度不代表概率，拟合系数不代表浓度。尚未经独立科学复核。', '',
-             '## 各方法检出的共同候选', '']
-    common = []
+             '## 候选物质与依据', '']
     for cid, hits in report['candidate_index'].items():
         modes = sorted({h['method'] for h in hits})
-        if len(modes) >= 2:
-            common.append(f"- {cid} 见于 " + '、'.join(modes))
-    lines.extend(common or ['无共同候选。'])
-    lines += ['', '按同一标识汇总，未合并不同工况的分数或校正释放时间。']
+        lines.append(f"- {hits[0]['name']}（{cid}）见于 " + '、'.join(modes))
+    if not report['candidate_index']:
+        lines.append('现有证据不足以给出候选。')
+    lines += ['', '同一谱图的多种算法共享观测依据。不同工况分别保留，不进行投票或分数平均。']
+    used = set()
     for rid, run in report['runs'].items():
         lines += ['', f"## {rid} · {run['method']}", '',
                   f"可用参考谱 {run['compatible_count']} 条，排除 {len(run['excluded'])} 条。",
-                  reasons(run['flags']), '',
-                  f"| {'保留时间（min）' if run['axis']=='rt_min' else '温度（℃）'} | 强信号（{run['channel_unit']}） | 筛查结果 | 相对残差 | 待核查事项 |",
-                  '|---:|---|---|---:|---|']
+                  reasons(run['flags'])]
+        if run['series_fit']:
+            fit = run['series_fit']
+            if fit['backend'].startswith('pymcr.'):
+                used.add('tg_nnls')
+            lines += [f"全温程拟合采用 {fit['backend']}，相对残差 {fit['relative_residual']:.3g}。"]
+        if run['method'] == 'TG-MS':
+            lines.append('各离子流联合拟合。单谱检索分数仅供参考。')
+        lines += ['',
+                  f"| {'保留时间（min）' if run['axis']=='rt_min' else '温度（℃）'} | 强信号（{run['channel_unit']}） | 筛查结果 | 余弦首选 | 论文方法前两项 | 相对残差 | 待核查事项 |",
+                  '|---:|---|---|---|---|---:|---|']
         for e in run['events']:
             signals = ', '.join(f'{v:g}' for v in e['observed'][:6])
             label = '未归属' if e['status']=='unresolved' else '、'.join(
                 c['name'] for c in e['candidates'])
             resid = e['relative_residual']
             value = '—' if resid is None else f'{resid:.3g}'
-            lines.append(f"| {e['position']:.4g} | {signals} | {label} | {value} | "
+            base = '、'.join(f"{m['id']} {m['cosine']:.3f}" for m in e['matches'][:1]) or '—'
+            other = '—'
+            if 'paper_search' in e:
+                search = e['paper_search']
+                used.add(search['method'])
+                other = '、'.join(f"{m['id']} {m['score']:.3f}" for m in search['hits'][:2]) or '—'
+            if 'no_overlap' in e['flags']:
+                base, other = '—', '—'
+            lines.append(f"| {e['position']:.4g} | {signals} | {label} | {base} | {other} | {value} | "
                          + reasons(e['flags']) + ' |')
+    if used:
+        lines += ['', '## 采用的论文方法', '']
+    for key in sorted(used):
+        doi = report['method_catalog'][key]['doi']
+        desc = {'ei_weighted':'EI 加权归一化点积平方（公式实现）',
+                'ftir_correlation':'红外 Pearson 相关系数（公式实现，混合谱仅供对照）',
+                'tg_nnls':'pyMCR 非负最小二乘回归（原代码，参考谱固定）'}[key]
+        lines.append(f'- [{desc}](https://doi.org/{doi.replace("(", "%28").replace(")", "%29")})')
     return '\n'.join(lines)+'\n'
 
 
