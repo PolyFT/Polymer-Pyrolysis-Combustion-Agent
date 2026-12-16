@@ -4274,5 +4274,49 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_operando_ir_and_tic_admission_review_2026_12_16": {
+    "date_utc": "2026-12-16",
+    "main_before_review": "5a8ef429f6e1460629fd88fc34b29a5412f2cd48",
+    "scope": "Public civilian spectroscopy data admission, metadata only.",
+    "sources": [
+      {
+        "doi": "10.5281/zenodo.20812847",
+        "url": "https://zenodo.org/records/20812847",
+        "release_date": "2026-06-23",
+        "license": "CC BY 4.0 as declared on release",
+        "file": "dataset_scripts_isobutanon_dehydration_batch.zip",
+        "listed_size": "33.9 MB",
+        "publisher_md5": "4a1a7305cd24b7252bad71af8376b47b",
+        "paper": "https://doi.org/10.1016/j.jcat.2026.117024",
+        "preprint": "https://doi.org/10.26434/chemrxiv.15005433/v1",
+        "evidence": "Publisher describes raw operando FTIR, in situ references, adsorbed-species MCR-ALS script and concentration profiles. Research project abstract reports alternating gas-phase and surface acquisitions. Separate these modalities; concentration profiles may be derived from the same spectra. No independent label or acquisition mapping admitted.",
+        "decision": "Candidate measured reference/intake source only. Inspect archive inventory, gas versus surface record mapping, signal type, resolution and independent label provenance; no reaction optimization or independent gas recognition score."
+      },
+      {
+        "doi": "10.6084/m9.figshare.28635920",
+        "url": "https://figshare.com/articles/dataset/GC-MS_Screening_Data_for_Instrument_Optimization/28635920",
+        "release_date": "2025-04-21",
+        "license": "GPL 3.0+ listed by repository; file-specific reuse not verified",
+        "listed_size": "7.35 MB",
+        "evidence": "Release describes eleven standards, 32 method observations, 70 eV full-scan acquisition, but exported CSVs are TIC_Method_#.csv, retention times and experimental design. TIC is not an m/z-resolved spectrum.",
+        "decision": "Exclude from molecular EI spectral identification benchmark on current released-file description. No new instrument optimization work."
+      }
+    ],
+    "prior_source_check": "Mendeley 10.17632/m7d9bmgjbj.1 already present in state; publisher again explicitly distinguishes simulated spectra and reconstructed mixtures; do not count as new or independent experimental test. Dryad standard candidate remains pending; no new file bytes.",
+    "ci": {
+      "run_id": 49768635364,
+      "head_sha": "50a538a290216a671bf7d00a5f3c258afc7ff6ab",
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "expired": 0,
+      "artifact_contents": "Previously verified; not downloaded again. No newer run returned."
+    },
+    "access": "Local DNS lookup failed temporarily for datadryad.org, api.datacite.org, data.mendeley.com and zenodo.org. No archive bytes, checksum recomputation or external code execution.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
