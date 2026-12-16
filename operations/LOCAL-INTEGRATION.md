@@ -85,3 +85,9 @@ The separately recorded public-data audit in [STATE.json](STATE.json) (`latest_f
 - **Excluded mixed-gas archive.** The [Optica release](https://doi.org/10.6084/m9.figshare.30597290.v1) has 73 byte-identical spectra under two different mixture labels; the remaining mixture's directory and label also disagree. Withhold all three mixed groups; do not repair labels by inference.
 
 See [the pinned intake receipt in STATE.json](STATE.json) under `latest_public_gas_label_intake_2026_12_14` for hashes, times and held items. Only public provenance metadata was committed; no spectra, raw archives, model output or user experimental material were added. No gas recognition, pyrolysis or ablation result was scored.
+
+### 2026-12-16 · Dryad TD-GC/MS 实测标准混合物候选
+
+[数据集](https://doi.org/10.5061/dryad.jh9w0vtkr)（2025-02-17）与[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11799395/)第2.3节相互对应：公开清单包括 69.91 MB 的原始 NetCDF ZIP 与 9.37 KB 元数据 CSV，标准混合物和多类空白有独立采集条目，标准在分析批次前后重复测量；[补充表 S2](https://pmc.ncbi.nlm.nih.gov/articles/instance/11799395/bin/EMI-27-e70049-s001.xlsx)用于核对真实加入的标准成分。Dryad 平台条款为 CC0；单独核验原数据与补充表许可。论文所述 443 个 VOC 峰中只有 48 个经真实标准确证，其余 167 个暂定结构、228 个暂定类别不作独立真值。
+
+仅将标准混合物及独立空白作为下一批候选。待实际取得文件，核对采集 ID、样品日期、标准组别、表 S2、原始 CDF SHA-256、明确 EI 能量及扫描范围；参考谱与查询谱按独立采集/来源分组，禁止把同一文件的不同帧拆为训练测试。作者未在第2.3节明确报告 EI 能量，不能默认 70 eV。数据属于 TD-GC/MS，不代表高分子热解或 TG-FTIR 的实测验证。此次公共下载未返回 CSV/XLSX 字节，容器 DNS 临时失败；未下载原始谱、未评分、未执行外部代码。详见 STATE.json 的 `latest_dryad_td_gcms_standard_admission_review_2026_12_16`。
