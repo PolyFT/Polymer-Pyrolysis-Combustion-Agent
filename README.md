@@ -2,7 +2,7 @@
 
 输入一份或多份 Py-GC/MS、TG-FTIR、TG-MS 数据，输出候选物质、支持信号、备选解释和未归属原因。单份数据可独立解析。
 
-**[查看 GitHub Actions 验证](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49757638301)** · [阅读模拟报告](cases/qualitative-demo.md) · [查看运行架构与接口](architecture/QUALITATIVE-RUNTIME.md)
+**[查看 GitHub Actions 验证](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49762214237)** · [阅读模拟报告](cases/qualitative-demo.md) · [查看运行架构与接口](architecture/QUALITATIVE-RUNTIME.md)
 
 ## 第一版的工作方式
 
@@ -14,11 +14,15 @@
 | TG-FTIR | 气相红外吸收带、Pearson 相关、固定参考谱拟合 | 单组分比较排序，混合谱检查各组分特征和残差 |
 | TG-MS | 多离子流联合拟合 | 检查共享通道、近共线参考谱和未解释信号 |
 
-每项方法都有明确的适用条件和独立接口。一个 MCP 服务提供 `ei_weighted`、`ftir_correlation`、`tg_nnls` 以及完整流程 `screen_case`。命令行和 MCP 使用相同的计算函数。当前可执行的是规则调度和结构化证据核对，大模型自主推理和独立科学复核尚未部署。
+主控按任务绑定一份可复用的参考库，样品文件可以完全不含候选名单。`search_references` 检索相容的 EI 或气相红外谱，`lookup_compounds` 查结构与来源，`get_retention_index` 查保留指数与实验条件。三个方法工具 `ei_weighted`、`ftir_correlation`、`tg_nnls` 和完整流程 `screen_case` 继续共用同一组计算函数。
+
+[数据库接口与限制](architecture/QUALITATIVE-RUNTIME.md#catalog) · [MassBank 固定样本清单](cases/empa-2026.11.json) · [PubChem 核对程序](cases/public_catalog.py)
+
+当前可执行的是规则调度和结构化证据核对，大模型自主推理和独立科学复核尚未部署。
 
 ## 在 GitHub Actions 中看结果
 
-打开最近一次成功运行的 Summary。专用工作流在同一作业内生成模拟输入、调用 MCP、复算结果并核对三个文件。报告显示在运行摘要里，不上传构建产物，不保存依赖缓存。测试使用临时进程，任务结束时关闭。运行日志和摘要对仓库读者可见，不得写入未公开实验数据。
+打开最近一次成功运行的 Summary。专用工作流在同一作业内生成模拟输入、调用七个 MCP 工具、核对三个输出文件，并单独检查九条公开 EI 记录。报告显示在运行摘要里，不上传构建产物，不保存依赖缓存。测试使用临时进程，任务结束时关闭。运行日志和摘要对仓库读者可见，不得写入未公开实验数据。
 
 本分支只在相关代码改动时运行定性筛查，不增加定时任务。原有资源维护工作流单独保留。以下历史资料介绍更广的科研规划及工具清单，不代表当前版本已经提供这些能力。
 

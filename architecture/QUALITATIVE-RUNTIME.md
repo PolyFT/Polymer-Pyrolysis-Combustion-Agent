@@ -41,9 +41,38 @@ flowchart TD
 
 **读数原则。** 同一测量的两种算法共享数据来源。余弦和加权检索首选冲突时，程序保留两份排序并标记未归属。多组分红外谱整体相关性可能偏向主组分，因此多组分拟合不要求每个组分都排在第一。TG-MS 不套用孤立 GC 峰的单谱鉴定。只有同一候选标识经过身份核对才汇总展示，各方法的原始分数、时间和温度分别保留。未做跨仪器滞后校正或置信度标定。
 
+<a id="catalog"></a>
+
+## 参考库与实验数据分开管理
+
+样品文件只需要提供测试数据、采集条件和来源。运行时由主控绑定一个版本固定的参考库，样品无需附带候选物质名称。参考库按来源保存版本、原记录标识、许可和采集信息。库文件与样品文件分别计算哈希。换库后必须重新生成查询结果。
+
+| 工具 | 输入 | 可回答的问题 |
+|---|---|---|
+| `search_references` | run_id 与从 0 开始的 scan | 当前扫描有哪些相容谱，哪些支持候选，哪些信号未归属？ |
+| `lookup_compounds` | field 和 value | 在当前快照中，通过名称、分子式、SMILES、InChIKey、CID、记录号或候选 ID 精确检索。分子式相同的多个候选全部保留，SMILES 按字符串匹配。 |
+| `get_retention_index` | candidate_id，可选 column、temp_c、index_type | 从已有谱库元数据读取保留指数。仅在三项明确且完全相同时标记条件匹配。未把保留时间换算为指数，未用其自动确认结构。 |
+
+### 公开数据的获取与限制
+
+[公开参考库导入器](../cases/public_catalog.py) 按[固定清单](../cases/empa-2026.11.json)下载 [MassBank 2026.11 Empa](https://github.com/MassBank/MassBank-data/tree/2026.11/Empa_Air_Pollution) 的九条 CC BY 记录，校验 SHA-256、记录号、EI MS1、能量、峰数和采集条件。作者信息随每条记录保留。谱图只在作业临时目录中处理。只向 [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) 发送这九个公开 CID，核对分子式和标准 InChI。接口未响应时保留“未核对”状态，若结构冲突则中止生成参考库。按 CID 核对结构没有提供新的实测谱证据。
+
+**适用范围。** 同一条公开谱作为查询谱和库谱的回查只能验证程序。它不能评估新样品的鉴定准确率。公开实测库和模拟库须分开，尚未接入完整的实测气相红外谱库。TG 仍适用于小候选集合，超过 24 个重叠参考谱保留未归属。各模态内候选 ID 唯一，跨模态同一 ID 的结构身份需预先核对。当前每次使用一个完整快照，不支持在不同站点无限制地实时搜索。
+
+### 复用参考库
+
+参考库为 JSON 文件，schema 取 `ppca.references.1`，scope 与样品一致，release 标记版本，records 保存参考谱。使用 `--catalog` 时拒绝同时提供非空的样品内 references。旧的样品内清单仍可单独使用。
+
+```bash
+python -m cases.public_catalog --out local_data/empa/catalog.json
+python -m orchestrator.analyze --case local_data/public/case.json --catalog local_data/empa/catalog.json --out local_data/results
+```
+
+第二条命令用于另行准备的授权公开样品，示例路径不随仓库提供。默认 Actions 运行不需要用户数据。
+
 ## 三、GitHub Actions 功能验证
 
-[工作流](../.github/workflows/qualitative.yml) 在临时 Linux 运行器中安装锁定的依赖，启动 MCP 服务并通过标准输入输出调用四个工具。服务只读启动时指定的样品，客户端无法传入任意文件路径。接着执行三条完整流程，把模拟输入重新读入，逐字节核对报告、数据表和 JSON。结果写入 Summary，不占用上传产物或依赖缓存配额。
+[工作流](../.github/workflows/qualitative.yml) 在临时 Linux 运行器中安装锁定的依赖，启动 MCP 服务并通过标准输入输出调用七个工具。服务只读启动时指定的样品，客户端无法传入任意文件路径。接着执行三条完整流程，把模拟输入重新读入，逐字节核对报告、数据表和 JSON。结果写入 Summary，不占用上传产物或依赖缓存配额。
 
 当前 [模拟报告](../cases/qualitative-demo.md) 使用 A、B 和一个库外信号。已知组分和参考谱来自同一模拟器。它适合检查代码、数据传递与拒识逻辑，无法用来估算真实样品准确率。运行器结束后服务关闭。开发分支的自动触发依赖代码变更，网页手动启动通常需要工作流先进入默认分支。
 
@@ -53,7 +82,7 @@ flowchart TD
 
 ```bash
 python -m orchestrator.analyze --demo --out local_data/demo
-python -m orchestrator.analyze --case local_data/demo/inputs/case.json --out local_data/replay
+python -m orchestrator.analyze --case local_data/demo/inputs/case.json --catalog local_data/demo/inputs/catalog.json --out local_data/replay
 python -m orchestrator.paper_mcp --demo
 ```
 
@@ -69,6 +98,8 @@ python -m orchestrator.paper_mcp --demo
 - 仅用于小规模候选库。TG 同时命中超过 24 条重叠参考谱、参考谱近共线、有效特征少于两处或拟合残差较大时保留未归属。阈值见代码 LIMITS，尚未用独立样品标定。首尾不完整峰和复杂共洗脱需另行审查。
 
 ## 四、运行证据
+
+[七工具验收](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49762214237) 对应 [代码版本 106764e9](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/106764e925d5f9c22794ad0cc88c6b3312e8e383)。50 项测试通过。模拟库为每种谱提供 A、B 和干扰项 D，样品文件没有候选名单。三条流程均找到 A、B 并保留库外信号。另测删除 A 后首个 GC 峰是否回到未归属。九份 MassBank 原件哈希通过，九条库内回查命中，PubChem 结构核对成功 9/9。
 
 2026 年 12 月 16 日，[GitHub Actions 运行记录 49757638301](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49757638301) 对应[代码提交 088a838](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/088a83815cf0d8f08655a70b5ea84306ad6f80e8)。44 项测试通过，无跳过。运行器使用 Python 3.12、NumPy 2.3.5、SciPy 1.17.0、MCP 1.29.0 和 pyMCR 0.5.1。四个工具完成调用，错误仪器、越界扫描和未知记录受到拦截，三种模拟输入均保留库外信号。三份输出复算一致，上传的构建产物为 0。
 
