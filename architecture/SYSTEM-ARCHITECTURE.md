@@ -1,5 +1,7 @@
 # PPCA-Agent 系统架构 V2.2
 
+> 当前开发分支以[逸出气体定性解析](../architecture/QUALITATIVE-RUNTIME.md)为准。下文保留长期设计，第一版仅按文件类型执行质谱和红外分析，核对化学身份，输出候选及未归属信号。
+
 ## 顶层开放科研任务
 顶层控制以 [TOP-LEVEL-CONTROL.md](TOP-LEVEL-CONTROL.md) 为准。详见 [TASK-ORCHESTRATION.md](TASK-ORCHESTRATION.md) 和 [SCIENTIFIC-ASSESSMENT.md](SCIENTIFIC-ASSESSMENT.md)。Chief Agent 识别开放科研意图、分解任务与调度；九类专业能力按需共享工具，程序合并证据后直接进入全局综合科学研判，按复杂度审查后由 chief 组织答案。研判与审查均可反馈补充任务。以下谱图流程是其中一类路线，而非所有问题的必经流程。结构化 DAG 已定义；真实 LLM 调度、研判及执行器仍待部署。
 
