@@ -4,29 +4,11 @@
 
 ## 一、当前执行架构
 
-```mermaid
-flowchart TD
-    A["样品、测试条件和文件"] --> B["主控检查输入与参考谱"]
-    B --> C["Py-GC/MS 提取峰顶谱"]
-    B --> D["TG-FTIR 提取吸收带"]
-    B --> E["TG-MS 提取离子流"]
-    C --> F["EI 余弦与加权点积"]
-    D --> G["红外相关检索"]
-    D --> H["固定参考谱混合拟合"]
-    E --> H
-    F --> I["核对候选身份与元素来源"]
-    G --> I
-    H --> I
-    I --> J{"证据是否足够列为候选"}
-    J -->|"足够"| K["候选物、信号与出处"]
-    J -->|"不足"| L["保留备选和未归属原因"]
-    K --> M["汇总报告"]
-    L --> M
-```
+[系统架构与工具关系图](SYSTEM-ARCHITECTURE.md)展示七个接口之间的数据传递。这里说明调用时的输入、输出和验证方法。
 
 [主控](../orchestrator/analyze.py) 读取任务文件，[数据接口](../integrations/acquisition.py) 检查仪器格式，[定性分析](../integrations/qualitative.py) 依据实测通道进行筛查，[论文方法](../integrations/paper_methods.py) 和 [MCP 服务](../orchestrator/paper_mcp.py) 共用数值实现。输入单个文件只走相应分支。
 
-化学结构核对目前限于候选 ID、名称、分子式、可选 InChIKey 和元素来源。相同 ID 对应的身份字段冲突时拒绝汇总。元素来源疑问保留待核查。没有借助材料先验移除库外信号。
+化学结构核对目前限于候选 ID、名称、分子式、可选 CID、InChI、InChIKey 和元素来源。相同 ID 对应的身份字段冲突时拒绝汇总。元素来源疑问保留待核查。没有借助材料先验移除库外信号。
 
 ## 二、论文方法如何进入主流程
 
@@ -52,6 +34,15 @@ flowchart TD
 | `search_references` | run_id 与从 0 开始的 scan | 当前扫描有哪些相容谱，哪些支持候选，哪些信号未归属？ |
 | `lookup_compounds` | field 和 value | 在当前快照中，通过名称、分子式、SMILES、InChIKey、CID、记录号或候选 ID 精确检索。分子式相同的多个候选全部保留，SMILES 按字符串匹配。 |
 | `get_retention_index` | candidate_id，可选 column、temp_c、index_type | 从已有谱库元数据读取保留指数。仅在三项明确且完全相同时标记条件匹配。未把保留时间换算为指数，未用其自动确认结构。 |
+
+### 按一次运行核查调用关系
+
+1. 调用 `screen_case`，保留返回的 `snapshot`、记录 ID 和 `scans`。主控在内部调用共享计算函数完成整案分析。单项复查应使用同一快照。
+2. 对每个扫描调用 `search_references`。按返回的 `paper_search.method` 选择 `ei_weighted` 或 `ftir_correlation`，检查单项排序与整案一致。无对应方法的扫描跳过此步。
+3. 仅对状态为 `candidate` 的命中提取候选 ID。将它交给 `lookup_compounds`，按 MS 或 IR 对照原记录号。Py-GC/MS 再调用 `get_retention_index`，传入该次采集的 `chromatography.column`、`temperature_c` 和 `index_type`。缺少条件或不相容时不使用指数数值。
+4. 对每次 TG 采集汇总其自身的候选 ID，调用 `tg_nnls`，检查整案 `fits` 中的候选集合和相对残差。结果通过 `evidence[run_id][candidate_id]` 追溯到实际参考谱。未归属扫描保留在事件列表，不写入命中表。
+
+[客户端回归测试](../tests/test_paper_methods.py)通过标准输入输出执行上述复查。[证据测试](../tests/test_catalog.py)分别检查模态、参考库缺项、色谱条件不符及结构标识冲突。PubChem 在参考库准备阶段核对结构，分析阶段读取核对结果。
 
 ### 公开数据的获取与限制
 
@@ -98,6 +89,10 @@ python -m orchestrator.paper_mcp --demo
 - 仅用于小规模候选库。TG 同时命中超过 24 条重叠参考谱、参考谱近共线、有效特征少于两处或拟合残差较大时保留未归属。阈值见代码 LIMITS，尚未用独立样品标定。首尾不完整峰和复杂共洗脱需另行审查。
 
 ## 四、运行证据
+
+[七工具串联复核](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227) 对应 [df7f599e](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/df7f599e11722411d3e1901918419a47bdde2f34)。53 项测试通过。客户端使用上游返回的候选集合完成结构和色谱核查、TG 复算与报告比对。模拟数据三种输出逐字节复现。九条 MassBank 谱库记录回查命中，九条 PubChem 核对一致，未上传构建产物。现有测试未覆盖独立未知样品的鉴定性能。
+
+### 历次验证
 
 [七工具验收](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49762214237) 对应 [代码版本 106764e9](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/commit/106764e925d5f9c22794ad0cc88c6b3312e8e383)。50 项测试通过。模拟库为每种谱提供 A、B 和干扰项 D，样品文件没有候选名单。三条流程均找到 A、B 并保留库外信号。另测删除 A 后首个 GC 峰是否回到未归属。九份 MassBank 原件哈希通过，九条库内回查命中，PubChem 结构核对成功 9/9。
 

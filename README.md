@@ -1,51 +1,42 @@
-# PPCA · 高分子热解与燃烧逸出气体定性解析
+# PPCA · 高分子热解与燃烧逸出气体解析
 
-输入一份或多份 Py-GC/MS、TG-FTIR、TG-MS 数据，输出候选物质、支持信号、备选解释和未归属原因。单份数据可独立解析。
+给定高分子材料的 Py-GC/MS、TG-FTIR 或 TG-MS 数据，筛查可能的气相产物，列出支持该归属的谱峰、参考谱和未能解释的信号。三种方法可以分别运行，也可以按同一候选物对照结果。
 
-**[查看 GitHub Actions 验证](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49762214237)** · [阅读模拟报告](cases/qualitative-demo.md) · [查看运行架构与接口](architecture/QUALITATIVE-RUNTIME.md)
+**[运行代码](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/feature/qualitative-screening)　[模拟报告](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/qualitative-demo.md)　[工具接口](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/architecture/QUALITATIVE-RUNTIME.md)　[GitHub Actions 验收](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227)**
 
-## 第一版的工作方式
+| 从哪里开始 | 当前内容 |
+|---|---|
+| [开发分支](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/feature/qualitative-screening) | 可执行的定性筛查、七个 MCP 工具、模拟数据及完整测试。代码尚未合入 main |
+| [主分支](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/tree/main) | 项目导航、公开资源核查、工具登记、基础计算和长期设计。定时任务核查记录见 [STATE.json](operations/STATE.json) |
+| [研究路线](ROADMAP.md) | 现有证据、独立样品验证要求与后续方法选择 |
+| [系统架构](architecture/SYSTEM-ARCHITECTURE.md) | 当前工具间的数据传递，以及尚待部署的科研智能体 |
 
-一个主控按数据类型选择方法。质谱和红外工具计算匹配与残差，结构核对环节检查预先登记的候选身份和元素来源。规则检查候选冲突、工况相容性和证据缺口，最后汇总报告。目前不做浓度、反应机理或未知结构从头推断。
+## 从实验信号到候选物质
 
-| 输入 | 可调用方法 | 如何判断 |
+| 实验 | 主要计算 | 报告中可查的依据 |
 |---|---|---|
-| Py-GC/MS | 总离子流提峰、峰顶谱余弦与 EI 加权点积 | 两种排序冲突时保留未归属和备选 |
-| TG-FTIR | 气相红外吸收带、Pearson 相关、固定参考谱拟合 | 单组分比较排序，混合谱检查各组分特征和残差 |
-| TG-MS | 多离子流联合拟合 | 检查共享通道、近共线参考谱和未解释信号 |
+| Py-GC/MS | 色谱提峰，比较峰顶谱余弦与 EI 加权点积排序 | 保留时间、特征离子、候选物、参考谱号和保留指数适用条件 |
+| TG-FTIR | 提取吸收带，检索气相参考谱，对候选组分进行全温程拟合 | 波数、峰温、参考谱、相关系数及残差 |
+| TG-MS | 识别离子流峰，按相容参考谱进行多组分拟合 | 离子通道、峰温、候选组分与未解释信号 |
 
-主控按任务绑定一份可复用的参考库，样品文件可以完全不含候选名单。`search_references` 检索相容的 EI 或气相红外谱，`lookup_compounds` 查结构与来源，`get_retention_index` 查保留指数与实验条件。三个方法工具 `ei_weighted`、`ftir_correlation`、`tg_nnls` 和完整流程 `screen_case` 继续共用同一组计算函数。
+候选 ID 连接原始扫描、匹配记录和结构信息。参考库自身的保留指数只在条件相符时显示数值。程序保留并列候选与未归属峰，不从拟合系数推断气体浓度。
 
-[数据库接口与限制](architecture/QUALITATIVE-RUNTIME.md#catalog) · [MassBank 固定样本清单](cases/empa-2026.11.json) · [PubChem 核对程序](cases/public_catalog.py)
+## 怎样看验证结果
 
-当前可执行的是规则调度和结构化证据核对，大模型自主推理和独立科学复核尚未部署。
+[七工具联调记录](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49826243227)中，53 项测试通过。9 条公开参考谱的库内回查与 PubChem 结构核对均完成。主分支的[资源核查记录](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49768635364)另行统计。
 
-## 在 GitHub Actions 中看结果
+- **功能验证**用独立存放的模拟参考库检查三种分析流程。MCP 客户端把上一步返回的候选 ID 传给下一步，再与整案输出对照。[测试代码](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/tests/test_paper_methods.py)
+- **参考库验证**用九条 MassBank 记录检查来源、库内回查、PubChem 结构信息与色谱条件。[公开数据核查](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/feature/qualitative-screening/cases/public_catalog.py)
+- **科学性能验证**尚缺带独立组分标签的实测样品。上述两类测试都不能给出真实未知样品的鉴定准确率。
 
-打开最近一次成功运行的 Summary。专用工作流在同一作业内生成模拟输入、调用七个 MCP 工具、核对三个输出文件，并单独检查九条公开 EI 记录。报告显示在运行摘要里，不上传构建产物，不保存依赖缓存。测试使用临时进程，任务结束时关闭。运行日志和摘要对仓库读者可见，不得写入未公开实验数据。
+GitHub Actions 使用临时运行器。当前仅使用模拟数据及经授权的公开资料，公开仓库、运行日志和摘要均不存放未公开的实验数据。项目还未部署大语言模型自主规划及独立科学复核。
 
-本分支只在相关代码改动时运行定性筛查，不增加定时任务。原有资源维护工作流单独保留。以下历史资料介绍更广的科研规划及工具清单，不代表当前版本已经提供这些能力。
+## 资源与维护
 
-## 主分支既有项目状态
+| 内容 | 入口 |
+|---|---|
+| 资源目录与来源 | [数据库与模型](tool_registry/) · [下载清单](resources/DOWNLOAD-MANIFEST.json) · [来源索引](research/SOURCES.md) · [EI 资源核查](research/EI-RESOURCE-AUDIT-002.md) |
+| 开发与验证 | [执行约束](AGENTS.md) · [工具准入](architecture/TOOL-INTEGRATION.md) · [Actions](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions) · [本地部署备选](operations/LOCAL-INTEGRATION.md) |
+| 长期研究设计 | [角色与职责](agents/README.md) · [任务调度](architecture/TASK-ORCHESTRATION.md) · [综合科学研判](architecture/SCIENTIFIC-ASSESSMENT.md) |
 
-以 [STATE.json](operations/STATE.json) 的 `current_ci_evidence_pointer` 定位最新已核查的开放资源集成 CI；详细验收保留在对应历史记录。独立 MassBank census 的 `last_actions_run` 不代表最新开放资源集成运行。最新已审查的 [Actions 49656232762](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49656232762) 为 2026-12-15 21:50 UTC 的定时运行；10 项作业、27 项软件回归测试和 10 个产物完整性验证通过。与上次已核查定时运行 [49444357741](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49444357741) 间隔 19 小时 41 分 33 秒。检出提交及产物验证见状态文件；此为软件回归和运行证据，不是状态文档更新后 main 的重新测试或独立科学性能验证。资源可访问性、候选文献、真实数据导入、工具准入和独立科学性能分别记录。完整运行时验收仍未完成，两小时定时周期尚未稳定验证。现阶段只使用公开且授权的数据，用户自有实验数据不属于验证依赖。
-
-## 项目入口
-
-- [AGENTS.md](AGENTS.md)：项目执行规则
-- [系统架构](architecture/SYSTEM-ARCHITECTURE.md)
-- [分析流程](architecture/ANALYSIS-WORKFLOW.md)
-- [顶层控制与简洁性规范](architecture/TOP-LEVEL-CONTROL.md)
-- [开放任务编排](architecture/TASK-ORCHESTRATION.md)
-- [综合科学研判](architecture/SCIENTIFIC-ASSESSMENT.md)
-- [专业角色注册](agents/registry.json)
-- [本地下载清单](resources/DOWNLOAD-MANIFEST.json)
-- [工具集成与准入](architecture/TOOL-INTEGRATION.md)
-- [调研与来源索引](research/SOURCES.md)
-- [实施路线](ROADMAP.md)
-- [状态](operations/STATE.json)
-- [本地部署队列](operations/LOCAL-INTEGRATION.md)
-- [开放 EI 资源核查](research/EI-RESOURCE-AUDIT-002.md)
-- [Actions](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions)：自动资源核查、文献候选检索、回归测试和 MassBank 发行版筛查
-
-本仓库为公开科研项目。仅提交可公开的代码、架构和来源索引；未公开的实验谱图、配方及其他科研资产保存在独立私有环境。未经许可不得上传商业谱库、受限模型权重或第三方论文全文。第三方工具保持原许可证；项目初始化不意味着授予任何第三方许可。
+资源登记、接口可用、软件测试通过和独立科学验证分别记录。数据库与预训练模型保留原许可和适用范围。

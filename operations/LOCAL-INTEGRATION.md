@@ -85,3 +85,15 @@ The separately recorded public-data audit in [STATE.json](STATE.json) (`latest_f
 - **Excluded mixed-gas archive.** The [Optica release](https://doi.org/10.6084/m9.figshare.30597290.v1) has 73 byte-identical spectra under two different mixture labels; the remaining mixture's directory and label also disagree. Withhold all three mixed groups; do not repair labels by inference.
 
 See [the pinned intake receipt in STATE.json](STATE.json) under `latest_public_gas_label_intake_2026_12_14` for hashes, times and held items. Only public provenance metadata was committed; no spectra, raw archives, model output or user experimental material were added. No gas recognition, pyrolysis or ablation result was scored.
+
+### 2026-12-16 · Dryad TD-GC/MS 实测标准混合物候选
+
+[数据集](https://doi.org/10.5061/dryad.jh9w0vtkr)（2025-02-17）与[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11799395/)第2.3节相互对应：公开清单包括 69.91 MB 的原始 NetCDF ZIP 与 9.37 KB 元数据 CSV，标准混合物和多类空白有独立采集条目，标准在分析批次前后重复测量；[补充表 S2](https://pmc.ncbi.nlm.nih.gov/articles/instance/11799395/bin/EMI-27-e70049-s001.xlsx)用于核对真实加入的标准成分。Dryad 平台条款为 CC0；单独核验原数据与补充表许可。论文所述 443 个 VOC 峰中只有 48 个经真实标准确证，其余 167 个暂定结构、228 个暂定类别不作独立真值。
+
+仅将标准混合物及独立空白作为下一批候选。待实际取得文件，核对采集 ID、样品日期、标准组别、表 S2、原始 CDF SHA-256、明确 EI 能量及扫描范围；参考谱与查询谱按独立采集/来源分组，禁止把同一文件的不同帧拆为训练测试。作者未在第2.3节明确报告 EI 能量，不能默认 70 eV。数据属于 TD-GC/MS，不代表高分子热解或 TG-FTIR 的实测验证。此次公共下载未返回 CSV/XLSX 字节，容器 DNS 临时失败；未下载原始谱、未评分、未执行外部代码。详见 STATE.json 的 `latest_dryad_td_gcms_standard_admission_review_2026_12_16`。
+
+### 2026-12-16 · 实测 operando FTIR 与 TIC 数据准入核查
+
+[Vottero 等公开数据](https://doi.org/10.5281/zenodo.20812847)（2026-06-23，CC BY 4.0）列有 33.9 MB 原位红外归档，发布方 MD5 为 `4a1a7305cd24b7252bad71af8376b47b`，对应[论文](https://doi.org/10.1016/j.jcat.2026.117024)及[预印本](https://doi.org/10.26434/chemrxiv.15005433/v1)。该研究同时测量气相与催化剂表面物种，归档包括实测参考谱和 MCR-ALS 分析文件。下一步仅审查气相参考谱的数据结构、条件、原始采集标识及标签来源；表面吸附谱另列，作者同谱拟合的浓度曲线不能自动作为独立真值。未取得归档字节，未验证公布 MD5 或实际文件成员。
+
+[GC-MS Screening Data](https://doi.org/10.6084/m9.figshare.28635920)（2025-04-21）虽明确 70 eV 全扫描采集，公开说明只列总离子流、保留时间与实验设计 CSV，未列逐 m/z 质谱矩阵。排除出结构鉴定评分队列，不开展仪器优化。既有 [Flow Matching IR 数据](https://doi.org/10.17632/m7d9bmgjbj.1)仍只作模拟/合成参考，重复发现不计新增。Dryad 标准混合物的原始文件仍待取得。此次未新增实测谱或科学测试；主分支最近运行仍为 [49768635364](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49768635364)，10 项作业成功，10 个产物未过期，原件核验沿用上一轮记录。详见 STATE.json 的 `latest_operando_ir_and_tic_admission_review_2026_12_16`。
