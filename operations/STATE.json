@@ -4318,5 +4318,86 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_qualitative_branch_evidence_audit_2026_12_16": {
+    "date_utc": "2026-12-16",
+    "scope": "Read-only audit of previously executed public-data-only feature-branch runs; main state synchronization, no model rerun.",
+    "main_readme_navigation_commit": "d3bd259de086dfbe8240b2b4949b4b228e6f48cf",
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "main_ci": {
+      "run_id": 49768635364,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "expired": 0,
+      "artifact_contents": "Previously audited, not redownloaded."
+    },
+    "feature_ci": {
+      "branch": "feature/qualitative-screening",
+      "run_id": 49828906546,
+      "head_sha": "e34c992d42ca17872b9735a4c3157fc30191c9d9",
+      "jobs_successful": 2,
+      "job_logs_reviewed": [
+        153531283227,
+        153531283650
+      ],
+      "artifacts_listed": 0,
+      "software_tests": 61,
+      "massbank_member_hash_pass": 27,
+      "massbank_member_hash_total": 27,
+      "library_self_retrieval_hits": 26,
+      "library_self_retrieval_total": 27,
+      "pubchem_formula_inchi_checks": 27,
+      "followup": "Qwen2.5-0.5B-Instruct-Q4_K_M selected expand_catalog, budget 1, recovered synthetic candidate A.",
+      "qualification": "Synthetic software tests and reference-library self-retrieval, not independent identification accuracy. Do not add these counts to main CI."
+    },
+    "dlr_water": {
+      "run_id": 49830213953,
+      "head_sha": "040aac35872b90a15f541a791537e3edea105d16",
+      "job_id": 153535868068,
+      "conclusion": "success",
+      "job_log_read": true,
+      "artifacts_listed": 0,
+      "source": "https://doi.org/10.5281/zenodo.14756766",
+      "code": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/040aac35872b90a15f541a791537e3edea105d16/cases/dlr_water.py",
+      "acquisitions": [
+        "10_FTS_H2O_trans_294.2_15.34_40.1785",
+        "11_FTS_H2O_trans_294.2_20.05_14.5677"
+      ],
+      "points_each": 1433676,
+      "temperature_K": 294.2,
+      "partial_pressure_mbar": [
+        15.34,
+        20.05
+      ],
+      "path_length_m": [
+        40.1785,
+        14.5677
+      ],
+      "window_cm_minus_1": [
+        1350,
+        1900
+      ],
+      "available_points": 584090,
+      "paired_points": 479085,
+      "excluded_points": 105005,
+      "pearson": 0.9965598059675903,
+      "accuracy": null,
+      "member_sha256_checks": "Pinned source code checks two ASC spectra and their corresponding metadata members, and ZIP read verifies CRC; hashes printed in CI receipt. No whole-archive checksum line observed; do not assert whole-archive verification.",
+      "decision": "Supersedes metadata-only DLR admission for this auxiliary positive QC pair. Different acquisitions from one source, one positive query against one positive reference, approximately 18% of in-window points excluded by alignment/transmittance filters. No negative, other-species competitor or certified absence, no mixed gas, no polymer pyrolysis validation, no identification accuracy. Prior author CO2 contamination caveat remains."
+    },
+    "additional_public_source_screen": {
+      "doi": "10.17632/j3z5bmvmnd.6",
+      "release_date": "2023-03-27",
+      "paper": "https://doi.org/10.1016/j.dib.2023.109138",
+      "license": "CC BY 4.0 on data record",
+      "decision": "Exclude from current unmodified civil pyrolysis-gas recognition queue: test spectra are chemically derivatized and RAW/BS representations share acquisitions; NIST17-derived training spectra are not openly released. Mixed out-of-scope sample categories also preclude bulk intake. No data download or execution."
+    },
+    "local_access": "Fresh DNS checks failed temporarily for Dryad, Zenodo, Figshare API, Mendeley, NRC and GitHub API. Connector job log and repository reads succeeded. Dryad file-level labels and NRC exact mixture mapping still pending.",
+    "new_spectra_this_run": 0,
+    "new_scientific_tests_this_run": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
