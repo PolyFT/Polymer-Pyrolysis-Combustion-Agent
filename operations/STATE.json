@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -1415,25 +1415,24 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 49890782230,
+    "run_id": 49950753625,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "regression_log_started_at_utc": "2026-12-16T19:57:29.1815756Z",
-    "head_sha": "7592af5bf96e591f8ce9fcb601b468a8b276cb41",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49890782230",
+    "head_sha": "0b9f7aa5283956c81c7301b905e5c88f02fb6e90",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49950753625",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_16_1957",
-    "previous_scheduled_run_id": 49768635364,
-    "previous_scheduled_run_created_at_utc": "2026-12-16T09:52:42Z",
-    "latest_scheduled_run_id": 49890782230,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_17_0127",
+    "previous_scheduled_run_id": 49890782230,
+    "previous_scheduled_run_created_at_utc": "2026-12-16T19:57:19Z",
+    "latest_scheduled_run_id": 49950753625,
     "resource_records": 170,
-    "checked_date_utc": "2026-12-16",
-    "main_at_check": "7592af5bf96e591f8ce9fcb601b468a8b276cb41",
-    "scope": "Ten ZIPs previously verified against API SHA-256, CRC and JSON; 27 regression tests. Exact scheduled creation timestamp recovered from repository-wide list on 2026-12-16; interval 10h 4m 37s, not regular two-hour cadence. No measured-spectrum recognition. Legacy last_actions_run remains separate MassBank census.",
-    "created_at_utc": "2026-12-16T19:57:19Z",
-    "schedule_interval_seconds": 36277
+    "checked_date_utc": "2026-12-17",
+    "main_at_check": "858d0aa2e8b81782ab301eb3618a11dccf82e77e",
+    "scope": "Latest observed run: prior audit verified ten ZIP SHA-256/CRC/JSON and 27 software regressions. Current review rechecked ten successful jobs and ten unexpired artifacts; no repeated download. 5h30m09s scheduled interval, not regular two hours; no measured-species validation.",
+    "created_at_utc": "2026-12-17T01:27:28Z",
+    "schedule_interval_seconds": 19809
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -4708,5 +4707,39 @@
       "artifact_bytes_redownloaded": false
     },
     "decision": "Record new label-table evidence, retain hold on raw acquisition admission. Verify rights, actual raw members, EI conditions, derivative identities, reference independence and appropriate blank/negative cases before evaluation. No new tool, test, raw spectrum, private data access, third-party code execution or permission change. NRC and KCL remain primary."
+  },
+  "latest_ci_pointer_reconciliation_and_public_screen_2026_12_17": {
+    "date_utc": "2026-12-17",
+    "main_observed": "858d0aa2e8b81782ab301eb3618a11dccf82e77e",
+    "ci": {
+      "run_id": 49950753625,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "newer_run": false,
+      "artifact_contents": "Prior audit retained; no repeat download.",
+      "repair": "Corrected stale current_ci_evidence_pointer, which still referenced 49890782230 despite later audited run 49950753625; retained historical audits."
+    },
+    "sources": [
+      {
+        "url": "https://data.mendeley.com/datasets/dysbtpg735/1",
+        "published": "2026-04-06",
+        "rights": "CC BY 4.0 per record",
+        "decision": "Particle micro-FTIR spectra and match scores, not evolved gas spectra or independent gas-component truth; excluded from primary queue. No raw bytes verified."
+      },
+      {
+        "url": "https://search.r-project.org/CRAN/refmans/crmn/html/mix.html",
+        "decision": "Documented GC-TOF/MS dilution example with known input concentrations, but package points to expression/feature/phenotype data; no evidence of raw scan-level CDF or identical TargetSearch original members. Not a replacement; no package executed."
+      }
+    ],
+    "targetsearch": "Publisher supplementary library and profile (MOESM5, MOESM6) URLs failed public web retrieval; no new label/derivative/reference truth or raw files.",
+    "nrc": "Original article Fig. 6 and data availability rechecked (https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/); known feed spike design remains documented but no unique raw file linkage. No new admission.",
+    "local_access": "Fresh DNS lookup temporary failure: dryad.org, datadryad.org, zenodo.org, nrc-digital-repository.canada.ca, prime.psc.riken.jp, www.du-lab.org, static-content.springer.com.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No new science result; keep existing admission queue and no duplicate tool registrations."
   }
 }
