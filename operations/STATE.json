@@ -4808,5 +4808,40 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_epa_primary_reference_provenance_review_2026_12_17": {
+    "date_utc": "2026-12-17",
+    "scope": "Public civilian environmental spectroscopy source metadata only",
+    "main_at_initial_check": "e37c9381e82c5476e0e7bae8f28ccd2d1e29ed47",
+    "prior_review": "latest_ibm_ir_mixture_release_review",
+    "epa": {
+      "official_reference_index": "https://www3.epa.gov/ttnemc01/ftir/refnam.html",
+      "official_interferogram_index": "https://www3.epa.gov/ttnemc01/ftir/epaidata.html",
+      "catalog_as_of": "1993-06",
+      "finding": "Official source index now accessible at ttnemc01 path, unlike earlier original link. It identifies accepted standard concentration, path length, temperature, resolution, and replicated concentration measurements. Official interferogram index explicitly identifies raw interferograms used to generate the published reference absorbance spectra, alongside background and calibration transfer standard interferograms. Do not count the raw interferogram and derived spectrum as independent acquisitions or infer complete mixture composition from an analyte label.",
+      "rights": "Public official metadata; file-level terms and provenance not verified. No binary download, no code execution or redistribution. Exclude all materials outside civilian scope.",
+      "decision": "Source-level provenance evidence only for existing reference candidate, not a new database registration or measured mixture benchmark. Any future eligible ordinary environmental reference must have verified file-specific rights, identity, conditions and independent acquisition source; no automated bulk intake."
+    },
+    "other_screen": {
+      "random_gas_calibration": "https://zenodo.org/records/4264224: raw semiconductor metal oxide conductance signals, not FTIR or EI spectra; exclude from formal spectral evaluation.",
+      "liquid_ir_mixture": "https://zenodo.org/records/19637299: liquid-phase experimental and simulated data, not gas-phase benchmark; no archive retrieved.",
+      "nrc": "Original paper data-availability statement recovered; DOI landing unavailable; no unique sample-to-file mapping.",
+      "kcl": "Pinned v2 landing retrieval failed; prior partial member audit retained."
+    },
+    "ci": {
+      "run_id": 50011615128,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "artifact_bytes_redownloaded": false
+    },
+    "local_access": "Fresh socket DNS queries returned temporary failure for www3.epa.gov, zenodo.org, nrc-digital-repository.canada.ca, static-content.springer.com and www.du-lab.org.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Keep prior independent public sample admission queue; no new science score or workflow change."
   }
 }
