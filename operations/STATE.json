@@ -4631,8 +4631,7 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
-  }
-,
+  },
   "latest_targetsearch_standard_mixture_provenance_review_2026_12_17": {
     "date_utc": "2026-12-17",
     "scope": "Civilian analytical standard-mixture provenance review only; no independent recognition test.",
@@ -4670,5 +4669,44 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_targetsearch_label_table_recovery_2026_12_17": {
+    "review_date_utc": "2026-12-17",
+    "prior_review": "latest_targetsearch_standard_mixture_provenance_review_2026_12_17",
+    "paper": "https://doi.org/10.1186/1471-2105-10-428",
+    "supplement_1": "https://static-content.springer.com/esm/art:10.1186%2F1471-2105-10-428/MediaObjects/12859_2009_3158_MOESM1_ESM.TXT",
+    "supplement_3": "https://static-content.springer.com/esm/art:10.1186%2F1471-2105-10-428/MediaObjects/12859_2009_3158_MOESM3_ESM.TXT",
+    "source_index": "https://metabolonote.jp/SE132%3A/DS1",
+    "source_collection": "Mixture Dilution Series for Pre-processing Validation",
+    "label_table_review": {
+      "source": "Publisher plain-text supplement bodies retrieved through public web; not local byte downloads",
+      "compound_rows": 44,
+      "mixtures": 3,
+      "listed_positive_cells": 132,
+      "listed_zero_cells": 0,
+      "unique_expected_cdf_names": 27,
+      "measurement_days": [
+        2,
+        3,
+        4
+      ],
+      "expected_files_per_day_mixture": 3,
+      "expected_files_per_mixture": 9,
+      "interpretation": "All three formulations contain all 44 listed parent standards; only proportions change. No certified negative compound class from mixture design. Day and mixture IDs are directly tabulated, not inferred from file names. These are expected acquisition labels, not verified actual archive members. Group by measurement day and provenance; do not treat replicate scans as independent. Parent standard label is not automatically measured derivative identity."
+    },
+    "secondary_candidate": {
+      "paper": "https://doi.org/10.1021/acs.analchem.9b01424",
+      "original_data_url": "http://www.du-lab.org",
+      "finding": "ADAP-GC 4.0 Sample I reports seven measured unit-resolution standard mixtures with 27 standards and four coeluting pairs; all seven contain the same standards. Published comparison uses in-house reference library and NIST search software; raw member mapping, data-specific rights and independently acquired reference library not verified. Lower-priority auxiliary analytical comparison, no biological or other out-of-scope samples admitted."
+    },
+    "access": "PMC supplement links returned CAPTCHA, publisher mirror returned actual tabular text. RIKEN DROP Met index, Du lab site and NRC DOI not retrieved by web. Fresh local DNS failed for RIKEN, PMC, Du lab, NRC, Zenodo and Dryad; no raw CDF bytes or hashes verified.",
+    "ci": {
+      "run_id": 49950753625,
+      "jobs_success": 10,
+      "artifacts_unexpired": 10,
+      "new_run": false,
+      "artifact_bytes_redownloaded": false
+    },
+    "decision": "Record new label-table evidence, retain hold on raw acquisition admission. Verify rights, actual raw members, EI conditions, derivative identities, reference independence and appropriate blank/negative cases before evaluation. No new tool, test, raw spectrum, private data access, third-party code execution or permission change. NRC and KCL remain primary."
   }
 }
