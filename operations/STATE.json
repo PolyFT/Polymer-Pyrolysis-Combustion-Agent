@@ -4843,5 +4843,57 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Keep prior independent public sample admission queue; no new science score or workflow change."
+  },
+  "latest_metamsdata_member_label_and_adap_kdb_review_2026_12_17": {
+    "date_utc": "2026-12-17",
+    "scope": "Public civilian analytical spectroscopy only; metadata and original label-table review",
+    "main_observed": "bd96855e3de13462c4319224f106c6d2a78a7022",
+    "metaMSdata": {
+      "doi": "10.18129/B9.bioc.metaMSdata",
+      "official_catalog": "https://bioconductor.org/packages/release/data/experiment/html/metaMSdata.html",
+      "source_version": "devel 1.51.0 as observed in DESCRIPTION, distinct from cached release catalog 1.48.0",
+      "source_commit": "c0344ce164345c4d87c9eebbb171e347084385fe",
+      "package_license_reported": "GPL (>= 2) in DESCRIPTION; confirm file-specific rights and original acquisition provenance before redistribution or scoring",
+      "directory": "https://github.com/bioc/metaMSdata/tree/c0344ce164345c4d87c9eebbb171e347084385fe/inst/extdata",
+      "gc_cdf_members_listed": 4,
+      "lc_cdf_members_listed": 4,
+      "label_table": "https://github.com/bioc/metaMSdata/blob/c0344ce164345c4d87c9eebbb171e347084385fe/inst/extdata/threeStdsInfo.csv",
+      "label_table_git_blob_sha": "5d0b518532db52358028ed2a9b3e477e1aa19a5d",
+      "label_rows": 3,
+      "uniquely_linked_gc_member": "STDmix_GC_03.CDF",
+      "member_git_blob_sha_listed": "e7aee777907f1cc6009b17187e968c2a17a8bb46",
+      "member_bytes_listed": 36764304,
+      "other_gc_members_labels_verified": false,
+      "vignette": "https://github.com/yguitton/metaMS/blob/f232c28a4885c51a70a35db8570f928f224fc4c9/vignettes/runGC.Rnw",
+      "vignette_blob_sha": "b7b46eb27fea0e2bfdddd6a895063152723f2d0f",
+      "finding": "Original CSV retrieved, all three standard rows explicitly link to member 03. Directory listing provides file size and Git blob identifier, not locally verified binary bytes. Vignette demonstrates constructing an in-house library from this same member and optionally an external small NIST DB; do not use that construction as independent test or assume packaged library provenance or rights. Other three GC acquisitions have no verified sample-specific labels here. The CSV supplies standard identities and manual RT but no independent negative labels or verified ion-source/energy metadata.",
+      "decision": "Potential bounded positive-control GC-MS query only. Seek actual authorized bytes, acquisition conditions, independent open reference and holdout provenance; no NIST dependence, no score, no raw data publication."
+    },
+    "adap_kdb": {
+      "paper": "https://doi.org/10.1021/acs.analchem.1c00355",
+      "published": "2021-09-14",
+      "download_catalog": "https://adap.cloud/downloads/",
+      "license_reported": "CC0 1.0 for ADAP-KDB consensus libraries specifically",
+      "public_library_catalog": "https://www.adap.cloud/libraries/",
+      "finding": "GC-MS low/high-resolution consensus files separately listed from LC-MS/MS. Consensus records are derived by clustering spectra from untargeted studies, including unknowns; not authenticated standard labels. The separately hosted MassBank/HMDB/MS-DIAL entries are not automatically covered by consensus CC0 or independent of original libraries.",
+      "decision": "Metadata-only auxiliary unknown-spectrum resource; no bulk intake or duplicate resource registration. No validated EI-only count, standard identity or file bytes."
+    },
+    "nrc": "Original article retrieval encountered browser verification; no new file-to-feed linkage.",
+    "local_access": "Fresh local DNS lookup returned temporary failures for raw.githubusercontent.com, bioconductor.org, adap.cloud, zenodo.org, nrc-digital-repository.canada.ca.",
+    "ci": {
+      "run_id": 50011615128,
+      "repository_runs_listed_total": 68,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "artifact_bytes_redownloaded": false
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Record new public member-level label evidence as a bounded candidate; independent gas-species and measured mixture validation remain unscored; no expansion of equivalent tools."
   }
 }
