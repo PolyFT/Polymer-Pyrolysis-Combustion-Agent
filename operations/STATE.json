@@ -4895,5 +4895,47 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Record new public member-level label evidence as a bounded candidate; independent gas-species and measured mixture validation remain unscored; no expansion of equivalent tools."
+  },
+  "latest_dexsi_packaging_and_public_sample_screen_2026_12_17": {
+    "date_utc": "2026-12-17",
+    "scope": "Civilian analytical spectroscopy public metadata only",
+    "main_observed": "925782d91e3741a718a5940fefff399a748cfffe",
+    "ci": {
+      "run_id": 50011615128,
+      "repository_runs_listed_total": 68,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "artifact_bytes_redownloaded": false,
+      "new_run": false
+    },
+    "dexsi": {
+      "paper": "https://doi.org/10.1093/bioinformatics/bty025",
+      "publication_date": "2018-01-18",
+      "repo": "https://github.com/DExSI/DExSI",
+      "release": "https://github.com/DExSI/DExSI/releases/tag/v1.11",
+      "finding": "Author README describes CDF sample files, standards and groups files and an EI library inside installed sample directory. GitHub API root and release inventory confirm no standalone sample archive listed; v1.11 release has a single 123726462-byte Windows installer. Software is noncommercial; sample-specific rights, full scan versus SIM, acquisition provenance and label/reference independence not verified. Do not execute or install third-party binary to obtain data. Isotopologue quantitation is not primary PPCA identification validation.",
+      "decision": "Metadata-only candidate, not admitted, no tool expansion."
+    },
+    "other_screen": [
+      {
+        "url": "https://zenodo.org/records/14724981",
+        "published": "2025-01-23",
+        "finding": "Food volatile profile ZIP listed; no independent standard-to-member labels established from catalog."
+      },
+      {
+        "url": "https://zenodo.org/records/14720186",
+        "published": "2025-01-22",
+        "finding": "Apple juice GC-MS ZIP listed; no independent standard-to-member labels established from catalog."
+      }
+    ],
+    "nrc": "Original article accessible again; no new unique link from feed spike design to raw members in retrieved text.",
+    "local_access": "Fresh DNS temporary failure for raw.githubusercontent.com, github.com, zenodo.org, bioconductor.org, nrc-digital-repository.canada.ca. GitHub connector metadata accessible; no raw binary obtained.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Maintain prior NRC/KCL and metaMSdata admission gates. No new scientific or CI performance; do not repeat test or expand tools."
   }
 }
