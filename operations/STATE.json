@@ -4997,5 +4997,37 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_metabolomeexpress_standard_admission_review_2026_12_17": {
+    "date_utc": "2026-12-17",
+    "scope": "Public civilian analytical chemistry literature and source metadata only",
+    "main_observed": "e02df7c372af2388cfdd0807e094072d5dbc6d5c",
+    "metabolomeexpress": {
+      "paper": "https://doi.org/10.1186/1471-2105-11-376",
+      "published": "2010-07-14",
+      "source": "https://link.springer.com/article/10.1186/1471-2105-11-376",
+      "finding": "Authors describe measured standard-mixture GC/MS validation using three authentic-standard submixtures, approximately 90 metabolites in the combined mixtures. Supplement 3 is peak-integration comparison, supplement 4 is comparative identification/quantitation results on a biological extract, and supplement 5 is a processed response matrix with standard-curve statistics, not raw scan-level spectra. The article's availability section describes a noncommercial academic web application and registered FTP access; the original site did not resolve through public web retrieval in this review. No actual file-level independent standard identities, acquisition parameters, raw scans, applicable sample-specific rights or separate reference source obtained. Do not treat author algorithm results or manually adjudicated biological peaks as independent PPCA truth.",
+      "decision": "Literature-only comparator; no new registration, no model evaluation, no supplement bytes retrieved."
+    },
+    "nrc": {
+      "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+      "dataset": "https://doi.org/10.4224/40003458",
+      "finding": "Original paper data availability accessible via indexed public result; dataset DOI direct retrieval failed. No new unique feed-to-member label mapping."
+    },
+    "ci": {
+      "run_id": 50104116368,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "artifact_bytes_redownloaded": false
+    },
+    "local_access": "Fresh socket DNS temporary failures for raw.githubusercontent.com, zenodo.org, nrc-digital-repository.canada.ca, www.metabolome-express.org and static-content.springer.com.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Keep existing admission priorities; no duplicate workflow or tool expansion. No change to scientific or CI performance."
   }
 }
