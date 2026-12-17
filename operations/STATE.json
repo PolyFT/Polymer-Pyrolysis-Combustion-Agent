@@ -5029,5 +5029,63 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Keep existing admission priorities; no duplicate workflow or tool expansion. No change to scientific or CI performance."
+  },
+  "latest_gcspikelite_group_label_review_2026_12_17": {
+    "date_utc": "2026-12-17",
+    "scope": "Public civilian analytical chemistry source and group metadata only",
+    "main_observed": "9881c352502eed25277488e8c85bee5f413be44d",
+    "gcspikelite": {
+      "doi": "https://doi.org/10.18129/B9.bioc.gcspikelite",
+      "release": "https://www.bioconductor.org/packages/release/data/experiment/html/gcspikelite.html",
+      "version": "1.50.0",
+      "package_license": "LGPL (DESCRIPTION; check sample-specific provenance before reuse)",
+      "data_tree": "https://github.com/bioc/gcspikelite/tree/RELEASE_3_23/data",
+      "targets": "https://github.com/bioc/gcspikelite/blob/RELEASE_3_23/data/targets.txt",
+      "targets_blob": "680849f9f73e25e7c716df20d618b8bab3d491d3",
+      "description_blob": "66bdab57b705ef61d8141376ae72c628a0dc9455",
+      "groups": {
+        "mmA": [
+          "0709_468.CDF",
+          "0709_474.CDF",
+          "0709_475.CDF"
+        ],
+        "mmC": [
+          "0709_485.CDF",
+          "0709_493.CDF",
+          "0709_496.CDF"
+        ],
+        "mmD": [
+          "0709_470.CDF",
+          "0709_471.CDF",
+          "0709_479.CDF"
+        ]
+      },
+      "cdf_inventory_count": 9,
+      "elu_inventory_count": 9,
+      "matched_group_labels": 9,
+      "source_manual": "https://cloud.r-project.org/web/packages/erah/vignettes/erah-manual.html",
+      "finding": "Nine CDF members and nine corresponding ELU members listed by public GitHub contents metadata. Retrieved targets text independently and matched nine unique filenames to three groups of three; no composition-level chemical identities, explicit absent compounds, original acquisition conditions or independent reference-source mapping established. eRah tutorial (2023-12-19) uses these samples for GC-MS processing; its library assignments and ELU processing output are not independent molecular truth. Do not conflate group labels with constituent identities. The 2007 Robinson alignment article DOI 10.1186/1471-2105-8-419 describes parasite replicate data and is not established as provenance for this spike-in set.",
+      "decision": "Hold as possible auxiliary GC alignment/input fixture, not a molecular identification benchmark. No raw CDF bytes downloaded or assessed; no third-party code executed."
+    },
+    "nrc": {
+      "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+      "dataset": "https://doi.org/10.4224/40003458",
+      "finding": "Original article metadata retrieved again; direct dataset DOI inaccessible, no new uniquely labelled spike-test raw member found."
+    },
+    "ci": {
+      "run_id": 50104116368,
+      "latest_run_unchanged": true,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "artifact_bytes_redownloaded": false
+    },
+    "local_access": "Fresh socket DNS checks for bioconductor.org, bioc-release.r-universe.dev, raw.githubusercontent.com and nrc-digital-repository.canada.ca all returned temporary failure. GitHub text and directory metadata accessible.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No new science score; maintain NRC/KCL and previously established standard-mix priorities; no tool expansion."
   }
 }
