@@ -4632,4 +4632,43 @@
     "private_data_accessed": false,
     "third_party_code_executed": false
   }
+,
+  "latest_targetsearch_standard_mixture_provenance_review_2026_12_17": {
+    "date_utc": "2026-12-17",
+    "scope": "Civilian analytical standard-mixture provenance review only; no independent recognition test.",
+    "main_observed": "0566117fe23fc498c95dea09dd12927c4a8c671d",
+    "ci": {
+      "run_id": 49950753625,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49950753625",
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_expired": 0,
+      "artifact_contents": "Previously audited, not downloaded again.",
+      "newer_run": false,
+      "registry_files_read": 7
+    },
+    "targetsearch": {
+      "paper": "https://doi.org/10.1186/1471-2105-10-428",
+      "paper_fulltext": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3087348/",
+      "published_year": 2009,
+      "metadata": "https://metabolonote.jp/SE132%3A/DS1",
+      "source_archive_title": "Mixture Dilution Series for Pre-processing Validation",
+      "source_archive_host": "http://prime.psc.riken.jp",
+      "reported_acquisitions": 27,
+      "reported_standard_compounds": 44,
+      "reported_mixture_groups": 3,
+      "composition_table": "https://pmc.ncbi.nlm.nih.gov/articles/instance/3087348/bin/1471-2105-10-428-S1.TXT",
+      "sample_file_mapping": "https://pmc.ncbi.nlm.nih.gov/articles/instance/3087348/bin/1471-2105-10-428-S3.TXT",
+      "finding": "Paper reports GC-TOF/MS standard mixtures measured at RIKEN, separately from the software developer's laboratory. Supplement 1 lists known added standards and proportions; supplement 3 explicitly links NetCDF filenames to mixture and measurement day. Both supplement requests returned browser verification, not file bytes. The Metabolonote dataset-level index reports 27 chromatograms; its S1/M1 entry refers to an Arabidopsis sample, so the dataset-level record cannot establish individual standard file identities. Paper CC BY 2.0 does not itself establish original chromatogram or reference-library redistribution rights. No actual archive member, acquisition identity, EI conditions or derivative identity verified.",
+      "package_distinction": "https://www.bioconductor.org/packages/release/data/experiment/html/TargetSearchData.html describes a different E. coli example dataset; do not substitute its files for the original standard mixtures.",
+      "decision": "Hold as auxiliary standard-mixture candidate. If public bytes become accessible, verify supplements 1/3, matching raw CDF members, rights, measured derivative identity, EI conditions and independent reference acquisitions before scoring. Do not score biological samples, infer negatives from unlisted compounds, or use software-generated peak assignment as independent truth. Keep NRC and qualified gas-phase references ahead of this candidate."
+    },
+    "nrc": "Original paper and data availability retrieved; DOI landing failed this run. No new file mapping; no change to admission.",
+    "local_access": "Fresh socket DNS checks: Dryad, Zenodo, doi.org, prime.psc.riken.jp, PMC and data.nist.gov all returned temporary name-resolution failure. No raw files downloaded.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
+  }
 }
