@@ -1415,25 +1415,24 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 50257045248,
+    "run_id": 50337034467,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "d8e32c4ef1d38fca8e95c1f0d9f589236b0d03a8",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50257045248",
+    "head_sha": "0790a09c2efad162383985ebc3e3fef7cf286c5b",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50337034467",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_18_0828",
-    "previous_scheduled_run_id": 50201979097,
-    "previous_scheduled_run_created_at_utc": "2026-12-18T01:32:30Z",
-    "latest_scheduled_run_id": 50257045248,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_18_1621",
+    "previous_scheduled_run_id": 50257045248,
+    "previous_scheduled_run_created_at_utc": "2026-12-18T08:28:05Z",
+    "latest_scheduled_run_id": 50337034467,
     "resource_records": 170,
     "checked_date_utc": "2026-12-18",
-    "main_at_check": "d8e32c4ef1d38fca8e95c1f0d9f589236b0d03a8",
-    "scope": "Ten artifact ZIP SHA-256/CRC/JSON checks and ten job logs; 27 software regressions; 140/170 reachable. No independent measured-species validation.",
-    "created_at_utc": "2026-12-18T08:28:05Z",
-    "schedule_interval_seconds": 24935,
-    "regression_log_timestamp_utc": "2026-12-18T08:28:19.5576829Z"
+    "main_at_check": "67b918be3eb6c2f582463ddcfaa3a06948200020",
+    "scope": "Prior full ZIP SHA-256/CRC/JSON audit and regression log (27 software tests; 142/170 resources reachable). This round rechecked jobs and artifact digest metadata only; not a new scientific validation.",
+    "created_at_utc": "2026-12-18T16:21:44Z",
+    "schedule_interval_seconds": 28419
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -5637,5 +5636,31 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Preserve independent measured sample queue and prior evidence; no permission or workflow change."
+  },
+  "latest_ci_pointer_repair_and_modality_screen_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "main_observed": "67b918be3eb6c2f582463ddcfaa3a06948200020",
+    "ci": {
+      "run_id": 50337034467,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_unchanged": 10,
+      "registry_files_parsed": 7,
+      "prior_audit_field": "latest_ci_schedule_artifact_audit_2026_12_18_1621",
+      "repair": "Corrected stale pointer 50257045248 to latest already-audited run 50337034467; historical audit retained. No duplicate ZIP download or test execution."
+    },
+    "source_screen": {
+      "url": "https://doi.org/10.5061/dryad.zgmsbccmz",
+      "released": "2024-11-21",
+      "finding": "Dryad version lists 8.81 MB, one README, one GenBank file and seven CSVs. README describes chromatographic data as GC-FID and processed output, not scan-level EI mass spectra. The study's mention of a 98-component terpene standard mixture does not establish independently labeled deposited GC-EI-MS query spectra. Exclude from primary validation queue; no data downloaded or rights inferred."
+    },
+    "nrc": "Public publisher and PMC search index reconfirm DOI 10.4224/40003458; DOI resolver and DataCite record unavailable through web lookup; no unique raw-member linkage.",
+    "local_access": "Fresh DNS lookups for zenodo.org, api.datacite.org, nrc-digital-repository.canada.ca and datadryad.org returned temporary failure in name resolution.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No scientific score or new registration; preserve existing validation queue and permission settings."
   }
 }
