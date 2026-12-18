@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -1430,9 +1430,9 @@
     "resource_records": 170,
     "checked_date_utc": "2026-12-17",
     "main_at_check": "af6b6807c1632319c62008a7447c8de978570c5e",
-    "scope": "Ten ZIP SHA-256/CRC/JSON checks; 10 jobs successful; 27 software regressions; 142/170 reachable; actual schedule run creation timestamp unavailable. No independent measured-species validation.",
-    "created_at_utc": null,
-    "schedule_interval_seconds": null,
+    "scope": "Prior ten ZIP SHA-256/CRC/JSON checks; 10 jobs successful; 27 software regressions; 142/170 reachable; actual creation timestamp recovered in subsequent repository runs API review. No independent measured-species validation.",
+    "created_at_utc": "2026-12-17T22:14:23Z",
+    "schedule_interval_seconds": 19977,
     "regression_log_timestamp_utc": "2026-12-17T22:14:35.0750410Z"
   },
   "latest_ci_artifact_audit_2026_12_10": {
@@ -5152,5 +5152,51 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_gcgc_alignment_public_source_review_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "scope": "Civilian environmental analytical spectroscopy, metadata and source/license audit only",
+    "main_observed": "0b95346bc203ca4f9bd2dd5e0b6623bd2088b141",
+    "ci": {
+      "latest_observed_run": 50201979097,
+      "head_sha": "0b95346bc203ca4f9bd2dd5e0b6623bd2088b141",
+      "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50201979097",
+      "created_at_utc": "2026-12-18T01:32:30Z",
+      "event": "schedule",
+      "repository_list_status": "queued",
+      "jobs_successful_at_second_check": 8,
+      "jobs_queued_at_second_check": 2,
+      "artifacts_listed": 8,
+      "artifacts_expired": 0,
+      "artifact_bytes_audited": false,
+      "previous_completed_run": 50170573914,
+      "previous_completed_created_at_utc": "2026-12-17T22:14:23Z",
+      "interval_seconds": 11887,
+      "registry_files_parsed": 7,
+      "note": "Repository run list status and detailed jobs differ; keep last fully audited pointer and defer artifact byte audit until complete. No rerun."
+    },
+    "source": {
+      "paper": "https://doi.org/10.1093/bib/bbag458",
+      "published": "2026-09-02",
+      "data": "https://doi.org/10.5281/zenodo.18833682",
+      "supplement": "https://doi.org/10.5281/zenodo.20510279",
+      "software": "https://github.com/r3bryk/jAligner4GCxGC",
+      "software_license": "MIT; LICENSE blob ed17d11388f9d185945e68fb722938c54874684e",
+      "readme_blob": "d5492ed99a5b65860d4b375de095d6d2202c6142",
+      "finding": "Published environmental GC×GC-EI-MS peak-alignment comparison uses >150 reference compounds added to three indoor dust matrices at three levels, with procedural blank and standard runs. Article points to supplementary Table S2 (reference mixture) and S4 (sample design). The Julia method consumes processed peak tables, not a drop-in one-dimensional raw-scan Py-GC/MS pipeline. Commercial library assignments are not independent truth; absent spike does not prove absence in native dust. Zenodo records and DataCite endpoints not retrievable; archive inventory, dataset-specific license, exact sample/member linkage and independent open reference coverage not verified. No software execution or install.",
+      "decision": "Candidate for auxiliary cross-sample alignment/standard identity provenance review only; not a polymer-evolved gas benchmark or approved tool. No new registry entry."
+    },
+    "nrc": {
+      "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+      "dataset": "https://doi.org/10.4224/40003458",
+      "finding": "Rechecked paper data availability; no new uniquely mapped raw spike-test member. Only feed-polymer classification if admitted."
+    },
+    "local_access": "Fresh DNS checks of zenodo.org, api.datacite.org, nrc-digital-repository.canada.ca and raw.githubusercontent.com all returned temporary resolution failure.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No duplicate evaluation or tool expansion. Maintain independent measured sample priority; audit pending scheduled artifacts once complete."
   }
 }
