@@ -5472,5 +5472,45 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_galaxy_metams_and_atmospheric_label_review_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "scope": "Civilian analytical spectroscopy; public metadata screening only",
+    "main_observed": "6125a2154a37e717095b38356e7758c4029c5ba1",
+    "ci": {
+      "run_id": 50257045248,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_unchanged": 10,
+      "registry_files_parsed": 7,
+      "prior_full_audit_preserved": true,
+      "artifact_bytes_redownloaded": false
+    },
+    "sources": {
+      "galaxy_metams": {
+        "dataset": "https://doi.org/10.5281/zenodo.16538501",
+        "published": "2025-07-28",
+        "tutorial": "https://galaxyproject.github.io/training-material/topics/metabolomics/tutorials/gcms/tutorial.html",
+        "original_paper": "https://doi.org/10.1111/j.1365-313X.2012.04982.x",
+        "finding": "Six alg*.mzML files listed, plus sampleMetadata.tsv, reference_alkanes.csv and W4M0004_database_small.msp. Official tutorial identifies the sample table as biological sample/class metadata, alkane table as retention-index calibration, and MSP as in-house measured metabolite-standard reference library. None establishes independent constituent identity in each of the six algae query samples. The standard reference library is not a labelled independent query collection. Record page direct retrieval failed; indexed file listing and tutorial text reviewed. Raw bytes, data-specific license and acquisition conditions not verified.",
+        "decision": "Possible file-format/workflow interoperability material only, not a gas-component identification benchmark; no execution or new tool registration."
+      },
+      "toronto_opftir": {
+        "dataset": "https://doi.org/10.5683/SP2/SLNXHF",
+        "catalog": "https://datasetcatalog.nlm.nih.gov/dataset?q=0000124812",
+        "published": "2021-05",
+        "reported_license": "CC BY 4.0",
+        "finding": "Catalog describes retrieved atmospheric mole-fraction time series from November 2017 to March 2021 plus meteorological data. It does not establish access to raw absorbance spectra paired with independent constituent labels; retrieval outputs must not be used as independent truth.",
+        "decision": "Not admitted to measured gas spectrum evaluation."
+      }
+    },
+    "nrc": "Original study data availability statement reconfirmed; DOI https://doi.org/10.4224/40003458 direct retrieval failed; no new sample-to-member linkage.",
+    "local_access": "Fresh socket DNS checks for zenodo.org, api.datacite.org, nrc-digital-repository.canada.ca and raw.githubusercontent.com all failed with temporary name-resolution error.",
+    "decision": "No scientific or software acceptance change. Preserve existing CI evidence and prioritize a genuinely independently labelled public measured query over more resource enumeration.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
