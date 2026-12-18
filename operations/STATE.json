@@ -5663,4 +5663,28 @@
     "third_party_code_executed": false,
     "decision": "No scientific score or new registration; preserve existing validation queue and permission settings."
   }
+,
+  "public_gas_reference_asset_exclusions_2026_12_18": {
+    "independent_measured_mixture_admissions": 0,
+    "method": "Read-only public-source artifact review; no PPCA model run.",
+    "purdue": {
+      "doi": "10.4231/06W5-J904",
+      "workbook_sha256": "9422936a5af222ff0618fbc4bf2bf0a12052f1dff77686f29ee00c9f3f348f8a",
+      "classification": "Paired field concentrations only; no wavelength-resolved arrays in the deposit.",
+      "figure_7_workbook_replay": {
+        "N2O_pairs": 363,
+        "CO2_pairs": 326,
+        "N2O_mean_relative_bias_percent": 1.336,
+        "CO2_mean_relative_bias_percent": -0.87
+      },
+      "limitations": "Published unfiltered CO2 n=327 differs from workbook n=326. Report separately. The lab spectral traces and their per-scan mixture and blank mapping are not in the audited files."
+    },
+    "specquant": {
+      "doi": "10.1177/00037028231169304",
+      "archive_sha256": "1b4e960f18091acde5bf39ec7ef8965e7a908bdb47899569b00c6d300c319de2",
+      "classification": "Five numeric members documented as simulated; not the 14 measured spectra described in the paper.",
+      "scope": "OLS replay of synthetic coefficients is a numerical control, not identification or concentration validation."
+    },
+    "next": "Keep KCL pending until original frame-to-cylinder and independent blank linkage is established."
+  }
 }
