@@ -5512,5 +5512,59 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_gcduo_fixture_provenance_followup_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "scope": "Public civilian analytical chemistry metadata follow-up to 2026-12-14; no new benchmark",
+    "main_observed": "22c01c0d5724395de14621713c7a876ff1bee6fc",
+    "ci": {
+      "run_id": 50257045248,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_unchanged": 10,
+      "registry_files_parsed": 7,
+      "prior_full_audit_preserved": true,
+      "artifact_bytes_redownloaded": false
+    },
+    "sources": {
+      "original_standard": {
+        "doi": "https://doi.org/10.7910/DVN/KA5BTU",
+        "catalog": "https://datasetcatalog.nlm.nih.gov/dataset?q=0000113582",
+        "reported_license": "CC0 1.0 (NLM catalog; primary Dataverse record/API unavailable)",
+        "finding": "Catalog confirms 36-compound fragrance/allergen mixture and replicate acquisitions. Already registered in Dec 14 audit; not new. GcDUO trained on this dataset."
+      },
+      "fixtures": {
+        "url": "https://github.com/mariallr/GcDuo/tree/main/test/testData",
+        "tree_sha": "b23069c1c44411bca35f29caac8f6102c21d8b01",
+        "files": [
+          {
+            "name": "CalCurve_1ppb_A.cdf",
+            "bytes_listed": 23064028,
+            "git_blob_sha": "c1ce5a100a7f7daa3be01294b544a9a4773c087d"
+          },
+          {
+            "name": "CalCurve_1ppb_B.cdf",
+            "bytes_listed": 22064900,
+            "git_blob_sha": "4458aa0c36c6733dc25db434ef21d1a00b56c7fa"
+          }
+        ],
+        "test_script": "https://github.com/mariallr/GcDuo/blob/main/test/test.Rmd",
+        "crosscheck": "https://gcimage.com/docs/quick-start-demo/quick-start-demo-2.html",
+        "finding": "Actual repository directory and Rmd text inspected. Test file names overlap the fragrance calibration demonstration nomenclature; the A file is explicitly named in the GC Image guide. Cannot establish byte identity to Dataverse members or independent validation origin from names alone. Treat as potential training-set overlap until acquisition provenance and original files are compared. GPL declaration applies to software; fixture-specific rights not established. No CDF bytes obtained; Git blob identifiers are not independently verified content hashes."
+      },
+      "separate_validation": {
+        "paper": "https://doi.org/10.1093/bib/bbaf080",
+        "dataset": "https://doi.org/10.5281/zenodo.13947810",
+        "finding": "Article reconfirms separate prepared QC mixture and Zenodo data availability. Record still inaccessible; no mapping of validation acquisition to deposited file or data-specific license."
+      }
+    },
+    "nrc": "Original paper index confirms DOI; fresh DOI retrieval failed; no unique member-to-feed linkage.",
+    "local_access": "Fresh socket lookups for zenodo.org, api.datacite.org, nrc-digital-repository.canada.ca, raw.githubusercontent.com and dataverse.harvard.edu returned temporary name-resolution failure.",
+    "decision": "Do not count fixture files as independent specimens, acquire under unverified data rights, or add an equivalent tool. Prioritize file-level label admission on the separate validation release or another genuinely independent published specimen; no score or software change.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
