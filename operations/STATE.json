@@ -5257,5 +5257,42 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_cross_instrument_alkane_source_review_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "scope": "Public civilian analytical spectroscopy source and evidence metadata only",
+    "main_observed": "8475f79cacef3a12e5b4725d2ca2ea1fc013b8bc",
+    "source": {
+      "dataset": "https://doi.org/10.17632/24yygg4c7d.1",
+      "landing_page": "https://data.mendeley.com/datasets/24yygg4c7d/1",
+      "published": "2025-11-26",
+      "license": "CC BY 4.0 as declared on deposit page; file-specific provenance pending",
+      "reported_spectra": 3303,
+      "reported_instruments": 4,
+      "finding": "Landing page describes an Excel table of replicate EI mass spectra, not independently acquired 3303 physical samples. The acquisition description distinguishes standard-mixture measurements in two labs from a third source with multiple scans of the same chromatographic peak. Do not count individual scans as separate specimens; do not pool provenance sources. The description gives differing lower alkane bounds (C8 and C7); actual table labels and counts not verified. Dataset inventory API inaccessible. No file bytes or independent labels verified. Restrict any later review to civilian reference-standard subset; exclude forensic-source subset. Not an evolved-gas mixture benchmark.",
+      "decision": "Hold at metadata admission stage; do not expand registry or run model. No score and no claim of completed integration."
+    },
+    "nrc": {
+      "dataset": "https://doi.org/10.4224/40003458",
+      "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+      "finding": "Paper indexed data availability rechecked; DOI open failed and full PMC retrieval returned verification page. No new unique raw member mapping."
+    },
+    "ci": {
+      "run_id": 50201979097,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "artifact_bytes_redownloaded": false,
+      "prior_full_audit_preserved": true
+    },
+    "local_access": "Fresh DNS checks of data.mendeley.com, api.mendeley.com, nrc-digital-repository.canada.ca and zenodo.org returned temporary resolution failure.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Keep existing independent labelled measured sample queue; no duplicate CI validation or changes to permissions."
   }
 }
