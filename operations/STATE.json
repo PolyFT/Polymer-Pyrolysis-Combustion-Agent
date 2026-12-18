@@ -5755,5 +5755,37 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No new tools or model runs; keep prior scientific evidence and exclusions; no permission changes."
+  },
+  "latest_ncar_catalog_license_reconciliation_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "scope": "Public catalog provenance and license reconciliation; no scientific analysis or executable changes.",
+    "main_observed": "297c22048fb7e066ebd4337b391e0875741ead80",
+    "source": {
+      "doi": "10.5065/wwxr-tp19",
+      "release": "2021-12-07 version 2",
+      "catalog": "https://data.ucar.edu/en/dataset/ncar-acom-ftir-atmospheric-composition-dataset",
+      "resolved_deposit": "https://zenodo.org/records/15501660",
+      "policy": "https://ndacc.larc.nasa.gov/data/use-agreement",
+      "policy_revised": "2021-02-18",
+      "finding": "UCAR description and Zenodo description report CC0 for DHF data; UCAR legal-constraints field instead says CC BY 4.0. NDACC policy gives explicit file-level license or DATA_RULES_OF_USE precedence. Zenodo lists ftir.xml (36.9 kB) and ftir.zip (4.1 GB); published MD5 values are metadata, not independently verified.",
+      "decision": "Do not assume uniform CC0 or redistribute. Previous exclusion stands: raw spectrum and independently labeled query evidence not established. No files acquired. Record discrepancy without overriding earlier historical evidence."
+    },
+    "ci": {
+      "run_id": 50383691269,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digests_match_prior": 10,
+      "registry_json_files_parsed": 7,
+      "registry_records": 170,
+      "prior_audit": "latest_ci_schedule_artifact_audit_2026_12_18_2038",
+      "repeat_downloads": 0
+    },
+    "duplicate_screen": "Zenodo 21257250 already screened on 2026-12-16; no new entry.",
+    "local_access": "Fresh socket DNS queries for zenodo.org, api.datacite.org, nrc-digital-repository.canada.ca and datadryad.org returned temporary resolution failures.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
