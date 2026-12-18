@@ -5427,5 +5427,50 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_pycompound_mstune_benchmark_provenance_review_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "scope": "Public civilian analytical spectroscopy, literature and benchmark provenance only",
+    "main_observed": "696578dff452cdda17ac1b31ef7669efb59f1be9",
+    "sources": {
+      "pycompound": {
+        "paper": "https://doi.org/10.3390/metabo16080585",
+        "published": "2026-08-18",
+        "license": "MIT software license verified from https://github.com/hdlugas/pycompound/blob/main/LICENSE, blob 37caae72a9889f57897e7eb8e2fcc700946fb022",
+        "finding": "Authors report 23,721 WebBook EI reference spectra and 21,516 NIST08 replicate query spectra representing 12,850 compound identities. Library-absent query identities excluded. Query labels used to select best settings, then same queries scored; section 2.10 explicitly states no independent test or nested cross-validation. These are literature-reported closed-set counts, not PPCA data or results."
+      },
+      "mstune": {
+        "paper": "https://doi.org/10.3390/metabo16060428",
+        "published": "2026-06-18",
+        "finding": "Reuses same WebNIST/NIST08 query-reference collection; five-fold splitting at spectrum level may place replicate compound identities in multiple folds (section 2.4). Not a second independent benchmark."
+      },
+      "archive": {
+        "url": "https://zenodo.org/records/12786324",
+        "published": "2024-07-20",
+        "version": "V1.0",
+        "indexed_files": [
+          "GCMS_NIST_WebBook_reference_library.csv (34.3 MB; reported MD5 30aec2eb30c0ba8bca1c8a9acd9aa0c8)",
+          "LCMS_GNPS_reference_library.csv (117.0 MB)"
+        ],
+        "finding": "Indexed Zenodo listing shows two reference CSVs only; no separately identified NIST08 replicate query file. Direct record fetch failed. Three-column peak table lacks acquisition provenance in described schema. Do not infer public access or redistribution rights to commercial NIST08 records from article or MIT code license. No archive bytes obtained."
+      }
+    },
+    "decision": "Methodology comparator only. Do not register additional executable tool, download commercial query spectra, tune on the existing small holdout, or report these counts as independent PPCA validation. Existing fixed no-tuning baseline and independent labelled measured specimen admission remain priorities. No new science or library score.",
+    "nrc": "Original paper data availability statement verified; DOI 10.4224/40003458 direct access failed; no unique member-to-feed label recovered.",
+    "ci": {
+      "run_id": 50257045248,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_unchanged": 10,
+      "registry_files_parsed": 7,
+      "prior_full_audit_preserved": true,
+      "artifact_bytes_redownloaded": false
+    },
+    "local_access": "Fresh socket DNS queries for zenodo.org, api.datacite.org, nrc-digital-repository.canada.ca and raw.githubusercontent.com all returned temporary failure.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
