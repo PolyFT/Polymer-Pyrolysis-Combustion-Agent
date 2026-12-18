@@ -5295,4 +5295,56 @@
     "third_party_code_executed": false,
     "decision": "Keep existing independent labelled measured sample queue; no duplicate CI validation or changes to permissions."
   }
+,
+  "latest_mscidecipher_example_provenance_review_2026_12_18": {
+    "date_utc": "2026-12-18",
+    "scope": "Civilian analytical spectroscopy metadata and data admission only",
+    "main_observed": "a0b4e91521708bc8176e69a28ccdeb0c6f905b17",
+    "ci": {
+      "latest_observed_run": 50201979097,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "artifact_bytes_redownloaded": false,
+      "prior_full_audit_preserved": true
+    },
+    "source": {
+      "name": "MSdeCIpher",
+      "paper": "https://doi.org/10.3390/metabo14010010",
+      "first_published": "2023-12-22",
+      "repository": "https://github.com/Pohnert-Lab/MSdeCIpher",
+      "software_license_declared": "AGPL-3, DESCRIPTION blob 1c73e8baa1c011c6c4bba48ea8420177b1ff92df; not a separate data license",
+      "example_inventory": [
+        {
+          "file": "EI_spectra.csv",
+          "bytes": 1635771
+        },
+        {
+          "file": "CI_spectra.csv",
+          "bytes": 1827048
+        },
+        {
+          "file": "retention times.csv",
+          "bytes": 378
+        }
+      ],
+      "metadata_blob": "6c3799f97bccd145877b07b039e1c851b7ce38a7",
+      "finding": "Actual retention-time table read via repository: 23 numeric standard IDs with paired EI/CI retention times, not explicit compound names or scan-level identities. Paper describes deconvoluted peak-list inputs and a separate algal study (MTBLS1104); no verified correspondence between paper standard identities and repository example rows. No raw scan files listed in example directory. EI/CI are complementary distinct ionization modes; not independent ground truth by themselves.",
+      "decision": "Do not admit as current EI-only or gas-phase IR independent validation; no new tool registration, no spectral bytes acquired, no code executed. Separate data license and exact sample linkage unresolved."
+    },
+    "nrc": {
+      "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+      "dataset": "https://doi.org/10.4224/40003458",
+      "finding": "Fresh publisher search and DOI/DataCite attempts: paper provides physical-mixture examples but no uniquely mapped raw member was established; DOI and DataCite inaccessible. Feed labels only."
+    },
+    "local_access": "Fresh DNS checks for nrc-digital-repository.canada.ca, api.datacite.org, zenodo.org and raw.githubusercontent.com all failed temporarily.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No duplicate CI validation, no scope or permission changes; retain independent measured sample priority."
+  }
 }
