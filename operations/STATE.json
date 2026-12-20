@@ -5978,5 +5978,46 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Keep public-only admission queue; no duplicate model runs, code, workflow or permission changes."
+  },
+  "latest_public_phase_and_signal_admission_review_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian environmental and polymer analytical spectroscopy; source admission only.",
+    "verified_main_before_update": "0255fc3e17aafcedd4466e181b62a8158e6ec376",
+    "latest_run_id": 50585117674,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50585117674",
+    "run_created_utc": "2026-12-20T05:17:16Z",
+    "jobs_successful": 10,
+    "artifact_metadata_count": 10,
+    "artifact_digests_match_previous": true,
+    "artifact_bytes_rechecked": false,
+    "registry_files_parsed": 7,
+    "registry_records": 170,
+    "source_review": {
+      "nrc": {
+        "doi": "10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Repository DOI not reachable through web lookup; local DNS also failed. No new unique feed-label/member mapping; feed label is not gas-species ground truth."
+      },
+      "household_emissions": {
+        "doi": "10.5281/zenodo.10970006",
+        "paper": "https://amt.copernicus.org/articles/17/2401/2024/",
+        "release": "2024-04-14",
+        "finding": "Public file metadata includes Mean_Spectra.csv; original article methods identify transmission FTIR of particulate matter retained on filters. Functional-group estimates and separate filter GC-MS observations do not establish gas-phase molecular labels. Exclude from gas test; no raw file or dataset-specific rights verified."
+      },
+      "juelich": {
+        "doi": "10.26165/JUELICH-DATA/IMGXDV",
+        "source": "https://datapub.fz-juelich.de/slcs/spectra/index.html",
+        "release": "2025, v1",
+        "license": "CC BY 4.0 per source",
+        "finding": "Forward-calculated atmospheric radiance/brightness temperature, not experimental gas-cell absorbance. Exclude from measured reference and query evaluation; metadata only."
+      }
+    },
+    "local_access": "Fresh DNS resolution attempts for zenodo.org, datadryad.org and nrc-digital-repository.canada.ca all failed temporarily (EAI_AGAIN).",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Retain NRC unique sample mapping, Dryad and KCL admission queue. Do not repeat prior benchmarks or add new code/workflow for modality exclusions."
   }
 }
