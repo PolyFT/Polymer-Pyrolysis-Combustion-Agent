@@ -6400,5 +6400,46 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Retain independent public sample queue. No code, workflow, permissions or scientific metric changes."
+  },
+  "latest_mzrtsim_simulation_provenance_review_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian analytical spectroscopy; metadata review only",
+    "main_observed": "42460d3ae7af9e51bf7034c49b03b7a3db341c29",
+    "ci": {
+      "latest_run_id": 50663996213,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50663996213",
+      "latest_run_confirmed": true,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "source_review": {
+      "mzrtsim": {
+        "paper": "https://doi.org/10.1021/acs.analchem.5c01213",
+        "published": "2025-08-05",
+        "archive": "https://doi.org/10.5281/zenodo.15733247",
+        "archive_version": "v5, 2025-06-24",
+        "software": "https://github.com/yufree/mzrtsim",
+        "documentation": "https://yufree.github.io/mzrtsim/",
+        "software_license_reported": "GPL-2",
+        "finding": "Publisher abstract, author documentation and data archive distinguish experimentally derived source reference spectra (MoNA/HMDB) from simulated chromatographic acquisitions. The mzML, truth tables and peak lists in this release are simulation outputs, not independent measured samples. Upstream record-level rights and archive-specific rights remain unchecked. Do not count as measured spectra, independent identification benchmark or new integrated tool; no download or execution. Existing software controls sufficient for current intake objective."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Publisher data availability again confirms NRC repository DOI; DOI fetch failed, no newly established unique member/feed label match."
+      }
+    },
+    "duplicate_sources": "GNPS MSHub fragrance standard, NIST WebBook processed library, Hefei NDACC and random gas sensor calibration were already reviewed; no duplicate registration or acquisition.",
+    "local_access": "Fresh socket DNS checks for NRC repository, DataCite API, Zenodo and Dryad all returned temporary resolution failure (Errno -3).",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive capability update. Maintain existing public-only independent sample queue; no code, workflow or permission changes."
   }
 }
