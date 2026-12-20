@@ -6248,5 +6248,52 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Preserve existing public-only independent sample queue. No new code, workflow, permissions, benchmark, or duplicate registration. Metadata review only."
+  },
+  "latest_nrc_followup_and_emp_method_provenance_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Civilian environmental spectroscopy, public source metadata and existing CI only",
+    "main_observed": "70e64fa75c058f72457c6ef38113e202edb93450",
+    "ci": {
+      "run_id": 50625969819,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50625969819",
+      "created_at_utc": "2026-12-20T12:36:13Z",
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "artifact_bytes_redownloaded": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "source_review": {
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "article": "https://doi.org/10.1021/acs.analchem.4c06775",
+        "finding": "Publisher and PMC confirm data DOI. Both DOI and DataCite API lookups failed; no unique labelled raw member located. Feed labels do not establish gas-component identity."
+      },
+      "nrc_followup": {
+        "paper": "https://doi.org/10.1021/acsmeasuresciau.6c00067",
+        "publication_online": "2026-07-18",
+        "article_license": "CC BY 4.0",
+        "finding": "Same group uses QCL-IR microscopy of nanoplastics in biological matrices, including autoencoder residual anomaly detection. The paper's associated data are available upon request. Solid/biological matrix imaging and no public raw sample release established; exclude from gas-phase sample admission. Do not transfer published detection results to PPCA."
+      },
+      "emp": {
+        "doi": "10.25345/C5F92D",
+        "methods": "https://github.com/biocore/emp/blob/master/methods/methods_release2.md#32-non-targeted-mass-spectrometry-analysis-by-gc-ms",
+        "methods_blob_sha": "a2905031b91490b1a543124a7643e249f4cddaa6",
+        "finding": "Original project methods 3.2.1–3.2.2.1 read directly via GitHub. Confirms NetCDF conversion, separate batch FAME and blank files, and exact location of manually validated metabolite result workbook. Environmental metabolite identities are obtained by EI and RI matches to augmented Agilent Fiehn RTL library, with NIST08 cross-check; manual review does not make these independent standard truth. Acquisition metadata may be in per-sample _GC_DatasetInfo.xml at MassIVE /other/. Retain only independently documented FAME standards and blanks as auxiliary candidates; specific file IDs, standard composition certificate, source conditions and raw bytes still unavailable. No method code executed."
+      },
+      "nist_demo": {
+        "source": "https://www.chemdata.nist.gov/dokuwiki/doku.php?id=ei_search_program_demo",
+        "page_last_modified": "2026-10-16",
+        "finding": "Official EI search demo v4.0 (127 MB) supports several raw formats and includes demonstration library. Full NIST26 library is separate. Free demo availability is not an open-source grant or unrestricted spectral data license; no download, execution or new tool registration."
+      }
+    },
+    "local_access": "Fresh local DNS checks for nrc-digital-repository.canada.ca, api.datacite.org, zenodo.org, datadryad.org and massive.ucsd.edu returned temporary name resolution failure.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No eligible independent sample or substantive capability update; retain queue, no model rerun or changes to code, workflows, permissions, scientific metrics."
   }
 }
