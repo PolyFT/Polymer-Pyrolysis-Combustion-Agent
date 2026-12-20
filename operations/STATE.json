@@ -6363,5 +6363,42 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Keep existing public-only queue; no repeated model tests, workflow or permissions changes."
+  },
+  "latest_standard_area_only_source_review_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian analytical spectroscopy metadata; no sample admission or scoring.",
+    "main_observed": "07796f5b57278dbde5d0205cf5f3de1d4c1b88b9",
+    "ci": {
+      "latest_run_id": 50663996213,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50663996213",
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "source_review": {
+      "trillium": {
+        "doi": "https://doi.org/10.5061/dryad.hhmgqnkcz",
+        "paper": "https://doi.org/10.1002/ece3.6101",
+        "published": "2021-02-03",
+        "catalog": "https://datadryad.org/dataset/doi:10.5061/dryad.hhmgqnkcz",
+        "finding": "Original data landing page specifies a five-component FAME standard and 70 eV GC-MS, but the only GC-MS file listed (GC_MS_Trillium.xlsx, 64.03 KB) contains integrated standard/sample peak areas, response factors and calculated concentrations; no scan-level m/z intensity arrays or raw acquisition files are listed. LC-MS tables are a separate modality. Therefore exclude from spectral identification or independent gas-mixture scoring. Dataset-specific grant not visible in retrieved page; file download requires login, no data bytes acquired."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Original paper confirms data DOI; DOI retrieval failed again. No new unique measured feed-member linkage."
+      }
+    },
+    "duplicate_sources": "PNNL.data/1902325, TargetSearch, GcDUO, MoNA catalog and NIST/EPA SRD35 previously assessed; no duplicate registration or downloads.",
+    "local_access": "Fresh local socket DNS resolution of NRC repository, DataCite API, Dryad and Zenodo failed with temporary EAI_AGAIN.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Retain independent public sample queue. No code, workflow, permissions or scientific metric changes."
   }
 }
