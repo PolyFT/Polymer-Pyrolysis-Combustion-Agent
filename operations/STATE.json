@@ -6019,5 +6019,59 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Retain NRC unique sample mapping, Dryad and KCL admission queue. Do not repeat prior benchmarks or add new code/workflow for modality exclusions."
+  },
+  "latest_csu_ep_asset_and_pds_reference_screen_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian analytical spectroscopy metadata and source rights only",
+    "main_observed": "62c022e8f87ddce915494d3e3d16686e35ba6b72",
+    "ci": {
+      "latest_run_id": 50585117674,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50585117674",
+      "head_sha": "825e188fe6f01c1f401583c25247adae6dd0903c",
+      "created_at_utc": "2026-12-20T05:17:16Z",
+      "jobs_successful": 10,
+      "unexpired_artifacts": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "artifact_bytes_redownloaded": 0,
+      "registry_files_parsed": 7,
+      "registry_records": 170,
+      "main_head_has_no_push_or_schedule_run_returned": true
+    },
+    "source_review": {
+      "csu_ep": {
+        "registry_id": "csu-ep",
+        "already_registered": true,
+        "paper": "https://doi.org/10.1021/acs.analchem.6c01233",
+        "first_online": "2026-07-20",
+        "source": "https://github.com/tingxiecsu/CSU-EP",
+        "readme_blob": "30252e1462ecbc5e51c453748b04b64f13dea835",
+        "data_card": "https://huggingface.co/datasets/Ting20251112/CSU-EP-DB",
+        "file_list": "https://huggingface.co/datasets/Ting20251112/CSU-EP-DB/tree/main",
+        "file_list_displayed_revision": "d04eab9",
+        "reported_dataset_card_license": "Apache-2.0",
+        "reported_assets": "csu-ep.db 16.3 GB; metabodb.db 2.32 GB; references_index.bin 8.07 GB; total 26.7 GB",
+        "finding": "Repository root listing has no explicit LICENSE file. Dataset card's declared Apache-2.0 is not a verified grant for code, checkpoints, upstream NIST-dependent assets or individual database contents. Paper reports 2.24 million NEIMS-predicted spectra, not measured standards. Published NIST replib results are author-reported, not PPCA validation; no gated library acquired. Hosted demo sleeping; no invocation or uploads. Existing registered entry unchanged pending component-specific rights and independent civilian test eligibility."
+      },
+      "pds": {
+        "doi": "10.17189/1518949",
+        "bundle_version": "4.0",
+        "catalog": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alab.hydrocarbon_spectra&version=4.0",
+        "file_catalog": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/hydrocarbon/hydrocarbon.html",
+        "rights_policy": "https://science.data.nasa.gov/about/license",
+        "finding": "Public catalog describes laboratory absorption cross sections with species and condition metadata in CSV/XML; reference-only candidate, not an independently labeled polymer-release mixture benchmark. Dataset-specific grant and original bytes not checked; NASA-hosted third-party laboratory data are not automatically CC0. No admission or scoring."
+      },
+      "nrc": {
+        "doi": "10.4224/40003458",
+        "finding": "DOI web resolver unavailable; original PMC article returned browser verification. No new unique feed/member mapping."
+      },
+      "repeat": "Purdue 10.4231/06W5-J904 previously audited at file level in LOCAL-INTEGRATION.md, concentration tables not raw spectra; flow matching synthetic and GCMS-ID predicted sources already classified. No duplicate registration."
+    },
+    "local_access": "Fresh DNS queries to nrc-digital-repository.canada.ca, datadryad.org, zenodo.org and atmos.nmsu.edu returned EAI_AGAIN; source-byte admission remains blocked in this environment.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Maintain existing public-only queue; no code, workflow, permissions or scientific metric changes. Metadata review only."
   }
 }
