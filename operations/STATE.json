@@ -5887,5 +5887,35 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Retain prior benchmark and public-only queue; no code, permissions, or workflow changes."
+  },
+  "latest_crds_modality_and_ci_review_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian analytical metadata screen and existing CI readback; no additional model runs.",
+    "main_observed": "cd9cb7217e0b1d9a077a773b715469da500112d2",
+    "ci": {
+      "run_id": 50552077099,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50552077099",
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_json_files_parsed": 7
+    },
+    "new_source_screen": {
+      "doi": "10.5281/zenodo.7687926",
+      "release_date": "2023-03-01",
+      "catalog": "https://zenodo.org/records/7687926",
+      "reported_method": "Cavity ring-down absorption spectra of four selected CO2 transitions in air near 2 micrometres; associated JQSRT 298 (2023), 108485.",
+      "decision": "Not a broadband mid-IR FTIR or independently labeled multicomponent polymer-release dataset. Metadata only; license and raw bytes not verified, no admission."
+    },
+    "repeat_sources": "UCB-GLOBES, HREI-MSDB, LC reference library, NCAR, VaporFit and Flow Matching already screened; no repeated registration or scoring.",
+    "nrc": "Original article https://doi.org/10.1021/acs.analchem.4c06775 confirms repository DOI; DOI open failed in current web lookup; no unique feed-to-member mapping.",
+    "local_network": "Fresh DNS lookups for zenodo.org, datadryad.org and nrc-digital-repository.canada.ca each returned temporary resolution failure.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Preserve current validation queue. No code, workflow, permissions, or scientific metric changes."
   }
 }
