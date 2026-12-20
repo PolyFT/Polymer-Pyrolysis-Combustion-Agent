@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -5856,5 +5856,36 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Retain public-only scientific queue; no permission changes or duplicate model tests."
+  },
+  "latest_mlnir_density_label_screen_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian analytical dataset metadata review only.",
+    "main_observed": "0bbf561fc68bd5031a0ec625f536487a12a29400",
+    "ci": {
+      "run_id": 50552077099,
+      "repository_latest_run_confirmed": true,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_json_files_parsed": 7,
+      "registry_records": 170
+    },
+    "source": {
+      "doi": "10.5281/zenodo.16783068",
+      "version": "1.0.1",
+      "catalog": "https://zenodo.org/records/16783068",
+      "paper": "https://doi.org/10.1016/j.chemolab.2023.104813",
+      "license_reported": "CC BY 4.0",
+      "finding": "The 208-sample NIR dataset lists raw intensity and processed derivative matrices, axes, and normalized density as its response. No independently documented component identities per measured mixture are established by the deposited file list. Do not treat density as molecular composition truth or admit to mid-IR gas identification validation. Metadata only; no file bytes or publisher checksums independently verified."
+    },
+    "nrc": "Original 2025 Analytical Chemistry paper confirms the same NRC DOI; resolver unavailable in current web lookup. No unique raw-member-to-feed identity established.",
+    "other": "Liquid-phase IR mixture and simulated gas mixture results are not independent measured gas evidence; no new registration.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Retain prior benchmark and public-only queue; no code, permissions, or workflow changes."
   }
 }
