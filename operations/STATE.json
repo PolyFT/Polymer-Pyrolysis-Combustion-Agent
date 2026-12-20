@@ -6073,5 +6073,54 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Maintain existing public-only queue; no code, workflow, permissions or scientific metric changes. Metadata review only."
+  },
+  "latest_public_ei_format_and_calibration_provenance_review_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian analytical data admission; metadata and existing CI only",
+    "main_observed": "7049f46dfd23333da92f4f0d59486c9481d6f9be",
+    "ci": {
+      "run_id": 50585117674,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50585117674",
+      "created_at_utc": "2026-12-20T05:17:16Z",
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "artifact_bytes_redownloaded": 0,
+      "registry_files_parsed": 7,
+      "registry_records": 170
+    },
+    "source_review": {
+      "mzpeak": {
+        "source": "https://data.mzpeak.org/v09/datasets/agilent-8890-gc-ei.html",
+        "release": "v09, files last changed 2026-10-03",
+        "original_accession": "https://www.ebi.ac.uk/metabolights/MTBLS11550",
+        "paper": "https://doi.org/10.7717/peerj.21226",
+        "reported_mzml_bytes": 16714394,
+        "publisher_sha256": "74a491caa30f7c845ca9818fa214d7af3000fe4fa0250905c3a47da2a3320612",
+        "terms": "https://www.ebi.ac.uk/about/terms-of-use/",
+        "finding": "One EI GC-MS acquisition EFWS-1 from a wolfberry tea metabolomics study is mirrored in two formats. Same acquisition is not independent validation; file-format fixture only, with no independent compound labels established. EMBL-EBI terms (2026-10-14 revision) preserve data-owner and third-party rights; source-specific grant not confirmed. Original accession page and paper full text could not be opened on this run. No bytes downloaded or hash independently verified."
+      },
+      "emp": {
+        "doi": "10.25345/C5F92D",
+        "accession": "MSV000083743",
+        "catalog": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=948bad7011a544eab485d2114cac22f0",
+        "paper": "https://doi.org/10.1038/s41564-022-01266-x",
+        "reported_license": "CC0 1.0; catalog marked Partial Public",
+        "finding": "Public metadata confirms EI, silylated environmental samples, and separate batch blanks and FAME calibration acquisitions. Catalog and paper report different mass range upper limits (550 and 600); resolve actual file conditions rather than assume. Only documented calibration and independent blanks are possible auxiliary GC-MS controls; library annotations of environmental samples are not independent truth. Dynamic file listing did not expose acquisition IDs in retrieved page, no raw bytes, no file-level labels or scoring."
+      },
+      "nrc": {
+        "doi": "10.4224/40003458",
+        "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+        "finding": "Original article confirms repository DOI, resolver unavailable in fresh lookup; no unique feed-to-member mapping."
+      },
+      "repeat": "EPA reference mirror, AMOS, GCxGC fragrance/allergen standard set and liquid-phase IR mixture sources already screened. No duplicate registration."
+    },
+    "local_access": "Fresh DNS queries to NRC, Dryad, Zenodo, DataCite, EBI FTP, mzPeak and MassIVE all returned EAI_AGAIN. No source bytes obtained.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Retain independent public sample queue; no repeat benchmarks, code, workflow or permissions changes. No new scientific result."
   }
 }
