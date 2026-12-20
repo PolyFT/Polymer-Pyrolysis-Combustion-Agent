@@ -6188,5 +6188,65 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Maintain existing public-only queue; no duplicate model evaluation, code, workflow or permission changes."
+  },
+  "latest_mona_catalog_partition_and_qc_source_review_2026_12_20": {
+    "date_utc": "2026-12-20",
+    "scope": "Public civilian analytical data metadata audit only",
+    "main_observed": "2203a1e2124a01865124c0fb9e090172d0f1d039",
+    "ci": {
+      "run_id": 50625969819,
+      "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50625969819",
+      "created_at_utc": "2026-12-20T12:36:13Z",
+      "repository_latest_run_confirmed": true,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_json_files_parsed": 7,
+      "registry_records": 170
+    },
+    "source_review": {
+      "mona": {
+        "catalog": "https://massbank.us/downloads",
+        "pubchem": "https://pubchem.ncbi.nlm.nih.gov/source/MassBank%20of%20North%20America%20%28MoNA%29",
+        "query_guide": "https://massbank.us/documentation/query",
+        "reported_catalog_counts": {
+          "all": 3605041,
+          "experimental": 1760688,
+          "in_silico": 3191104,
+          "gc_ms": 19752,
+          "predicted_gc_ei": 10089,
+          "experimental_honey_bee_dairy_gc_hrms_ei": 70
+        },
+        "reported_gc_ms_msp_size": "8.3 MB",
+        "finding": "Catalog query counts are not disjoint or additive: experimental plus in-silico exceeds all by 1,346,751. Do not infer experimental GC-EI count by subtracting predicted library from GC-MS count or treat GC-MS query as all experimentally confirmed EI. PubChem source page reports CC BY 4.0, but linked license pages yielded no readable lines and prior record-specific rights review remains controlling. Use source-specific rights, explicit ionization and provenance, structural/record deduplication before any reference intake. Alternate catalog domain readable in indexed web results; no archive bytes, actual API response, or checksum verified. Existing MoNA registration only."
+      },
+      "massbank": {
+        "release": "2026.11",
+        "published_utc": "2026-11-09T12:18:27Z",
+        "source": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11",
+        "finding": "GitHub release listing confirms latest remains 2026.11; no repeat census or download."
+      },
+      "qc": {
+        "doi": "10.5281/zenodo.22044257",
+        "source": "https://zenodo.org/records/22044257",
+        "release": "2026-08-21 v1",
+        "upstream": "https://doi.org/10.5281/zenodo.10732489",
+        "reported_assets": "Four mzML acquisitions named NIST 1957/1958, paired processed parquet and a filtered target-ion list; 3.7 GB total.",
+        "finding": "Indexed catalog identifies QC and visualization data, not independent polymer-release mixture ground truth. Filtered ion annotation is not independently certified molecular identity. Original release, acquisition conditions, sample-specific truth and rights not retrieved; no score or download. Auxiliary format/QC candidate only; do not use as independent benchmark."
+      },
+      "nrc": {
+        "doi": "10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Original article confirms repository DOI. Resolver failed again; no unique feed-label/member mapping. Feed label is not gas-phase molecular truth."
+      }
+    },
+    "local_access": "Fresh DNS queries for NRC, Dryad, Zenodo, massbank.us and mona.fiehnlab.ucdavis.edu returned temporary resolution failure.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Preserve existing public-only independent sample queue. No new code, workflow, permissions, benchmark, or duplicate registration. Metadata review only."
   }
 }
