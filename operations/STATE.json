@@ -6621,5 +6621,44 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine CI review only; reachability 140/170, 1087 unique candidate DOIs, not a scientific gain. Keep existing public-only independent sample queue. No code, workflow or permission changes."
+  },
+  "latest_public_voc_catalog_screen_2026_12_21": {
+    "date_utc": "2026-12-21",
+    "scope": "Public civilian analytical spectroscopy, metadata-only admission review",
+    "ci": {
+      "run_id": 50738615295,
+      "jobs_successful": 10,
+      "artifact_digests_match_prior_receipt": 10,
+      "artifacts_unexpired": 10,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "new_run": false,
+      "artifact_bytes_redownloaded": false
+    },
+    "massbank_release": "2026.11",
+    "source_review": {
+      "voc": {
+        "doi": "10.5281/zenodo.15042306",
+        "published": "2025-03-17",
+        "paper": "https://doi.org/10.1016/j.foodres.2025.116174",
+        "finding": "Public deposit lists only a 35.1 kB XLSX for a plant protein fermentation volatile-profile study; no wavelength/mass-resolved raw acquisition or independent standard-to-member label evidence established from metadata. Workbook contents and data-specific license not verified. Not admitted, no new tool registration."
+      },
+      "nrc": {
+        "doi": "10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Data availability statement reconfirmed; DOI retrieval failed. No new file-to-feed linkage."
+      },
+      "closed_path_v2": {
+        "url": "https://zenodo.org/records/21811447",
+        "finding": "Direct record retrieval failed, no new member or calibration-label evidence."
+      }
+    },
+    "local_access": "Fresh DNS probes of NRC repository, DataCite, Zenodo and Figshare API returned EAI_AGAIN.",
+    "decision": "No new eligible benchmark or capability change; retain previous queue and no repeat scoring.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
