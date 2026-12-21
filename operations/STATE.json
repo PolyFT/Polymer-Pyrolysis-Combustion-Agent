@@ -1415,24 +1415,24 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 50837733693,
+    "run_id": 50921341518,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "3f144873385d0bcac97dfffb0ef23668be6ea5c6",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50837733693",
+    "head_sha": "0bdc361b8ef43264878ab5407dfc31b6541b4fd6",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50921341518",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_21_1545",
-    "previous_scheduled_run_id": 50738615295,
-    "previous_scheduled_run_created_at_utc": "2026-12-21T05:53:15Z",
-    "latest_scheduled_run_id": 50837733693,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_21_2305",
+    "previous_scheduled_run_id": 50837733693,
+    "previous_scheduled_run_created_at_utc": "2026-12-21T15:45:51Z",
+    "latest_scheduled_run_id": 50921341518,
     "resource_records": 170,
     "checked_date_utc": "2026-12-21",
-    "main_at_check": "3f144873385d0bcac97dfffb0ef23668be6ea5c6",
-    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 139/170 resources reachable or metadata-accessible, 64/64 queries, 1086 unique DOIs. No independent scientific validation.",
-    "created_at_utc": "2026-12-21T15:45:51Z",
-    "schedule_interval_seconds": 35556
+    "main_at_check": "0bdc361b8ef43264878ab5407dfc31b6541b4fd6",
+    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 133/170 resources reachable or metadata-accessible, 64/64 queries, 1086 unique DOIs. No independent scientific validation.",
+    "created_at_utc": "2026-12-21T23:05:59Z",
+    "schedule_interval_seconds": 26408
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -6915,5 +6915,67 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Keep as a potential standards-derived environmental EI reference after explicit dataset rights and record-level reconciliation. No model run, no raw data upload, no new registry entry, code, permission or workflow changes. Do not repeat prior small evaluations."
+  },
+  "latest_ci_schedule_artifact_audit_2026_12_21_2305": {
+    "date_utc": "2026-12-21",
+    "run_id": 50921341518,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50921341518",
+    "head_sha": "0bdc361b8ef43264878ab5407dfc31b6541b4fd6",
+    "created_at_utc": "2026-12-21T23:05:59Z",
+    "previous_schedule_run_id": 50837733693,
+    "scope": "Public civilian analytical spectroscopy; routine CI and independent source admission only.",
+    "jobs_successful": 10,
+    "regression_job_id": 157190571328,
+    "regression_log_read": true,
+    "regression_tests_passed": 27,
+    "regression_checkout_persist_credentials_false": true,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_zip_crc_matches": 10,
+    "artifact_jsons_parsed": 10,
+    "artifact_sha256": {
+      "resource-audit-3": "e0bc3f4526564555f8a830a0e1c55ecbe92592b155bd6b0b4561bedfcbf80c02",
+      "resource-audit-1": "75f082a6f38ade62fca3a8c17c82b7c37baeb1fd0231b429ef2178713ebf7547",
+      "resource-audit-2": "43f634eead71f69546e3e26198a467e072311f0fe4d4ca85e2a0085141c5d347",
+      "endpoint-probes": "cc811ca9c33058f5952a0334e9133813df6560056c7b39e4e64f15e509d129d8",
+      "baseline-regression": "706b7094fa27d3448426f53b9cb045417b3f672b244c57a64b34d4b29a45de6f",
+      "resource-audit-0": "d528dcc324d3306bd11dc0e3df196b51275f0bacd6a329af79918825922c470b",
+      "literature-discovery-0": "7804ff2458b904228e7953c1aaa5e2ba17f878ac8e0715ab5bc622a082a356df",
+      "literature-discovery-2": "656933bc67768ff1e5b15bf639a5c4a6f9b289be778741c43df6f8615611f31c",
+      "literature-discovery-3": "d8a32bb2e052a1a813077e61daec39e1318b67333be8d2623d920e608b375fc3",
+      "literature-discovery-1": "349467dd85bd79a9135f907361e20444f52cfdc3b994c25f5983585de9f08231"
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 68,
+    "metadata_reachable": 65,
+    "needs_source": 17,
+    "unavailable": 20,
+    "queries_ok": 64,
+    "queries_total": 64,
+    "candidate_rows": 1118,
+    "unique_doi": 1086,
+    "baseline_synthetic_only": true,
+    "massbank_release": "2026.11",
+    "massbank_release_url": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11",
+    "source_review": {
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh direct DOI lookup failed; no new feed/member correspondence."
+      },
+      "gas_purity": {
+        "paper": "https://doi.org/10.3390/s25196068",
+        "publication_date": "2025-10-02",
+        "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12526893/#sec-das",
+        "finding": "Primary certified gas purity study; article data availability statement says raw files in other formats are available upon request. Supplement ZIP listed as 133.8 KB but not inspected; no verified raw wavelength-resolved sample files or file-level label mapping, no data-specific permission verified. Do not admit or score."
+      }
+    },
+    "local_access": "Fresh getaddrinfo checks returned temporary failure in name resolution for nrc-digital-repository.canada.ca, api.datacite.org, zenodo.org, datadryad.org and api.figshare.com.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine CI evidence refresh; reachable or metadata-accessible resources declined from 139 to 133, unique candidate DOI count unchanged. No independent scientific gain. No source code, permission, workflow or registry changes; preserve existing public-only validation queue."
   }
 }
