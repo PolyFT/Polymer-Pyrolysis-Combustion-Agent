@@ -6739,5 +6739,64 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Retain previous validation queue. No repeat download, scoring, code, workflow or permission changes. These exclusions are source-admission records, not new scientific results."
+  },
+  "latest_rt_to_ri_source_fixture_review_2026_12_21": {
+    "date_utc": "2026-12-21",
+    "scope": "Public civilian analytical chromatography; published retention-axis fixture data-only check, not molecular recognition.",
+    "main_observed": "2c38d7bbf3f04a176e8dd04eb2773b9d671e8c9e",
+    "ci": {
+      "run_id": 50738615295,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_matches": 10,
+      "artifact_bytes_redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": "2026.11",
+    "source": {
+      "paper": "https://doi.org/10.1007/s12161-026-03105-9",
+      "repository": "https://github.com/mue-li/Rt-to-RI",
+      "pinned_commit": "5f9760b9e597fdd508d8b6d051069ad55d846d33",
+      "software_license": "MIT, LICENSE inspected; separate explicit fixture-data reuse terms not confirmed; no data redistributed.",
+      "file_paths": [
+        "data-availability/GC-MS_02-Rt_MixA-100mgl-in-Pentan.CSV",
+        "data-availability/GC-MS_02-RI_MixA-100mgl-in-Pentan_transformed_data_file.csv",
+        "data-availability/Alkanmix-MS.csv"
+      ],
+      "git_blob_sha": [
+        "8ff510c2eb60bf2cdcf82f68c06ab4e0149de83b",
+        "af373392abffc2b6c388c9688de7dbf863616146",
+        "94387abd8b7e6ad8bcf96a45bd6f5f88419853ca"
+      ],
+      "finding": "The public standard-mixture example is a time/intensity TIC export, not an m/z-resolved EI acquisition. The corresponding source output and alkane calibration table are available as text. Data-only comparison performed independently, without importing/running author code."
+    },
+    "fixture_check": {
+      "input_numeric_rows": 13254,
+      "output_rows": 13253,
+      "nonempty_calibration_anchors": 23,
+      "raw_time_strictly_increasing": true,
+      "intensity_rows_match_after_one_row_offset": 13253,
+      "within_calibration_rows": 11575,
+      "outside_calibration_rows": 1678,
+      "missing_ri_inside": 0,
+      "blank_ri_outside": 1678,
+      "unexpected_ri_outside": 0,
+      "max_absolute_ri_difference": 0.0004997604216896434,
+      "first_input_row_missing_from_output": true,
+      "interpretation": "Published output agrees with independently computed piecewise linear RI to 0.001 RI rounding for retained in-range points; it omits one initial input row (outside calibration range). Cause not established. Neither a PPCA integration test nor an independent molecular-identification score.",
+      "reproduction": "At pinned commit fetch the three UTF-8 CSV files in file_paths order. Split lines on CRLF/LF; remove trailing empty line. Parse raw numeric rows after three metadata lines as [time,intensity], output after one header as [RI or null, intensity]. Parse calibration rows after header using semicolon delimiter, ignore empty second field, convert comma decimal to dot. Check raw times strictly increasing. Compare output row i intensity with raw row i+1; for each retained input time t find consecutive valid anchors [n0,t0],[n1,t1] with t0<=t<=t1; calculate 100*(n0+(t-t0)/(t1-t0)*(n1-n0)), record max absolute difference against published RI. Outside anchor range expect blank RI. Count missing inside/outside and compare row counts. Do not reuse fixture as molecular ground truth."
+    },
+    "nrc": {
+      "doi": "10.4224/40003458",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+      "finding": "Current web lookup of direct DOI failed; paper confirms same dataset DOI. No new feed-to-member mapping."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Keep as a possible retention-axis data-quality reference, not an EI spectral library or newly integrated tool. No new score, registry entry, raw data upload, workflow/permission change or duplicate CI execution. Preserve existing independent public gas sample queue."
   }
 }
