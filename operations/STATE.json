@@ -1415,24 +1415,24 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 50663996213,
+    "run_id": 50696099532,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "0c1db3510123ef47f7775261141115a1b061e418",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50663996213",
+    "head_sha": "6803e061aa89fe9b28cc75e6cc06cebdc27b0a69",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50696099532",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_20_1835",
-    "previous_scheduled_run_id": 50625969819,
-    "previous_scheduled_run_created_at_utc": "2026-12-20T12:36:13Z",
-    "latest_scheduled_run_id": 50663996213,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_20_2341",
+    "previous_scheduled_run_id": 50663996213,
+    "previous_scheduled_run_created_at_utc": "2026-12-20T18:35:12Z",
+    "latest_scheduled_run_id": 50696099532,
     "resource_records": 170,
-    "checked_date_utc": "2026-12-20",
-    "main_at_check": "0c1db3510123ef47f7775261141115a1b061e418",
-    "scope": "Ten ZIP hashes/CRCs/JSON and all job logs audited; 27 software regressions; 140/170 endpoints or metadata reachable; no independent scientific validation.",
-    "created_at_utc": "2026-12-20T18:35:12Z",
-    "schedule_interval_seconds": 21539
+    "checked_date_utc": "2026-12-21",
+    "main_at_check": "b9c69b2a9d85c4639c845b22730ba1a1d8d1be40",
+    "scope": "Prior recorded audit: ten ZIP hashes/CRCs/JSON, regression log and 27 software tests; 143/170 resources reachable. Current review confirms ten successful jobs and identical ten API artifact digests; no repeat download, no independent scientific validation.",
+    "created_at_utc": "2026-12-20T23:41:08Z",
+    "schedule_interval_seconds": 18356
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -6498,5 +6498,29 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine reachability count increased from 140 to 143; no scientific capability change. Keep public-only queue; no code, workflow or permissions changes."
+  },
+  "latest_ci_pointer_reconciliation_2026_12_21": {
+    "date_utc": "2026-12-21",
+    "main_observed": "b9c69b2a9d85c4639c845b22730ba1a1d8d1be40",
+    "run_id": 50696099532,
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "jobs_successful": 10,
+    "artifacts_unexpired": 10,
+    "artifact_digest_metadata_unchanged": 10,
+    "artifact_zips_redownloaded": 0,
+    "repair": "Advance stale current CI pointer to latest previously audited run; retain historical records.",
+    "source_review": {
+      "nrc": "Paper https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/ reconfirms repository DOI; DOI and DataCite API inaccessible, no new raw member linkage.",
+      "hrei_msdb": "Already registered and reviewed; no duplicate registration.",
+      "liquid_ftir": "https://zenodo.org/records/21245871, indexed record dated 2026-07-07 describes liquid ATR measurements and replicate filenames, not gas spectra. Direct record unavailable; no files or rights checked."
+    },
+    "local_access": "Current DNS checks returned temporary resolution failures for NRC, DataCite, Zenodo, Dryad and Figshare API.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No new eligible benchmark; preserve public-only queue."
   }
 }
