@@ -6441,5 +6441,62 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No substantive capability update. Maintain existing public-only independent sample queue; no code, workflow or permission changes."
+  },
+  "latest_ci_schedule_artifact_audit_2026_12_20_2341": {
+    "date_utc": "2026-12-20",
+    "run_id": 50696099532,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50696099532",
+    "head_sha": "6803e061aa89fe9b28cc75e6cc06cebdc27b0a69",
+    "created_at_utc": "2026-12-20T23:41:08Z",
+    "previous_schedule_run_id": 50663996213,
+    "scope": "Public civilian analytical spectroscopy; existing CI and public source checks only.",
+    "jobs_successful": 10,
+    "regression_job_id": 156434111109,
+    "regression_log_read": true,
+    "regression_tests_passed": 27,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_zip_crc_matches": 10,
+    "artifact_jsons_parsed": 10,
+    "artifact_sha256": {
+      "resource-audit-0": "56e536a29ac8d209187b421a2360b7dbcc97995b049fd8a7ab85bbd4a040ae83",
+      "resource-audit-1": "60e289e9b9f20d5465c455022a4e887e22ea9900dbf4c274fd7016244f7be485",
+      "resource-audit-2": "dce77928ef3370c019208f583bedf9b915ff46ddf673bee3ab66bda25e6ac97f",
+      "resource-audit-3": "0ef1c97923b586276510d9c39695273b760fb0f28f4622369f3861bdc42094fc",
+      "literature-discovery-0": "70e3c8f868cc486fe04b1596f19a703055b166eeadb2a2074788c45252db1da4",
+      "literature-discovery-1": "6d032175a22a2da5aa688ca7c0a3280beedfcabac5a36e66960436e8ea06821a",
+      "literature-discovery-2": "a25d78c02f69a1716e5a5c829ab9151b6adbfbc685c247c8c605c553ccb1b9ca",
+      "literature-discovery-3": "86fe30482176fdc20d5608b3fd9c8c3ea0731b279a04ed1a26cbc5c77bb35",
+      "endpoint-probes": "7823493b186739d815dab618ad5e6f6933e5ff04e30de0e843a25c65acf14e10",
+      "baseline-regression": "95f2617872e0c5488ef536124b9aa8315f8a8e718eb9ab7f83db0fe2b089a694"
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 78,
+    "metadata_reachable": 65,
+    "needs_source": 17,
+    "unavailable": 10,
+    "queries_ok": 64,
+    "queries_total": 64,
+    "candidate_rows": 1118,
+    "unique_doi": 1086,
+    "baseline_synthetic_only": true,
+    "endpoint_probes_response_checked": 5,
+    "massbank_release": "2026.11",
+    "source_review": {
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Fresh paper lookup confirms repository DOI; direct DOI retrieval failed again. No new feed-to-file mapping."
+      },
+      "repeat": "Fresh searches returned previously reviewed PDS reference, NIST quantitative IR, simulated HITRAN, closed-path FTIR and Dryad Trillium data; no new source admitted. NIST SRD35 official page lists a paid product; no purchase or redistribution."
+    },
+    "local_access": "Fresh DNS checks for nrc-digital-repository.canada.ca, api.datacite.org, zenodo.org and datadryad.org all returned temporary resolution failure (Errno -3).",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine reachability count increased from 140 to 143; no scientific capability change. Keep public-only queue; no code, workflow or permissions changes."
   }
 }
