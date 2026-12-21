@@ -6466,7 +6466,7 @@
       "literature-discovery-0": "70e3c8f868cc486fe04b1596f19a703055b166eeadb2a2074788c45252db1da4",
       "literature-discovery-1": "6d032175a22a2da5aa688ca7c0a3280beedfcabac5a36e66960436e8ea06821a",
       "literature-discovery-2": "a25d78c02f69a1716e5a5c829ab9151b6adbfbc685c247c8c605c553ccb1b9ca",
-      "literature-discovery-3": "86fe30482176fdc20d5608b3fd9c8c3ea0731b279a04ed1a26cbc5c77bb35",
+      "literature-discovery-3": "86fe30482176fdc20d5608b3fd9c8c3ea0731b279a04ed1ad1a26cbc5c77bb35",
       "endpoint-probes": "7823493b186739d815dab618ad5e6f6933e5ff04e30de0e843a25c65acf14e10",
       "baseline-regression": "95f2617872e0c5488ef536124b9aa8315f8a8e718eb9ab7f83db0fe2b089a694"
     },
@@ -6522,5 +6522,39 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No new eligible benchmark; preserve public-only queue."
+  },
+  "latest_ci_digest_receipt_correction_2026_12_21": {
+    "date_utc": "2026-12-21",
+    "scope": "Public repository CI evidence integrity only; no new scientific evaluation.",
+    "run_id": 50696099532,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50696099532",
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "jobs_successful": 10,
+    "artifacts_unexpired": 10,
+    "prior_digest_matches": 9,
+    "prior_digest_malformed_length": 61,
+    "artifact_name": "literature-discovery-3",
+    "artifact_id": 17394167753,
+    "previous_recorded_digest": "86fe30482176fdc20d5608b3fd9c8c3ea0731b279a04ed1a26cbc5c77bb35",
+    "api_digest": "86fe30482176fdc20d5608b3fd9c8c3ea0731b279a04ed1ad1a26cbc5c77bb35",
+    "downloaded_zip_bytes": 17120,
+    "downloaded_zip_sha256": "86fe30482176fdc20d5608b3fd9c8c3ea0731b279a04ed1ad1a26cbc5c77bb35",
+    "zip_crc_ok": true,
+    "json_members_parsed": [
+      "discover-3.json"
+    ],
+    "other_artifacts_redownloaded": 0,
+    "decision": "Correct malformed digest in prior audit map using independently hashed downloaded ZIP; preserve old string here. All ten API digests now match recorded checksums; only the affected archive was re-downloaded. Do not interpret as changed artifact or new scientific evidence.",
+    "source_review": {
+      "nrc": "https://doi.org/10.4224/40003458 remains inaccessible via DOI lookup; no new unique feed-label/member mapping.",
+      "duplicates": "Zenodo 21257250 LC library and 10970006 particulate filter FTIR previously screened; no duplicate registration."
+    },
+    "local_access": "Fresh DNS queries for NRC repository, DataCite API, Zenodo and Dryad returned temporary resolution failures.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false
   }
 }
