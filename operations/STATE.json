@@ -6660,5 +6660,38 @@
     "new_approved_tools": 0,
     "private_data_accessed": false,
     "third_party_code_executed": false
+  },
+  "latest_public_ftir_viewer_admission_review_2026_12_21": {
+    "date_utc": "2026-12-21",
+    "scope": "Public civilian environmental analytical spectroscopy; metadata and existing CI only.",
+    "ci": {
+      "run_id": 50738615295,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_matches": 10,
+      "artifact_bytes_redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": "2026.11",
+    "source_review": {
+      "gasmet": {
+        "url": "https://www.gasmet.com/products/tools/spectrum-library/",
+        "official_description": "https://www.gasmet.com/products/tools/",
+        "finding": "Manufacturer provides a public compound spectrum viewer and a free offline viewing app. Public browsing and free app access do not establish permission to extract or redistribute digitized spectral arrays; no open machine-readable archive, record-level rights, independent sample labels or calibration provenance verified. Not admitted; no files, app or spectra acquired."
+      },
+      "nrc": {
+        "doi": "10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Data availability statement still points to same DOI; direct DOI web retrieval failed in this round. No unique feed-to-member mapping."
+      },
+      "duplicates": "Baur metal-oxide gas sensor data, DLR water self-continuum and GCMS-ID predicted data already screened. No repeat registration or scoring."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No eligible independent dataset or new CI evidence. Retain existing public-only validation queue. No permission or workflow changes."
   }
 }
