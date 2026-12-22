@@ -6977,5 +6977,45 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine CI evidence refresh; reachable or metadata-accessible resources declined from 139 to 133, unique candidate DOI count unchanged. No independent scientific gain. No source code, permission, workflow or registry changes; preserve existing public-only validation queue."
+  },
+  "latest_plant_voc_raw_admission_review_2026_12_21": {
+    "date_utc": "2026-12-21",
+    "scope": "Public civilian analytical data source admission; no scoring",
+    "ci": {
+      "run_id": 50921341518,
+      "jobs_successful": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "artifacts_unexpired": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11"
+    },
+    "source_review": {
+      "plant_voc": {
+        "dataset": "https://doi.org/10.5061/dryad.9w0vt4bts",
+        "dataset_date": "2026-02-18",
+        "paper": "https://doi.org/10.1111/jen.70079",
+        "paper_date": "2026-02-24",
+        "archive": "GCMS_Therhaag_et_al.zip",
+        "listed_size": "102.95 MB",
+        "finding": "Catalog README maps 12 raw plant VOC acquisitions to two plant groups. Paper section 2.5.2 distinguishes authentic-standard-supported identifications from library annotations and unknowns; published assignments are not independently specified whole-mixture composition. Deposit lists plant acquisitions only, not separate authentic-standard acquisitions or blank files. No file-level inspection, explicit dataset-specific license or ionization energy verified. Current page requires login for download; do not authenticate or circumvent. Not admitted for scoring; retain as a metadata-only candidate."
+      },
+      "nrc": {
+        "doi": "10.4224/40003458",
+        "finding": "Fresh direct DOI lookup not accessible through web tool; no new sample-member correspondence."
+      },
+      "duplicates": "RECETOX QC dataset 22044257 and Galaxy metaMS dataset 16538501 already reviewed; no repeat registration or score."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No new eligible independent benchmark or capability change. Preserve existing public-only queue. No workflow, permission, registry or source-code changes."
   }
 }
