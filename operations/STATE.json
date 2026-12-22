@@ -7161,8 +7161,7 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine CI refresh; no independent scientific gain. No workflow, permission, registry or code changes. Preserve existing public-only queue; no user alert."
-  }
-,
+  },
   "latest_adap_gc_trimmed_standard_source_review_2026_12_22": {
     "date_utc": "2026-12-22",
     "scope": "Civilian analytical GC-MS public source admission; no performance scoring.",
@@ -7203,5 +7202,52 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No independent benchmark admission or capability change. Preserve existing queue. No code, permission, workflow or registry changes; no alert for routine review."
+  },
+  "latest_fame_negative_control_and_modality_screen_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Public civilian data admission; metadata-only CI reconciliation.",
+    "ci": {
+      "run_id": 50994121763,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "fame": {
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13782574/",
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "source_location": "Data Records; Technical Validation",
+        "finding": "Methyl nonadecanoate (19:0) was not introduced during the first analytical cycle; present in replicates 2 and 3. Candidate analyte-specific preparation-level negative control, not verified absence of signal or a full blank. If member-to-cycle mapping, data rights, reference compatibility and carryover controls are verified, separately score that analyte by cycle. Preparation is confounded with cycle; do not treat repeated scans as independent or tune on these cycles. No raw member or label table obtained; DOI and accession landing inaccessible in fresh lookup."
+      },
+      "plastic_migrants_dbdi": {
+        "dataset": "https://doi.org/10.5281/zenodo.20276854",
+        "catalog": "https://investigacion.unirioja.es/documentos/6a0c960d8787110037ce6867",
+        "version_date": "2026-05-18",
+        "reported_license": "CC BY 4.0 per institutional catalog, archive rights not independently inspected",
+        "finding": "54 compounds, processed positive-mode GC-DBDI-Q-Orbitrap-HRMS spectra; DBDI is not EI. Exclude from EI and gas-IR evaluation despite materials relevance. Primary archive inaccessible; no bytes retrieved."
+      },
+      "ebio": {
+        "dataset": "https://zenodo.org/records/14886808",
+        "publication_date": "2025-02-18",
+        "finding": "Indexed Zenodo listing describes headspace GC-FID-TCD raw files; 1.2 GB ZIP. Detector signals are not per-m/z EI spectra or IR absorption spectra. Exclude from current recognition benchmark; no raw bytes or independent labels verified."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval inaccessible; exact member-to-sample linkage remains unresolved."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Preserve CI pointer and existing public-only queue. Record cycle-specific control candidate and modality exclusions. No scientific score or registry, source-code, workflow or permission changes. Routine metadata refinement."
   }
 }
