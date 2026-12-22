@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -1415,24 +1415,23 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 50921341518,
+    "run_id": 50994121763,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "0bdc361b8ef43264878ab5407dfc31b6541b4fd6",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50921341518",
+    "head_sha": "511ff58475a3e817595cf6988ccaf222656e0731",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50994121763",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_21_2305",
-    "previous_scheduled_run_id": 50837733693,
-    "previous_scheduled_run_created_at_utc": "2026-12-21T15:45:51Z",
-    "latest_scheduled_run_id": 50921341518,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_22_0650",
+    "previous_scheduled_run_id": 50921341518,
+    "previous_scheduled_run_created_at_utc": "2026-12-21T23:05:59Z",
+    "latest_scheduled_run_id": 50994121763,
     "resource_records": 170,
-    "checked_date_utc": "2026-12-21",
-    "main_at_check": "0bdc361b8ef43264878ab5407dfc31b6541b4fd6",
-    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 133/170 resources reachable or metadata-accessible, 64/64 queries, 1086 unique DOIs. No independent scientific validation.",
-    "created_at_utc": "2026-12-21T23:05:59Z",
-    "schedule_interval_seconds": 26408
+    "checked_date_utc": "2026-12-22",
+    "main_at_check": "511ff58475a3e817595cf6988ccaf222656e0731",
+    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 135/170 resources reachable or metadata-accessible, 64/64 queries, 1087 unique DOIs. No independent scientific validation.",
+    "regression_log_utc": "2026-12-22T06:50:32.5046143Z"
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -7097,5 +7096,70 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No eligible new benchmark or scientific result. Preserve existing public-only queue; no workflow, permission, registry or code changes; no user alert for routine unchanged inspection."
+  },
+  "latest_ci_schedule_artifact_audit_2026_12_22_0650": {
+    "date_utc": "2026-12-22",
+    "run_id": 50994121763,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50994121763",
+    "head_sha": "511ff58475a3e817595cf6988ccaf222656e0731",
+    "regression_log_utc": "2026-12-22T06:50:32.5046143Z",
+    "previous_schedule_run_id": 50921341518,
+    "scope": "Routine CI audit and public civilian data admission only.",
+    "jobs_successful": 10,
+    "regression_job_id": 157431403534,
+    "regression_log_read": true,
+    "regression_tests_passed": 27,
+    "regression_checkout_persist_credentials_false": true,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_zip_crc_matches": 10,
+    "artifact_jsons_parsed": 10,
+    "artifact_sha256": {
+      "baseline-regression": "6732d727a68dac0548ac02d3971045a02c65b8c4867540f1f215f38489667636",
+      "resource-audit-1": "608320dc9f0c0a3ecd759b80dcf492cdd510554b21c8d713f038d9c9f1e4978e",
+      "resource-audit-0": "a26210f2e91b2307d12011248672f73aa5e0bd5d043b067f6e3a1c66f1bd8d1b",
+      "resource-audit-3": "d88ff236e891690064dc96b096d6a17986354349d88b591f8dcfe3a9b2b1fce3",
+      "literature-discovery-3": "89f25f9ed0a76144d497c495a4c58f95bde259b66158aa9e8ea4c0e2b580e576",
+      "literature-discovery-1": "1b4d2a5e3681bd28ddb6ecdf54859f8b79bc301dad74d86e78913c4e979bbf31",
+      "literature-discovery-2": "26ec02df0b3762c2d3923669f0c251668fb173b8831411321a7e2ed070b88ba7",
+      "endpoint-probes": "14d7c72c9f20a72dd726a6da5e7a5b146e4192a4ce306d61f18721f339da46e0",
+      "resource-audit-2": "9d1352762049c89a0848d8216febd9e7e15631014a225751f780c8d0275d93f9",
+      "literature-discovery-0": "c93e84f3004bd9fad8fb36d53e9f05fd309e223f5225009400dee0550983ba0d"
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 70,
+    "metadata_reachable": 65,
+    "needs_source": 17,
+    "unavailable": 18,
+    "queries_ok": 64,
+    "queries_total": 64,
+    "candidate_rows": 1119,
+    "unique_doi": 1087,
+    "baseline_synthetic_only": true,
+    "massbank_release": "2026.11",
+    "massbank_release_url": "https://zenodo.org/records/24082491",
+    "source_review": {
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval inaccessible; no new sample-member correspondence."
+      },
+      "fame": {
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13782574/",
+        "finding": "Paper confirms archive and cycle-specific labels as previously reviewed. DOI inaccessible; data-specific permission and raw member labels remain unverified."
+      },
+      "other": {
+        "dataset": "https://zenodo.org/records/8388636",
+        "finding": "Public listing describes chromatograms, a PDF and an XLSX; no verified per-m/z measured spectra or independent component labels. No admission; no raw bytes inspected."
+      }
+    },
+    "local_access": "Fresh getaddrinfo returned temporary resolution failure for nrc-digital-repository.canada.ca, api.datacite.org, massive.ucsd.edu and massive-ftp.ucsd.edu.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine CI refresh; no independent scientific gain. No workflow, permission, registry or code changes. Preserve existing public-only queue; no user alert."
   }
 }
