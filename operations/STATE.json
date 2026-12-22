@@ -7292,4 +7292,55 @@
     "third_party_code_executed": false,
     "decision": "No independent benchmark admission or capability change. Retain existing priority queue; no code, permission, workflow or registry changes; no user alert for routine screening."
   }
+,
+  "latest_quant_ir_certification_and_mixture_phase_screen_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Public civilian spectroscopy source admission and metadata-only CI check.",
+    "ci": {
+      "run_id": 50994121763,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "nist_quant_ir": {
+        "source": "https://webbook.nist.gov/chemistry/quant-ir/",
+        "finding": "Existing primary-standard reference library, not independent mixtures. Newly recorded certification limitation: NIST excludes 1325–1900, 3550–3950, 2050–2225 and 2295–2385 cm^-1 from certified absorption coefficients due to interfering species. NIST recommends comparing integrated features rather than individual points across instruments with differing line functions. Preserve source-specific certification metadata when admitting references; do not generalize these intervals into a global peak mask or use the coefficients as independent unknown measurements. No spectra acquired, no code change."
+      },
+      "angulo": {
+        "dataset": "https://doi.org/10.5281/zenodo.5498197",
+        "paper": "https://doi.org/10.1039/D1DD00027F",
+        "version": "V1.0.0, 2021-09-09",
+        "source_location": "Experimental implementation; dataset description",
+        "finding": "Indexed deposit lists 12.8 MB archive with separate synthetic and experimental directories and known-composition FTIR data. Published methods identify liquid solutions delivered to a transmission cell with water background. Exclude from gas-phase evaluation; no archive bytes or dataset-specific license inspected."
+      },
+      "yeast": {
+        "paper": "https://doi.org/10.1016/j.dib.2020.105208",
+        "dataset_id": "PMG-03-19",
+        "finding": "Data article published 2020-01-30 reports 70 eV GC/EI/MS of derivatized yeast extracts; groups are biological treatment categories, not exhaustive molecule truth. The table and methods report inconsistent scan frequencies (4 versus 2 scans/s). No standard-member map, per-m/z raw content or dataset-specific rights verified. No admission or scoring."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval inaccessible; indexed paper still cites archive, no unique sample-member linkage."
+      },
+      "fame": {
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI retrieval inaccessible; no new permission or member-level labels."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine source qualification only. No benchmark admission, source-code, registry, workflow or permission changes. Retain existing queue; no alert."
+  }
 }
