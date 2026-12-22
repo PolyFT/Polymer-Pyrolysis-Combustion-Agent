@@ -7409,8 +7409,7 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Retain public-only validation queue. One query timeout is transient; no workflow changes, no integration or scientific performance claim. Preserve raw-data rights and label admission gates."
-  }
-,
+  },
   "latest_isoseed_and_ftir_simulation_provenance_review_2026_12_22": {
     "date_utc": "2026-12-22",
     "scope": "Public civilian analytical spectroscopy metadata review; no raw acquisition or scientific scoring.",
@@ -7456,5 +7455,65 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No new benchmark admission or capability. No changes to registry, source code, permissions or workflow. Preserve existing public-only queue; routine review, no user alert."
+  },
+  "latest_public_modality_screen_and_pending_ci_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Public civilian analytical metadata and CI status only.",
+    "main_observed": "c18d18cffae9f67edbd740eaf2b2caf202a70b9b",
+    "ci": {
+      "last_completed_run": 51102557393,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "pending_run": 51175462218,
+      "pending_run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51175462218",
+      "pending_run_created_utc": "2026-12-22T21:33:10Z",
+      "run_status_reported": "queued",
+      "job_snapshot": {
+        "success": 6,
+        "in_progress": 1,
+        "queued": 3
+      },
+      "artifacts_listed": 6,
+      "decision": "Run-level and job-level snapshots are not synchronized. Retain completed evidence pointer; do not rerun or claim completed audit."
+    },
+    "massbank": {
+      "version": "2026.11",
+      "source": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11"
+    },
+    "source_screen": {
+      "usgs": {
+        "doi": "https://doi.org/10.5066/P1MG3RAI",
+        "published": "2026-09-16",
+        "source": "https://www.usgs.gov/data/stable-isotopic-compositions-volatile-organic-compound-reference-materials-usgs96-105-measured",
+        "finding": "USGS landing page specifies CC0 and ten VOC reference materials with raw and normalized stable-isotope composition tables; these are not established molecular EI or gas IR spectra. Exclude from measured molecular recognition evaluation; no raw file inspected."
+      },
+      "norman": {
+        "doi": "https://doi.org/10.5281/zenodo.15831310",
+        "source": "https://zenodo.org/doi/10.5281/zenodo.15831310",
+        "finding": "GC-APCI-IMS-HRMS library reports CCS and LRI plus MS/MS fragments, not EI. Do not import into EI library; no file acquired."
+      },
+      "hrei": {
+        "doi": "https://doi.org/10.1021/jasms.6c00114",
+        "finding": "Already reviewed 2026-12-15; no new source count. Figshare DOI unavailable on fresh retrieval."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval unsuccessful; no unique feed-member mapping."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI retrieval unsuccessful; no new file-level rights or identities."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive scientific change. No source-code, registry, workflow or permission changes. Keep existing validation queue; no user alert."
   }
 }
