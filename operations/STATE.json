@@ -7058,5 +7058,44 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Record a higher-priority standard-mixture candidate; no benchmark admission, no scientific performance claim. Preserve existing public-only validation queue and CI evidence pointer. No workflow, permission, registry or source-code changes."
+  },
+  "latest_ndacc_retrieval_product_screen_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Public civilian atmospheric spectroscopy source screening only.",
+    "ci": {
+      "run_id": 50921341518,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": "2026.11",
+    "source_review": {
+      "ndacc": {
+        "paper": "https://doi.org/10.5194/essd-15-3387-2023",
+        "dataset": "https://doi.org/10.5683/SP2/VC8JMC",
+        "dataset_year": 2022,
+        "station": "Toronto Atmospheric Observatory",
+        "finding": "The paper's data availability and product description specify HDF4 GEOMS atmospheric retrieval products (columns, profiles, kernels and uncertainties) for 14 species, not an independently labelled raw absorption-spectrum test set. The underlying spectral retrieval outputs are not independent chemical labels. Dataset DOI and Borealis landing page could not be retrieved this run; file inventory and dataset-specific license not verified. No raw data retrieved or admitted."
+      },
+      "nrc": {
+        "publication": "https://nrc-publications.canada.ca/eng/view/object/?id=81002e37-fc57-4565-b703-91406acdd365",
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Official article record accessible, already reviewed; dataset DOI still inaccessible through web lookup, no new member/feed linkage."
+      },
+      "fame": {
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "DOI retrieval still inaccessible; no new file or independent label evidence."
+      },
+      "duplicates": "HREI-MSDB, PNNL standard metabolomics and silylated derivatives previously reviewed; no repeat registration."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No eligible new benchmark or scientific result. Preserve existing public-only queue; no workflow, permission, registry or code changes; no user alert for routine unchanged inspection."
   }
 }
