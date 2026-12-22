@@ -7162,4 +7162,46 @@
     "third_party_code_executed": false,
     "decision": "Routine CI refresh; no independent scientific gain. No workflow, permission, registry or code changes. Preserve existing public-only queue; no user alert."
   }
+,
+  "latest_adap_gc_trimmed_standard_source_review_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Civilian analytical GC-MS public source admission; no performance scoring.",
+    "ci": {
+      "run_id": 50994121763,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "adap_gc": {
+        "manual": "https://mzmine.github.io/ADAP_user_manual.pdf#page=18",
+        "manual_version": "4.0.0, 2019-04-15",
+        "data_link": "https://drive.google.com/drive/folders/1hDS1u7LeA5aF4Rg89yY351m9cHMrq_sy?usp=sharing",
+        "related_study": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6705124/",
+        "finding": "Manual section 4 and figure 25 show seven centroid-mode standard-mixture CDF example files, with two named standards at seven preparation concentrations and a deliberately trimmed chromatographic window. Related ADAP-GC 4.0 paper reports a larger 27-standard calibration study; do not equate the tutorial crop with complete runs or independent sources. Public link inaccessible via web retrieval; no original bytes, exact acquisition labels, EI energy, derivatization status, negative controls or dataset-specific license verified. Candidate only for a bounded chromatography/deconvolution positive control after independent source and rights review, not a pyrolysis mixture or gas-phase FTIR benchmark."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI lookup inaccessible; no new unique sample-member linkage."
+      },
+      "fame": {
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI lookup inaccessible; no new rights or member-label evidence."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No independent benchmark admission or capability change. Preserve existing queue. No code, permission, workflow or registry changes; no alert for routine review."
+  }
 }
