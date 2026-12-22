@@ -7249,5 +7249,47 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Preserve CI pointer and existing public-only queue. Record cycle-specific control candidate and modality exclusions. No scientific score or registry, source-code, workflow or permission changes. Routine metadata refinement."
+  },
+  "latest_agarwood_ei_label_provenance_screen_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Public civilian analytical spectroscopy source admission only; no raw-data processing or scoring.",
+    "ci": {
+      "run_id": 50994121763,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "source": "https://zenodo.org/records/24082491"
+    },
+    "source_review": {
+      "agarwood": {
+        "dataset": "https://doi.org/10.5061/dryad.h70rxwdq5",
+        "paper": "https://doi.org/10.1039/D3GC03708H",
+        "version_date": "2024-01-18",
+        "license_catalog": "https://datasetcatalog.nlm.nih.gov/dataset?q=0000019271",
+        "reported_license": "CC0-1.0 per NLM catalog; file-specific rights not separately checked",
+        "source_location": "Dryad README, Supplementary Files 1–3 and Gas chromatography data analysis",
+        "finding": "58 natural wood-extract and distillate samples; listed 14.32 GB GCxGC-TOF/MS archive includes CDF and vendor files, described 70 eV EI acquisition. The reported compound names for these samples are probable library matches, not independent labels. Methods describe purchased terpene standards but the public inventory does not uniquely identify independent standard-acquisition raw members. Supplementary File 3 (112.21 MB) is a text chromatogram archive, not verified per-m/z data. No raw files downloaded, file hashes or standard-to-member linkage verified. Do not admit the natural-sample assignments as independent truth; not a polymer pyrolysis test. Do not retrieve unrelated genetic assets."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI lookup inaccessible; article indexing confirms repository citation but not unique file-to-feed linkage."
+      },
+      "fame": {
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI lookup inaccessible; no new rights or file labels."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No independent benchmark admission or capability change. Retain existing priority queue; no code, permission, workflow or registry changes; no user alert for routine screening."
   }
 }
