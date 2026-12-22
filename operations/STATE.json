@@ -7017,5 +7017,46 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No new eligible independent benchmark or capability change. Preserve existing public-only queue. No workflow, permission, registry or source-code changes."
+  },
+  "latest_fame_standard_mixture_admission_review_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Civilian analytical GC-MS public-source admission; metadata-only candidate, not a thermal-decomposition benchmark.",
+    "ci": {
+      "run_id": 50921341518,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "source": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11"
+    },
+    "source_review": {
+      "fame": {
+        "paper": "https://doi.org/10.1038/s41597-026-07927-4",
+        "publication_date": "2026-07-31",
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "accession": "MSV000101071",
+        "catalog": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000101071",
+        "reported_inventory": "407 mzML files, 13.87 GB; 3,981,134 spectra including background and baseline scans, not independent samples.",
+        "label_evidence": "Commercial 37-component FAME mix; a separate standard was added only after the first analytical cycle. Authors describe run filenames containing mode, conditions and replicate number. Known introduced components are stronger evidence of mixture membership than library annotation; peak-level isomer assignment still depends on elution order and author interpretation. EI 70 eV explicitly reported. No independently inspected file-level labels or raw arrays.",
+        "license": "Article CC BY-NC-ND 4.0, not a dataset license. Underlying data-specific license unverified.",
+        "access": "Dataset DOI and accession landing page inaccessible via web retrieval. Supplementary CSV request returned a browser verification page; did not bypass it. Container DNS failed temporarily for massive.ucsd.edu and massive-ftp.ucsd.edu.",
+        "decision": "Prioritize for limited GC-EI-MS standard-mixture intake if dataset license, exact raw member/sample-cycle mapping and independent reference coverage are verified. Do not treat chromatographic repeats or scans as independent sources; keep co-eluting isomers unresolved if unsupported; do not score without audited negative controls or claim polymer pyrolysis or online mixed-gas validation. No raw data or supplementary bytes retrieved."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Direct DOI retrieval failed; local DNS failed for NRC digital repository and DataCite. No new sample-member mapping."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Record a higher-priority standard-mixture candidate; no benchmark admission, no scientific performance claim. Preserve existing public-only validation queue and CI evidence pointer. No workflow, permission, registry or source-code changes."
   }
 }
