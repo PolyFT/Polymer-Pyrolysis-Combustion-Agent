@@ -7410,4 +7410,51 @@
     "third_party_code_executed": false,
     "decision": "Retain public-only validation queue. One query timeout is transient; no workflow changes, no integration or scientific performance claim. Preserve raw-data rights and label admission gates."
   }
+,
+  "latest_isoseed_and_ftir_simulation_provenance_review_2026_12_22": {
+    "date_utc": "2026-12-22",
+    "scope": "Public civilian analytical spectroscopy metadata review; no raw acquisition or scientific scoring.",
+    "ci": {
+      "run_id": 51102557393,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "isoseed": {
+        "paper": "https://doi.org/10.1111/pce.14407",
+        "publication_date": "2022-07-28",
+        "source": "https://onlinelibrary.wiley.com/doi/full/10.1111/pce.14407",
+        "finding": "Paper describes a curated database of 336 analytes and 1064 characteristic exact-mass fragments, checked against authentic standards, with derivatization and 70 eV EI measurements. Publisher lists Compound_List_Isoseed.xlsx (81.7 KB) and Database_IsoSeed_Source.rar (320.9 KB). The selected fragments and derivative identities must not be treated as complete native-compound spectra. Raw member data, independent acquisition labels, data-specific permissions, and actual archive contents were not verified. Candidate reference only, not admitted as an independent mixture benchmark."
+      },
+      "okada_sanders": {
+        "paper": "https://doi.org/10.1177/00037028241226989",
+        "publication_date": "2024-02-01",
+        "source_location": "Materials and Methods: Data Collection; Definition of a Test Mixture",
+        "finding": "The study uses 464 measured pure-species PNNL reference spectra, but explicitly constructs test mixtures by linear superposition of those same references. Separate experimental illustration is not evidence of an independently labelled multicomponent benchmark. No new raw spectra or permission verified; retain as methodology background only."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval inaccessible. Indexed original article confirms deposit, no unique sample-member link recovered."
+      },
+      "fame": {
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI retrieval inaccessible; no new permission or member-level labels."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No new benchmark admission or capability. No changes to registry, source code, permissions or workflow. Preserve existing public-only queue; routine review, no user alert."
+  }
 }
