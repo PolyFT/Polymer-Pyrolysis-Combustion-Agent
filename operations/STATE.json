@@ -1415,23 +1415,23 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 50994121763,
+    "run_id": 51102557393,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "511ff58475a3e817595cf6988ccaf222656e0731",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/50994121763",
+    "head_sha": "540f01b749832a023818337fcdac640c01d89891",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51102557393",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_22_0650",
-    "previous_scheduled_run_id": 50921341518,
-    "previous_scheduled_run_created_at_utc": "2026-12-21T23:05:59Z",
-    "latest_scheduled_run_id": 50994121763,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_22_1557",
+    "previous_scheduled_run_id": 50994121763,
+    "previous_scheduled_run_created_at_utc": "2026-12-22T06:50:20Z",
+    "latest_scheduled_run_id": 51102557393,
     "resource_records": 170,
     "checked_date_utc": "2026-12-22",
-    "main_at_check": "511ff58475a3e817595cf6988ccaf222656e0731",
-    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 135/170 resources reachable or metadata-accessible, 64/64 queries, 1087 unique DOIs. No independent scientific validation.",
-    "regression_log_utc": "2026-12-22T06:50:32.5046143Z"
+    "main_at_check": "540f01b749832a023818337fcdac640c01d89891",
+    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 140/170 resources reachable or metadata-accessible, 63/64 queries, 1079 unique DOIs. No independent scientific validation.",
+    "regression_log_utc": "2026-12-22T15:57:23.7577976Z"
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -7291,8 +7291,7 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No independent benchmark admission or capability change. Retain existing priority queue; no code, permission, workflow or registry changes; no user alert for routine screening."
-  }
-,
+  },
   "latest_quant_ir_certification_and_mixture_phase_screen_2026_12_22": {
     "date_utc": "2026-12-22",
     "scope": "Public civilian spectroscopy source admission and metadata-only CI check.",
@@ -7342,5 +7341,73 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine source qualification only. No benchmark admission, source-code, registry, workflow or permission changes. Retain existing queue; no alert."
+  },
+  "latest_ci_schedule_artifact_audit_2026_12_22_1557": {
+    "date_utc": "2026-12-22",
+    "run_id": 51102557393,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51102557393",
+    "head_sha": "540f01b749832a023818337fcdac640c01d89891",
+    "regression_log_utc": "2026-12-22T15:57:23.7577976Z",
+    "previous_schedule_run_id": 50994121763,
+    "scope": "Routine CI audit and public civilian data admission only.",
+    "jobs_successful": 10,
+    "regression_job_id": 157801309537,
+    "regression_log_read": true,
+    "regression_tests_passed": 27,
+    "regression_checkout_persist_credentials_false": true,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_zip_crc_matches": 10,
+    "artifact_jsons_parsed": 10,
+    "artifact_sha256": {
+      "resource-audit-3": "019d6e477f0d6f1c29e6402ebd09a600e6f0e971640f935f338ad1aa8313034c",
+      "literature-discovery-1": "169f97d1d00cb1cff049d86e58c3a04eaf261f85609a3dfbb9c966cc24568701",
+      "literature-discovery-3": "8cf72744c3acfb5dd029689940b0e1bcfbad88d8291530039e64a6fdeb97abde",
+      "resource-audit-0": "345b23c653e60ff5db2b5005f4b0643bd613ff0cdfcf2e26ec390a26dc95f3c1",
+      "endpoint-probes": "9f7d842712298ad7becd79abbad7c297e48aae42b08356084ac25f4c2318f0a1",
+      "literature-discovery-0": "5f46371e7d1d0d0f10d01be1b71521cf62fe8dbb712e639a0b8d619152a2052b",
+      "resource-audit-2": "d36788f7091001fd62a12311f9cff2d8a7ab405f656079b5ce5b18a14713e136",
+      "literature-discovery-2": "b7d0742027faed496196e7a5c68df0aea1692aea4e4cf8a967fe35aaad763a7c",
+      "baseline-regression": "5665d5b382e019f1c312e78b70c41465cd28e685e2f241718daa437a2b6e1e5f",
+      "resource-audit-1": "9d7a070f9f0704d4bf6ae27105ab48963dfc99a2083e857fe7f89cc9aa7861ac"
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 75,
+    "metadata_reachable": 65,
+    "needs_source": 17,
+    "unavailable": 13,
+    "queries_ok": 63,
+    "queries_total": 64,
+    "query_failure": {
+      "topic": "scientific paper code tool integration agent chemistry",
+      "scope": "all_time",
+      "error": "TimeoutError"
+    },
+    "candidate_rows": 1111,
+    "unique_doi": 1079,
+    "baseline_synthetic_only": true,
+    "massbank_release": "2026.11",
+    "massbank_release_url": "https://zenodo.org/records/24082491",
+    "source_review": {
+      "fame": {
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13782574/",
+        "dataset": "https://doi.org/10.25345/C5D795Q8D",
+        "supplement_1": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13782574/bin/41597_2026_7927_MOESM1_ESM.csv",
+        "supplement_2": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13782574/bin/41597_2026_7927_MOESM2_ESM.csv",
+        "finding": "Article CC BY-NC-ND 4.0 is not a grant of data-archive rights. Both supplement endpoints returned download placeholders, not CSV bytes. Source reports 50–400 m/z, not unrestricted EI coverage; do not treat unobserved lower-mass channels as zeros. File suffixes include 0–4, while the paper describes preparation changes between analytical cycles 1–3; no verified suffix-to-cycle mapping for the remaining runs. Peak assignments use retention order, molecular ions and characteristic fragments; distinguish preparation-level membership from peak-level independent identification. Archive landing page and DOI inaccessible; no label files or raw bytes obtained."
+      },
+      "nrc": {
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval inaccessible; unique sample-to-file mapping remains unverified."
+      }
+    },
+    "local_access": "Fresh getaddrinfo returned temporary resolution failure for nrc-digital-repository.canada.ca, massive.ucsd.edu, massive-ftp.ucsd.edu, api.datacite.org and pmc.ncbi.nlm.nih.gov.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Retain public-only validation queue. One query timeout is transient; no workflow changes, no integration or scientific performance claim. Preserve raw-data rights and label admission gates."
   }
 }
