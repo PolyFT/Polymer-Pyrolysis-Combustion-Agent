@@ -8040,5 +8040,52 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "New file-level provenance audit resolves format, numerical consistency and source use permission, but does not admit independent gas test or change formal library counts. Preserve existing queue. No source code, registry, workflow, or permission changes."
+  },
+  "latest_epa_primary_ftir_index_recovery_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "main_observed": "76820274b3ce964300a51a49124cdaf50b632445",
+    "scope": "Public civil environmental reference provenance; no spectrum scoring",
+    "ci": {
+      "run_id": 51322823838,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "massbank_release": "2026.11"
+    },
+    "epa": {
+      "prior_review": "latest_ibm_ir_mixture_release_review.other_screen",
+      "old_url": "https://www3.epa.gov/ttn/emc/ftir/refnam.html",
+      "recovered_primary_index": "https://www3.epa.gov/ttnemc01/ftir/refnam.html",
+      "catalog_date": "1993-06",
+      "finding": "Alternate official EPA path returned full indexed primary table. Agency describes chemical-standard-assigned accepted concentrations, replicate measurements, optical path length, temperature and resolution. Individual download links exist for some rows, not all; no acquisition identifier or independent source established by a row alone. Two benign solvent SPC links were attempted but no binary payload retrieved by web; local direct HTTPS to official index and one SPC failed with temporary DNS resolution error. No spectrum parsed or hash computed.",
+      "rights_policy": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "rights": "General EPA disclaimer describes conditional noncommercial scientific use and document-specific exceptions; does not itself establish that every historical spectrum or contractor-generated file is covered. Third-party index does not assert spectrum-specific licensing. No raw spectrum copied, redistributed or ingested.",
+      "admission": "Primary-source metadata recovery supersedes prior index-inaccessible finding only. Potential same-source replicate QC after actual bytes, provenance and rights verified. Replicates from same reference library are not independent external test; no mixed-gas truth inferred. Existing local queue may use recovered URL for bounded civil reference intake without executing external scripts."
+    },
+    "other_rechecks": {
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "finding": "Web DOI and local direct request failed; primary paper remains available at https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/ but no unique mixture-to-file linkage newly obtained."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh web DOI access failed."
+      },
+      "closed_path": {
+        "url": "https://zenodo.org/records/21811447",
+        "finding": "Fresh web landing access failed."
+      },
+      "deduplication": "Derivatized GC-EI-MS test dataset and Orbitrap plasma study already in STATE; not newly counted."
+    },
+    "new_independently_labelled_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Recover previously inaccessible official EPA source index and record next bounded retrieval path; no change to code, registry, workflow, permissions or formal performance."
   }
 }
