@@ -1415,23 +1415,23 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 51229337775,
+    "run_id": 51322823838,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "79c68c39dec0ab63a87b2dff8fd8e5da64989731",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51229337775",
+    "head_sha": "421ee1f3c7cad251eb3bae673da4649ef6eff037",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51322823838",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_23_0234",
-    "previous_scheduled_run_id": 51175462218,
-    "previous_scheduled_run_created_at_utc": "2026-12-22T21:33:10Z",
-    "latest_scheduled_run_id": 51229337775,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_23_1138",
+    "previous_scheduled_run_id": 51229337775,
+    "previous_scheduled_run_created_at_utc": "2026-12-23T02:34:20Z",
+    "latest_scheduled_run_id": 51322823838,
     "resource_records": 170,
     "checked_date_utc": "2026-12-23",
-    "main_at_check": "79c68c39dec0ab63a87b2dff8fd8e5da64989731",
-    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 138/170 resources reachable or metadata-accessible; 63/64 queries, 1066 unique DOIs. No independent scientific validation.",
-    "regression_log_utc": "2026-12-23T02:34:31.7586960Z"
+    "main_at_check": "421ee1f3c7cad251eb3bae673da4649ef6eff037",
+    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 139/170 resources reachable or metadata-accessible; 61/64 queries, 1036 unique DOIs. No independent scientific validation.",
+    "regression_log_utc": "2026-12-23T11:38:21.4777861Z"
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -7895,5 +7895,74 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No substantive scientific change. Preserve public-only queue, no user alert. No source code, registry, workflow or permissions changed."
+  },
+  "latest_ci_schedule_artifact_audit_2026_12_23_1138": {
+    "date_utc": "2026-12-23",
+    "run_id": 51322823838,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51322823838",
+    "head_sha": "421ee1f3c7cad251eb3bae673da4649ef6eff037",
+    "created_at_utc": "2026-12-23T11:38:10Z",
+    "previous_schedule_run_id": 51229337775,
+    "regression_job_id": 158550083658,
+    "regression_log_utc": "2026-12-23T11:38:21.4777861Z",
+    "jobs_successful": 10,
+    "regression_tests_passed": 27,
+    "regression_log_read": true,
+    "regression_checkout_persist_credentials_false": true,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_zip_crc_matches": 10,
+    "artifact_jsons_parsed": 10,
+    "artifact_sha256": {
+      "literature-discovery-2": "a932bfb0bf8b97acadafd0e3992b21734903606d79773b17a87594d7c9d0b404",
+      "literature-discovery-0": "ecaf7a45aa5d056d3195d6e5c1c9484ca1ac00965e572fb7fe723af911c26c95",
+      "literature-discovery-3": "16821b8581739167fef16efa322c0405667e8958ae30c295dc2b47fcfcfb2aa8",
+      "endpoint-probes": "fd489e1894e3852b588a552cb500725eefb93ae19428e0f0a2b8bb3af155f3ed",
+      "literature-discovery-1": "e9cb5edfd3ccec43e27bc7138ae2a280b58994a18cf0930c1f2f63605647d87c",
+      "resource-audit-1": "54d6a87c92da9e338f8af2eac6932ec5d7d200061c3ed8d602099388fe23cadf",
+      "resource-audit-0": "a953a480a61a74fc20307c5d0f0536ffb787876679883c04cf3a2b55e6dd6ba2",
+      "baseline-regression": "846f6dd8551e3c2b3650426ca1c510cdf42afd5b132f08b9647c17ad2e8e68e3",
+      "resource-audit-3": "b9b9f88c36b1456530e5071a7a439bf62692f1f71aa7c43903d5a54c0a21a0ec",
+      "resource-audit-2": "4ba34ad78eabc28a2edb124b88b120029aeec5c9a4beed3343c92064d9835957"
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 74,
+    "metadata_reachable": 65,
+    "needs_source": 17,
+    "unavailable": 14,
+    "queries_ok": 61,
+    "queries_total": 64,
+    "candidate_rows": 1068,
+    "unique_doi": 1036,
+    "baseline_synthetic_only": true,
+    "massbank_release": "2026.11",
+    "massbank_release_url": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11",
+    "source_review": {
+      "mtbls2476": {
+        "source": "https://www.ebi.ac.uk/metabolights/MTBLS2476",
+        "paper": "https://doi.org/10.3389/fmolb.2021.646574",
+        "finding": "Indexed article describes purchased amino acid standards, six-point calibration, TMS derivatization and CDF raw data. Dataset landing page could not be retrieved; no file-level standard mapping, EI conditions or dataset-specific rights independently verified. Not admitted; derivatized analytical standards not direct pyrolysis gas reference."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval failed; primary article page returned browser challenge. No member-to-feed linkage established."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI retrieval failed; no new file-level labels or license."
+      },
+      "closed_path_ftir": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Fresh landing page retrieval failed; no new member admission."
+      },
+      "deduplication": "TargetSearch, MetabolomeExpress, Weggler/GcDUO, ADAP-GC and MSdeCIpher already documented; not re-registered."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine CI audit; no substantive scientific update. Preserve public-only queue. No changes to source code, registry, workflow or permissions. No user alert."
   }
 }
