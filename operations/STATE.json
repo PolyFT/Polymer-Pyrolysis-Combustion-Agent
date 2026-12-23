@@ -7965,4 +7965,80 @@
     "third_party_code_executed": false,
     "decision": "Routine CI audit; no substantive scientific update. Preserve public-only queue. No changes to source code, registry, workflow or permissions. No user alert."
   }
+,
+  "latest_archaeology_gc_hrms_file_provenance_review_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Public civilian reference spectra file-level provenance and numeric integrity only; no identification scoring",
+    "main_observed": "27a69a2aabf9695f4c0c3a366e882130c93f7b16",
+    "ci": {
+      "run_id": 51322823838,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "archaeological_lipid_library": {
+        "source": "https://gc-hrms-spectra.github.io/",
+        "paper": "https://doi.org/10.1038/s41598-019-57154-8",
+        "file": "https://github.com/gc-hrms-spectra/gc-hrms-spectra.github.io/blob/master/src/databases/Archaeology_GC_HRMS_Spectra_Database.json",
+        "blob_sha": "add50123e45dbef13fe3d7e29535ab2678f8ec5f",
+        "publisher_tree_bytes": 1677281,
+        "retrieved_utf8_bytes": 1677281,
+        "rights": "Publisher index.md (blob b68655a985ab974e53ee1bbf678824c7a7919359) explicitly permits download and use with publication acknowledgement. No root LICENSE in tree; redistribution not established. Only aggregate audit results retained.",
+        "format": "JSON Lines, not a single JSON document",
+        "records_parsed": 203,
+        "records_explicit_ei_ms1": 203,
+        "unique_exact_name_strings": 200,
+        "unique_exact_smiles_strings": 199,
+        "peak_pairs": 52532,
+        "peak_count_range": [
+          16,
+          4273
+        ],
+        "invalid_peak_records": 0,
+        "zero_intensity_records": 0,
+        "nonmonotonic_mz_records": 0,
+        "identical_numeric_peak_array_groups": 0,
+        "duplicate_name_group_sizes": [
+          4
+        ],
+        "duplicate_smiles_group_sizes": [
+          4,
+          2
+        ],
+        "name_contains_TMS": 101,
+        "records_with_explicit_sample_standard_origin_or_energy_field": 0,
+        "provenance": "Same reported instrument and data collector throughout; publisher explicitly mixes standards and archaeological samples. No per-entry origin, independent standard identity, acquisition ID or explicit ionization energy field. TMS name count is not exhaustive derivative count; exact SMILES string counts are not canonical chemical counts. Cannot separate independent standard records from inferred sample assignments or create an independent test split. Reference-only candidate; no runtime integration.",
+        "reproduction": "Fetch pinned Git blob through GitHub API, decode UTF-8, split on CRLF/LF, ignore blank lines, JSON.parse each line; count exact compound_name and smiles strings, count peaks, require finite positive m/z and finite nonnegative intensity, test strictly increasing m/z and nonzero intensity; compare JSON.stringify(peaks) for exact numeric array equality. No third-party code run. Byte count compared with tree size; no independent cryptographic recomputation claimed."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh web DOI access failed; no unique sample-member mapping established."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh web DOI access failed; no file-level labels or rights newly verified."
+      },
+      "closed_path_ftir": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Fresh landing page access failed."
+      }
+    },
+    "public_reference_records_inspected": 203,
+    "new_independently_labelled_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "New file-level provenance audit resolves format, numerical consistency and source use permission, but does not admit independent gas test or change formal library counts. Preserve existing queue. No source code, registry, workflow, or permission changes."
+  }
 }
