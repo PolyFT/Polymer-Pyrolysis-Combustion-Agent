@@ -7787,5 +7787,59 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No substantive scientific change; retain existing public-only queue. No source code, registry, workflow or permission changes. No user alert."
+  },
+  "latest_golm_rights_and_sensor_modality_review_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Public civilian analytical metadata and licensing only",
+    "main_observed": "a3df2bf52110ba65fad95caf6715dee0e026c109",
+    "ci": {
+      "run_id": 51229337775,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "golm": {
+        "source": "https://gmd.mpimp-golm.mpg.de/",
+        "terms": "https://gmd.mpimp-golm.mpg.de/termsconditions.aspx",
+        "licensing_office": "https://www.max-planck-innovation.com/technology-offers/technology-offer/comprehensive-metabolome-database-for-gc-ms-profiling-studies-2.html",
+        "secondary_terms": "https://api.old.datahub.io/%40global/gmd/",
+        "finding": "Official homepage distinguishes pure reference substances from unidentified mass spectral tags and reports all rights reserved. Technology transfer listing dated 2025-04-03 confirms authenticated reference substance database; historical DataHub record describes academic noncommercial downloads with notices retained, but current official terms page could not be retrieved. No inference of redistribution rights or authorization for bulk automation. Existing GMD entry, not new library or integration."
+      },
+      "sensor_data": {
+        "doi": "https://doi.org/10.5281/zenodo.12685043",
+        "paper": "https://doi.org/10.5194/amt-17-4081-2024",
+        "published": "2024-07-08",
+        "license_reported": "CC BY 4.0",
+        "finding": "Two text files totalling 576.5 kB, primary paper identifies electrochemical sensor calibration rather than gas-phase molecular IR or EI spectra. Do not admit as gas spectroscopy benchmark; no raw files acquired."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI access unsuccessful; no unique member/label join."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI access unsuccessful; no verified file labels or rights."
+      },
+      "closed_path_ftir_v2": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Fresh landing page access unsuccessful; no member admission."
+      }
+    },
+    "local_access": "Fresh socket.getaddrinfo returned temporary DNS resolution failure for nrc-digital-repository.canada.ca, massive.ucsd.edu, api.datacite.org and zenodo.org.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive scientific update; preserve public-only queue. No workflow, source-code, registry or permission changes. No user alert."
   }
 }
