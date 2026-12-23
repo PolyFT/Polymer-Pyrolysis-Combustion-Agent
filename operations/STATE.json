@@ -7697,5 +7697,48 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine CI audit only, one transient query timeout; maintain public-only validation queue. No source code, registry, workflow or permission change. No user alert."
+  },
+  "latest_public_gcms_cache_provenance_review_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Public civilian analytical metadata and rights review only",
+    "main_observed": "ce815308fbab5a32186a581dad05fec5601553e7",
+    "ci": {
+      "run_id": 51229337775,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "artifacts_unexpired": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "gcms_viewer": {
+        "source": "https://github.com/davinson-pezo/visualizer-gc-ms",
+        "readme_blob": "73063cbdfe9f28b4881c678c55aa728c07b8a865",
+        "finding": "README reports 70 eV EI, ten processed sequence caches including a calibration mixture and empty-column control. GitHub directory lists ten JS files; no original Agilent acquisition in root or data directory. README states matches and mirror plots use NIST17; no independent peak-to-standard join or data-specific rights verified. README has MIT badge, but repository metadata license is null and no root LICENSE file listed. Do not acquire, execute or redistribute caches or treat library matches as independent truth. Not admitted."
+      },
+      "nrc": {
+        "source": "https://doi.org/10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "DOI access unsuccessful again. Indexed primary article confirms archive but no unique feed-to-member mapping established."
+      },
+      "fame": {
+        "source": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "DOI access unsuccessful again; no member-level rights or truth established."
+      },
+      "duplicates": "SRD35, NIST quantitative IR, EPA reference index, GCMS-ID predicted data, MS-DIAL tutorial, EASI alkane and PNNL verified-truth data previously screened; no repeated registrations."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive update. Maintain public-only queue, no user alert; no changes to workflow, source code, registry or permissions."
   }
 }
