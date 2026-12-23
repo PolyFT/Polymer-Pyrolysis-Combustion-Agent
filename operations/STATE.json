@@ -1415,23 +1415,23 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 51175462218,
+    "run_id": 51229337775,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "c18d18cffae9f67edbd740eaf2b2caf202a70b9b",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51175462218",
+    "head_sha": "79c68c39dec0ab63a87b2dff8fd8e5da64989731",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51229337775",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_22_2133",
-    "previous_scheduled_run_id": 51102557393,
-    "previous_scheduled_run_created_at_utc": "2026-12-22T15:57:11Z",
-    "latest_scheduled_run_id": 51175462218,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_23_0234",
+    "previous_scheduled_run_id": 51175462218,
+    "previous_scheduled_run_created_at_utc": "2026-12-22T21:33:10Z",
+    "latest_scheduled_run_id": 51229337775,
     "resource_records": 170,
-    "checked_date_utc": "2026-12-22",
-    "main_at_check": "dcaec10cdf85178b7f64d8e7ff1c586912cd7bf9",
-    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 137/170 resources reachable or metadata-accessible; 64/64 queries, 1086 unique DOIs. No independent scientific validation.",
-    "regression_log_utc": "2026-12-22T21:33:20.9993941Z"
+    "checked_date_utc": "2026-12-23",
+    "main_at_check": "79c68c39dec0ab63a87b2dff8fd8e5da64989731",
+    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 138/170 resources reachable or metadata-accessible; 63/64 queries, 1066 unique DOIs. No independent scientific validation.",
+    "regression_log_utc": "2026-12-23T02:34:31.7586960Z"
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -7627,5 +7627,75 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No substantive scientific change. Do not repeat tests or modify workflow, permissions, registry or source code. Maintain public-only validation queue; no user alert."
+  },
+  "latest_ci_schedule_artifact_audit_2026_12_23_0234": {
+    "date_utc": "2026-12-23",
+    "run_id": 51229337775,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51229337775",
+    "head_sha": "79c68c39dec0ab63a87b2dff8fd8e5da64989731",
+    "previous_schedule_run_id": 51175462218,
+    "regression_log_utc": "2026-12-23T02:34:31.7586960Z",
+    "regression_job_id": 158238499217,
+    "jobs_successful": 10,
+    "regression_tests_passed": 27,
+    "regression_log_read": true,
+    "regression_checkout_persist_credentials_false": true,
+    "artifact_zips_downloaded": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_zip_crc_matches": 10,
+    "artifact_jsons_parsed": 10,
+    "artifact_sha256": {
+      "resource-audit-3": "071dd207de78f35cd7a5aa4d9dd0e5f08b0bf8691f1e651888d4f8eca393c2b7",
+      "literature-discovery-3": "c406aae5c4ca642d74a250b6e22899bdea5420905a7874f5175d15c3b075dde6",
+      "resource-audit-2": "0d17f55d249a31de49c80e2f5a988bfe071cbd425847ac4136a45d9b55a12711",
+      "literature-discovery-2": "9008263046a65b9e271ce7f12fb144480259fa705d48796de7f9d9a0e8767d75",
+      "endpoint-probes": "1fa7a12c1ef5b15ca2dc0d2da01d16ca2cdbc9e92d7d63e32201388f06e6ea23",
+      "resource-audit-0": "1152b72b1b7a927bf3bfbed10ad4febe5e06d8a139acbecfb7fe03ed341c5aef",
+      "resource-audit-1": "edfd3d33d1a96b114d31a363c3064c90b9ee3d576be257385a3fa2cb7b78215b",
+      "literature-discovery-1": "a8f7c2a430a04fd723153c06d2d368aec5ad125af0d25f24b4a9decd5c9a6dd7",
+      "baseline-regression": "8a933ef7692660fa94a9e8b9d7915be859e53b888a6e9b769999b0f5b87f6ecc",
+      "literature-discovery-0": "adfe5f45cc229ba149451c4a0974b79290a0938837105c3673474a90c85123aa"
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 73,
+    "metadata_reachable": 65,
+    "needs_source": 17,
+    "unavailable": 15,
+    "queries_ok": 63,
+    "queries_total": 64,
+    "query_failure": {
+      "topic": "chemical reaction network atom mapping thermochemistry software",
+      "scope": "recent",
+      "error": "TimeoutError"
+    },
+    "candidate_rows": 1099,
+    "unique_doi": 1066,
+    "baseline_synthetic_only": true,
+    "massbank_release": "2026.11",
+    "massbank_release_url": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11",
+    "source_review": {
+      "vms_share": {
+        "source": "https://vmsshare.nist.gov/",
+        "faq": "https://vmsshare.nist.gov/faq.php",
+        "finding": "NIST public MS viewer supports LC/MS and GC/MS, including raw file and scan-level metadata display; reference material and metabolomics catalog views returned loading placeholders. FAQ permits identification scores and library names, not necessarily independent standard confirmation. No eligible EI acquisition, member-level truth, raw file, or data-specific license verified. Discovery only, not admitted."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Fresh DOI retrieval inaccessible; original indexed paper confirms library deposit but no unique member-to-feed join."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI retrieval inaccessible, paper index confirms dataset reference but not member-level rights or truth."
+      }
+    },
+    "local_access": "Fresh getaddrinfo temporary failure for nrc-digital-repository.canada.ca, massive.ucsd.edu, api.datacite.org and zenodo.org.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine CI audit only, one transient query timeout; maintain public-only validation queue. No source code, registry, workflow or permission change. No user alert."
   }
 }
