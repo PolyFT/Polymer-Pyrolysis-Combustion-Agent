@@ -8215,5 +8215,54 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No substantive scientific advance; record new exclusion metadata to prevent rediscovery. No alert, no code, permission or workflow changes."
+  },
+  "latest_inquire_public_data_boundary_review_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Public civilian environmental data admission; metadata only",
+    "main_observed": "8864f2099d090f57f5fa3a39972e8aca7065c05c",
+    "ci": {
+      "run_id": 51414808301,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "massbank_release": "2026.11"
+    },
+    "source_review": {
+      "inquire_dust": {
+        "paper": "https://doi.org/10.1186/s12302-026-01580-9",
+        "finding": "Methods report authentic reference mixtures and blanks, and measured EI spectra. Data availability explicitly says underlying research data cannot be shared publicly for ethical reasons; access requires request and approval. No eligible public raw acquisition located, no request made, excluded."
+      },
+      "norman_air_trial": {
+        "data": "https://doi.org/10.5281/zenodo.20728946",
+        "version": "NORMAN-SLE-S137.0.1.0",
+        "license": "CC BY 4.0",
+        "finding": "Published June 17 2026; 80 consensus-filtered compound annotations from five laboratories, confidence levels 1 and 2. Manifest lists CSV, XLSX and InChIKey text (55.5 kB total), not scan-level spectra. Not independent truth for unknown-sample recognition; no file bytes checked."
+      },
+      "exposomics_lists": {
+        "data": "https://doi.org/10.5281/zenodo.16406847",
+        "finding": "Publisher metadata describes PubChem Classification Browser-derived identifier lists for data availability visualizations, not experimental spectra or independent acquisition labels. Exclude from spectral benchmark."
+      },
+      "nrc": {
+        "data": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh DOI retrieval failed; primary paper indexed; no new unique member mapping."
+      },
+      "fame": {
+        "data": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI retrieval failed."
+      },
+      "closed_path": {
+        "data": "https://zenodo.org/records/21811447",
+        "finding": "Fresh landing-page retrieval failed."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine provenance exclusions and unchanged CI; preserve existing public-only queue. No substantive scientific change, no user alert. No source code, registry, permission or workflow change."
   }
 }
