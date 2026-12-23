@@ -7740,5 +7740,52 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No substantive update. Maintain public-only queue, no user alert; no changes to workflow, source code, registry or permissions."
+  },
+  "latest_public_standard_reference_boundary_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Civilian analytical spectroscopy, public source metadata only",
+    "main_observed": "7bb71f8fe969b0fb6f2ddfb9089540a0026b5c2c",
+    "ci": {
+      "run_id": 51229337775,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "orbitrap_standard_library": {
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9701538/",
+        "dataset": "MSV000084784",
+        "finding": "Primary paper reports 635 purchased metabolite standards and three ionization modes; public deposit statement describes SRM1950 plasma and blanks, not a raw acquisition manifest for the 635 standards. The authors state libraries are available upon request. Plasma annotations and MoNA submitted inferred structures are not independent standard identity labels. No dataset access or separate standard-library license verified; no ingestion or scoring."
+      },
+      "td_gcms_breath_method": {
+        "paper": "https://doi.org/10.1038/s41598-020-79014-6",
+        "finding": "Primary paper reports EI full scans at 70 eV and 54-component VOC retention reference, but most sample assignments are explicitly tentative. Agreement of two processing methods on the same acquisition is not independent chemical identity. No public standard raw-file manifest or dataset-specific rights verified. Do not admit."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044591/",
+        "finding": "Fresh DOI retrieval inaccessible; indexed primary article confirms library and feed classes but no unique sample-to-member mapping."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13782574/",
+        "finding": "Primary paper confirms MassIVE accession MSV000101071 and cycle-dependent composition, already recorded; fresh DOI inaccessible. No actual member, new labels or dataset rights verified."
+      }
+    },
+    "local_access": "Fresh getaddrinfo temporary failure for nrc-digital-repository.canada.ca, massive.ucsd.edu, api.datacite.org and zenodo.org.",
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive scientific change; retain existing public-only queue. No source code, registry, workflow or permission changes. No user alert."
   }
 }
