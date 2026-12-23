@@ -1415,23 +1415,23 @@
     "private_data_accessed": false
   },
   "current_ci_evidence_pointer": {
-    "run_id": 51322823838,
+    "run_id": 51414808301,
     "workflow": "Open scientific resource integration",
     "event": "schedule",
-    "head_sha": "421ee1f3c7cad251eb3bae673da4649ef6eff037",
-    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51322823838",
+    "head_sha": "790f8a2ef1b7533644bded914954908832bb0fdb",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51414808301",
     "jobs_successful": 10,
     "artifacts_listed": 10,
     "artifacts_expired": 0,
-    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_23_1138",
-    "previous_scheduled_run_id": 51229337775,
-    "previous_scheduled_run_created_at_utc": "2026-12-23T02:34:20Z",
-    "latest_scheduled_run_id": 51322823838,
+    "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_23_1907",
+    "previous_scheduled_run_id": 51322823838,
+    "previous_scheduled_run_created_at_utc": "2026-12-23T11:38:10Z",
+    "latest_scheduled_run_id": 51414808301,
     "resource_records": 170,
     "checked_date_utc": "2026-12-23",
-    "main_at_check": "421ee1f3c7cad251eb3bae673da4649ef6eff037",
-    "scope": "All ten ZIP SHA-256, CRC and JSON verified; 27 software tests; 139/170 resources reachable or metadata-accessible; 61/64 queries, 1036 unique DOIs. No independent scientific validation.",
-    "regression_log_utc": "2026-12-23T11:38:21.4777861Z"
+    "main_at_check": "790f8a2ef1b7533644bded914954908832bb0fdb",
+    "scope": "All ten ZIP sizes, SHA-256, CRC and JSON verified; 27 software tests; 136/170 resources reachable or metadata-accessible; 64/64 queries, 1085 unique DOIs. No independent scientific validation.",
+    "regression_log_utc": "2026-12-23T19:07:39.9000283Z"
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -7964,8 +7964,7 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine CI audit; no substantive scientific update. Preserve public-only queue. No changes to source code, registry, workflow or permissions. No user alert."
-  }
-,
+  },
   "latest_archaeology_gc_hrms_file_provenance_review_2026_12_23": {
     "date_utc": "2026-12-23",
     "scope": "Public civilian reference spectra file-level provenance and numeric integrity only; no identification scoring",
@@ -8087,5 +8086,74 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Recover previously inaccessible official EPA source index and record next bounded retrieval path; no change to code, registry, workflow, permissions or formal performance."
+  },
+  "latest_ci_schedule_artifact_audit_2026_12_23_1907": {
+    "date_utc": "2026-12-23",
+    "run_id": 51414808301,
+    "run_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51414808301",
+    "head_sha": "790f8a2ef1b7533644bded914954908832bb0fdb",
+    "created_at_utc": "2026-12-23T19:07:29Z",
+    "previous_schedule_run_id": 51322823838,
+    "regression_job_id": 158867995759,
+    "regression_log_utc": "2026-12-23T19:07:39.9000283Z",
+    "jobs_successful": 10,
+    "regression_tests_passed": 27,
+    "regression_log_read": true,
+    "regression_checkout_persist_credentials_false": true,
+    "artifact_zips_downloaded": 10,
+    "artifact_size_matches": 10,
+    "artifact_sha256_matches": 10,
+    "artifact_zip_crc_matches": 10,
+    "artifact_jsons_parsed": 10,
+    "artifact_sha256": {
+      "literature-discovery-1": "58d4865206b96fd4b3329d3d0a41c93ee4d82ef1f459090edfeaf2c38acac8b7",
+      "baseline-regression": "21227ce6275dfb4272e37a62c2c09728a2b33923e5b280effcab206067b93af7",
+      "endpoint-probes": "ab191347af39c916611006f5d1f7c1337dee7436ecbef09857638b92494075d8",
+      "resource-audit-0": "67767be41d78a7c27d0f19f093658122735e378b96d9dc6e9cbbd24b3664b4ed",
+      "literature-discovery-3": "d512fda917eadcda2124d3741a21383546114cc7cd7fcbc00ecd4b6b9449d66c",
+      "resource-audit-3": "d49b657e8dfac2c382ddc79841334746ac237b7c543cf630cb1af6f953bae480",
+      "literature-discovery-0": "827e3d366adedbcc639aeabb75739724092d11308fe3cc2083a575f656ebf1ac",
+      "resource-audit-1": "72e4cccef7597e270574968df3d7ea344e1f99bb74d32ee14ce5b56eceb5e6a7",
+      "literature-discovery-2": "556e765325cb85a8ab81a922d6a36d2a974c889baee840a9841dc2d301e4d522",
+      "resource-audit-2": "6718edb9b50a5353022d1f2aa3c2bc7b10395fcecca4a7f209d91ba2c50ab127"
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "endpoint_reachable": 71,
+    "metadata_reachable": 65,
+    "needs_source": 17,
+    "unavailable": 17,
+    "queries_ok": 64,
+    "queries_total": 64,
+    "candidate_rows": 1117,
+    "unique_doi": 1085,
+    "baseline_synthetic_only": true,
+    "massbank_release": "2026.11",
+    "massbank_release_url": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11",
+    "source_review": {
+      "open_ms_library": {
+        "source": "https://doi.org/10.5281/zenodo.21257250",
+        "finding": "Indexed publisher metadata names only four POS/NEG LC files, compiled from multiple public resources including ESI-MS/MS, deduplicated by FragHub. No independently labelled EI-MS acquisition established. No file downloaded or admitted; direct landing-page retrieval failed."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "paper": "https://doi.org/10.1021/acs.analchem.4c06775",
+        "finding": "Fresh indexed article confirms repository DOI; direct DOI retrieval failed. No member-to-feed linkage established."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI retrieval failed; no file-level labels or rights verified."
+      },
+      "closed_path_ftir": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Fresh direct landing page retrieval failed; no new member admission."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine audit; three literature queries recovered, three fewer resources reachable versus prior scheduled audit. No substantive scientific update, preserve public-only queue. No changes to source code, registry, workflow or permissions. No user alert."
   }
 }
