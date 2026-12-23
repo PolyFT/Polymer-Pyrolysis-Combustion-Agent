@@ -7841,5 +7841,59 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "No substantive scientific update; preserve public-only queue. No workflow, source-code, registry or permission changes. No user alert."
+  },
+  "latest_essential_oil_peak_data_boundary_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Civilian analytical spectroscopy public metadata only",
+    "main_observed": "6b4ec4ae653634fcdbfb88db5065a68a85c194fd",
+    "ci": {
+      "run_id": 51229337775,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "artifacts_unexpired": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "essential_oil_peak_data": {
+        "doi": "https://doi.org/10.17632/hbpck64msv.1",
+        "source": "https://data.mendeley.com/datasets/hbpck64msv/1",
+        "published": "2026-09-11",
+        "license_reported": "CC BY 4.0",
+        "finding": "Depositor describes one essential oil sample per six species, EI at 70 eV, peak-level CSV plus sample metadata and dictionary. Names are explicitly tentative NIST2014 matches, without experimental retention indices or authentic reference standards; peak areas are relative, not independent concentrations. No verified scan-level spectra or independent composition labels; no download or scoring. Not admitted."
+      },
+      "openag": {
+        "source": "https://github.com/OpenAgricultureFoundation/flavor-data",
+        "paper": "https://doi.org/10.1371/journal.pone.0213918",
+        "license_reported": "CC BY-SA 4.0 (repository badge)",
+        "finding": "README describes relative abundances of assigned plant volatiles, not concentrations or raw scan spectra. No independently labelled sample-level spectral acquisition established. Not admitted; no data downloaded."
+      },
+      "nrc": {
+        "doi": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh web DOI access unsuccessful; no unique member/label mapping."
+      },
+      "fame": {
+        "doi": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh DOI and accession landing page access unsuccessful; no verified file labels or rights."
+      },
+      "closed_path_ftir_v2": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Fresh web landing-page access unsuccessful; no new admission."
+      },
+      "deduplication": "Previously reviewed HREI-MSDB, NIST WebBook reference archive, Galaxy metaMS, apple juice raw archive and MS-DIAL tutorial not re-registered."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive scientific change. Preserve public-only queue, no user alert. No source code, registry, workflow or permissions changed."
   }
 }
