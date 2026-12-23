@@ -1,7 +1,7 @@
 {
   "project": "PPCA-Agent",
   "architecture_version": "2.2",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "visibility": "public",
   "phase": "P0_P1_real_library",
   "status": "scientific_takeover_baseline_verified_no_end_to_end_independent_validation",
@@ -7582,5 +7582,50 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine completed CI audit; no substantive scientific update. Retain queue and public-only scope. No source code, registry, workflow or permission changes."
+  },
+  "latest_public_gcms_viewer_and_lc_standard_screen_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Public civilian analytical metadata review; no data ingestion or performance scoring.",
+    "main_observed": "e7c868ec8f05a84746f13ca7d511337cec1f9006",
+    "ci": {
+      "latest_run_id": 51175462218,
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "repeat_downloads": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "massbank_release": {
+      "version": "2026.11",
+      "published_utc": "2026-11-09T12:18:27Z",
+      "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+    },
+    "source_review": {
+      "browser_gcms_viewer": {
+        "source": "https://github.com/thebustalab/gcms",
+        "readme_blob": "164c679c242646b45d530d074bd3af857be52331",
+        "finding": "Repository metadata reports no declared license and root directory has no visible license file. README describes 29 samples, integer-binned and lossy compressed spectra, manual peak naming, no library search. No independent chemical identity labels, ionization conditions or data-specific rights established. No raw or compressed spectra acquired; no third-party code run. Not approved for benchmark or integration."
+      },
+      "iroa": {
+        "source": "https://zenodo.org/records/15839137",
+        "doi": "https://doi.org/10.5281/zenodo.15839137",
+        "finding": "Dataset description explicitly specifies LC-MS analysis of purified chemical standards. Exclude from EI and gas-phase validation; no archive acquired."
+      },
+      "nrc": {
+        "source": "https://doi.org/10.4224/40003458",
+        "finding": "Fresh web DOI access unsuccessful; unique feed-to-member linkage remains unverified."
+      },
+      "fame": {
+        "source": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Fresh web DOI access unsuccessful; no new member-level identity or data rights evidence."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive scientific change. Do not repeat tests or modify workflow, permissions, registry or source code. Maintain public-only validation queue; no user alert."
   }
 }
