@@ -8155,5 +8155,65 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine audit; three literature queries recovered, three fewer resources reachable versus prior scheduled audit. No substantive scientific update, preserve public-only queue. No changes to source code, registry, workflow or permissions. No user alert."
+  },
+  "latest_pymassspec_fixture_and_forest_voc_screen_2026_12_23": {
+    "date_utc": "2026-12-23",
+    "scope": "Public civilian spectroscopy metadata review only; no sample acquisition or scoring",
+    "main_at_initial_check": "e370e7c2361987deb0937e882c5486c9e2671b3d",
+    "ci": {
+      "run_id": 51414808301,
+      "jobs_success": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches": 10,
+      "redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "massbank_release": "2026.11"
+    },
+    "source_review": {
+      "pymassspec": {
+        "documentation": "https://pymassspec.readthedocs.io/en/latest/pyms-demo/data-files.html",
+        "manifest": "https://api.github.com/repos/PyMassSpec/PyMassSpec/contents/pyms-data",
+        "software_license": "GPL-2 per project README; separate example-data rights not established",
+        "files_in_manifest": 11,
+        "acquisition_exports": [
+          {
+            "name": "gc01_0812_066.cdf",
+            "size": 7628168,
+            "git_blob": "e88bbeb09ff9951a70a40d4c4cf92cd737a6cbe1"
+          },
+          {
+            "name": "gc01_0812_066.jdx",
+            "size": 9641457,
+            "git_blob": "2020860171fae1997ecc88e4c05be12862a330da"
+          }
+        ],
+        "finding": "Documentation describes the same acquisition basename in NetCDF and JCAMP-DX exported via different converters. Treat as potential cross-format I/O fixture only, not independent acquisitions; equivalence not verified. Six other CDF members have parasite life-stage group labels, not independently confirmed compound identities. Exclude NIST-format test library pending rights. No bytes acquired; no inference of data license from code license, no scoring."
+      },
+      "forest_voc": {
+        "paper": "https://doi.org/10.1038/s41586-022-05020-5",
+        "data": "https://doi.org/10.5281/zenodo.6517513",
+        "finding": "Indexed Zenodo manifest contains six files (five XLSX and one DAT, 1.5 MB total); description identifies derived mixing ratios, isotope enrichment, meteorology and sorbent tube measurements. No separately listed scan-level GC-MS or calibration-standard acquisition. Hold out of spectrum identification benchmark; workbook contents and license not verified."
+      },
+      "nrc": {
+        "article_index": "https://nrc-publications.canada.ca/eng/view/object/?id=81002e37-fc57-4565-b703-91406acdd365",
+        "dataset": "https://doi.org/10.4224/40003458",
+        "finding": "Official article index accessible, CC BY 4.0 for article; Related data field blank in rendered index. Both direct DOI and DataCite DOI retrieval failed this round. No new member-to-feed linkage; do not apply article license to dataset by inference."
+      },
+      "fame": {
+        "data": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "DOI retrieval failed again; existing queue retained."
+      },
+      "dryad": {
+        "data": "https://doi.org/10.5061/dryad.jh9w0vtkr",
+        "finding": "Direct DOI retrieval failed again; existing queue retained."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "No substantive scientific advance; record new exclusion metadata to prevent rediscovery. No alert, no code, permission or workflow changes."
   }
 }
