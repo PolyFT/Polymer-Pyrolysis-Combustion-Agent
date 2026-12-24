@@ -8592,5 +8592,65 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine successful run; metadata only for new artifacts. Prior byte-level verified pointer retained as historical evidence, not attributed to new run. No scientific advance or user alert. No source code, permissions or workflow changes."
+  },
+  "latest_seetha_eici_workflow_provenance_review_2026_12_24": {
+    "date_utc": "2026-12-24",
+    "scope": "Public civilian analytical chemistry literature, source and reproducibility review only; no code execution, model fitting or sample admission.",
+    "ci": {
+      "run_id": 51550673797,
+      "jobs_successful": 10,
+      "artifact_digest_metadata_matches_previous_review": 10,
+      "artifact_bytes_redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "regression_tests_previously_verified": 27,
+      "current_main_at_initial_check": "a2b772ab7af1e95f6edbda1de0b0e7e0c26b4402",
+      "current_main_push_runs": 0,
+      "current_main_schedule_runs": 0
+    },
+    "paper": {
+      "doi": "10.1021/acs.analchem.6c03941",
+      "published": "2026-12-18",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43211190/",
+      "finding": "Authors report a 64-compound authenticated benchmark using soft-ionization accurate-mass GC-MS with separate EI spectral comparison, with top-1 81% and top-5 94%. These are author-reported values, not PPCA performance. Abstract and public repository documentation only; no full-text review.",
+      "data_accessions": {
+        "spectra": "MSV000101797",
+        "raw": "MSV000101815"
+      },
+      "data_status": "Article identifies accessions; direct MassIVE landing retrieval failed. No independent file-level acquisition mapping, data rights or raw bytes verified."
+    },
+    "code": {
+      "url": "https://github.com/BSeetha/EICI_ecTOF",
+      "head": "7f3d62e44b0ea13de18c1c01ab9c51c2b9e4b98e",
+      "license": "MIT (software only)",
+      "license_blob": "ed166569ff013ccfec93e4492ef4d550241c9301",
+      "readme_blob": "d556dc1dda51d1813e2225a0d8ecc8dba8f34cd2",
+      "requirements_blob": "5ba18d4a27b1057927acbe2268ce82af28e3a25b",
+      "comparison_script_blob": "1fda6a399c748a8a7d501f5e1594962b77b40a9c",
+      "review": "Read-only source review confirms separate dependencies, unpinned Python packages, workstation-specific paths, first-entry-only MSP reader and no explicit EI/source validation in the inspected comparison script. Model/data/weights require separate rights review. Do not treat the software licence as a data or weight licence; do not execute as-is."
+    },
+    "mona": {
+      "source": "https://mona.fiehnlab.ucdavis.edu/downloads",
+      "finding": "Catalog displays 70 records in the experimental GC-HRMS EI honey bee and dairy subset, with small MSP/JSON downloads. Existing GCMS000029 sample is from that collection. Neither the count nor the collection tag establishes record-level identity, acquisition independence, licence or equivalence to the 64-compound paper benchmark. No raw export acquired; do not count as new reference spectra."
+    },
+    "feature_branch": {
+      "head": "9fb4714d9502ff1daea887984776d1abefa964dd",
+      "created": "2026-12-16T15:16:45Z",
+      "finding": "Latest head is documentation alignment; no matching push/schedule/dispatch/PR runs returned for that head. Prior 61 software tests refer to audited earlier head; main README explicitly says qualitative implementation is not merged. No change to branch or test result."
+    },
+    "access": {
+      "massbank_release": "2026.11",
+      "massbank_source": "https://github.com/MassBank/MassBank-data/releases/latest",
+      "nrc": "Direct retrieval unavailable; no new unique member mapping.",
+      "fame": "Direct retrieval unavailable.",
+      "closed_path": "Direct retrieval unavailable.",
+      "local_dns": "Fresh local requests to doi.org, zenodo.org and api.github.com failed DNS."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "New relevant publication and pinned software provenance recorded for method comparison. Not a validated PPCA tool or admitted benchmark. Retain current independent real-sample validation queue; no permissions, workflow or source-code changes."
   }
 }
