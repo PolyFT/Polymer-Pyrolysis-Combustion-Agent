@@ -8323,4 +8323,60 @@
     "third_party_code_executed": false,
     "decision": "Routine CI evidence refresh only. No substantive scientific advance; no alert, no permissions or workflow changes."
   }
+,
+  "latest_registry_file_recovery_2026_12_24": {
+    "date_utc": "2026-12-24",
+    "scope": "Public civilian resource audit only; no new sample acquisition or scientific scoring",
+    "main_observed": "e5b3a45dd073c539c3346cda870d40c527cf11be",
+    "ci": {
+      "latest_listed_run_id": 51473432532,
+      "head_sha": "2b200d4bd62af5bec5912e402bfdf047c735ac93",
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches": 10,
+      "artifact_bytes_redownloaded": false,
+      "regression_tests_previously_verified": 27,
+      "current_main_schedule_runs": 0
+    },
+    "registry": {
+      "direct_file_read_recovered": true,
+      "files": {
+        "agents": 3,
+        "chemical_space": 26,
+        "databases": 20,
+        "interface_extensions": 10,
+        "models": 13,
+        "open_ecosystem": 70,
+        "software": 28
+      },
+      "parsed_entries": 170,
+      "note": "Seven current main JSON files fetched individually and parsed; prior direct directory request failure no longer reproduced. No claims of new resource integration."
+    },
+    "source_review": {
+      "massbank": {
+        "release": "2026.11",
+        "published_utc": "2026-11-09T12:18:27Z",
+        "source": "https://api.github.com/repos/MassBank/MassBank-data/releases/latest"
+      },
+      "nrc": {
+        "source": "https://doi.org/10.4224/40003458",
+        "finding": "Direct public DOI retrieval failed again; no member-to-feed mapping established."
+      },
+      "fame": {
+        "source": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Direct DOI retrieval failed again."
+      },
+      "closed_path": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Direct record retrieval failed again."
+      },
+      "duplicate_screen": "metaMSdata, NIST SRD79, Zenodo 14724981, 15042306, 5498197, 19637299 and 22307573 already present in STATE; no repeat registration or scoring."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine direct registry access recovery, unchanged CI and scientific admission status. No user alert. No source code, registry, permissions or workflow modifications."
+  }
 }
