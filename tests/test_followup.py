@@ -114,7 +114,7 @@ class Followup(unittest.TestCase):
             original = target.read_bytes()
             def mutate_after_run(*args, **kwargs):
                 result = analyze_run(*args, **kwargs)
-                target.write_bytes(original + b'\\n')
+                target.write_bytes(original + bytes([10]))
                 return result
             try:
                 with patch('orchestrator.analyze.analyze_run', side_effect=mutate_after_run):
