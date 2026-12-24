@@ -1426,12 +1426,15 @@
     "previous_artifact_audit_field": "latest_ci_schedule_artifact_audit_2026_12_24_0029",
     "previous_scheduled_run_id": 51414808301,
     "previous_scheduled_run_created_at_utc": null,
-    "latest_scheduled_run_id": 51473432532,
+    "latest_scheduled_run_id": 51550673797,
     "resource_records": 170,
     "checked_date_utc": "2026-12-24",
     "main_at_check": "2b200d4bd62af5bec5912e402bfdf047c735ac93",
     "scope": "All ten ZIP sizes, SHA-256, CRC and JSON verified; 27 software tests; 140/170 resources reachable or metadata-accessible; 64/64 queries, 1086 unique DOIs. No independent scientific validation.",
-    "regression_log_utc": "2026-12-24T00:29:44.0784370Z"
+    "regression_log_utc": "2026-12-24T00:29:44.0784370Z",
+    "latest_scheduled_run_metadata_audit_field": "latest_ci_schedule_metadata_audit_2026_12_24_0859",
+    "latest_scheduled_run_metadata_url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51550673797",
+    "latest_scheduled_run_metadata_regression_tests": 27
   },
   "latest_ci_artifact_audit_2026_12_10": {
     "date_utc": "2026-12-10",
@@ -8322,8 +8325,7 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine CI evidence refresh only. No substantive scientific advance; no alert, no permissions or workflow changes."
-  }
-,
+  },
   "latest_registry_file_recovery_2026_12_24": {
     "date_utc": "2026-12-24",
     "scope": "Public civilian resource audit only; no new sample acquisition or scientific scoring",
@@ -8416,8 +8418,7 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine exclusion provenance only; no substantive scientific advance or user alert; no code, registry, workflow or permission changes."
-  }
-,
+  },
   "latest_public_plant_spectral_boundary_audit_2026_12_24": {
     "date_utc": "2026-12-24",
     "scope": "Public civilian analytical data provenance and routine CI audit; metadata only",
@@ -8468,5 +8469,128 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine exclusions only; unchanged CI and scientific readiness. No alert, no new code, workflow or permission changes."
+  },
+  "latest_ci_schedule_metadata_audit_2026_12_24_0859": {
+    "date_utc": "2026-12-24",
+    "scope": "Public civilian routine CI and source provenance audit",
+    "run_id": 51550673797,
+    "head_sha": "62fce52f8912bcdae229710f533bf0400b6a7011",
+    "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51550673797",
+    "jobs_successful": 10,
+    "regression_job_id": 159321728112,
+    "regression_tests_passed": 27,
+    "regression_log_utc": "2026-12-24T08:59:17.9725641Z",
+    "regression_log_read": true,
+    "checkout_persist_credentials_false": true,
+    "artifact_metadata": [
+      {
+        "name": "literature-discovery-2",
+        "id": 17754232007,
+        "digest": "sha256:e1a619ed4eab41cf229d47db69b8d18e5805e5c6a89050ec3bc323b6386fc720",
+        "size_in_bytes": 19133,
+        "expired": false
+      },
+      {
+        "name": "resource-audit-3",
+        "id": 17753865729,
+        "digest": "sha256:b9f751eb8195c5ad78af5531c8fcde0afbdeeb6e5235f132a32480307939c82d",
+        "size_in_bytes": 2272,
+        "expired": false
+      },
+      {
+        "name": "literature-discovery-3",
+        "id": 17753832024,
+        "digest": "sha256:e63e931825ec5eae171e3862a524b6eceb8f11cb3848556ddcbd65eef7922567",
+        "size_in_bytes": 15972,
+        "expired": false
+      },
+      {
+        "name": "literature-discovery-1",
+        "id": 17753776368,
+        "digest": "sha256:34f5874f4e4e2eab074dc37526bd88e9c65d958d8064bf76cf532be5ab858f3d",
+        "size_in_bytes": 13547,
+        "expired": false
+      },
+      {
+        "name": "literature-discovery-0",
+        "id": 17753638130,
+        "digest": "sha256:efff6372024e9a5dd9ffa6026760b9d4aa1a95b45401d9fa7caa17b7446ff25d",
+        "size_in_bytes": 15823,
+        "expired": false
+      },
+      {
+        "name": "baseline-regression",
+        "id": 17753481582,
+        "digest": "sha256:b965c2d91224d068ee2478232e704bce33cb46f09db570b95aeac0c09769f496",
+        "size_in_bytes": 407,
+        "expired": false
+      },
+      {
+        "name": "resource-audit-1",
+        "id": 17752952181,
+        "digest": "sha256:e7758db1bea8e576a1a6bbd97a5bacdf76202920730d6bab4a56c891a1951500",
+        "size_in_bytes": 2292,
+        "expired": false
+      },
+      {
+        "name": "endpoint-probes",
+        "id": 17752582951,
+        "digest": "sha256:327fd323069f31b5639194638bbdd30ae15506470030c71cae39040d468157ac",
+        "size_in_bytes": 616,
+        "expired": false
+      },
+      {
+        "name": "resource-audit-2",
+        "id": 17752568471,
+        "digest": "sha256:f3e2574341a6825d4ffcadb9500e53136dcc297fc123955a0236996cc2b13965",
+        "size_in_bytes": 2132,
+        "expired": false
+      },
+      {
+        "name": "resource-audit-0",
+        "id": 17752309688,
+        "digest": "sha256:e21ed13196b774167183e414e3c9aa62a01bb7810030df15c412e9f88c374dab",
+        "size_in_bytes": 2358,
+        "expired": false
+      }
+    ],
+    "artifact_bytes_redownloaded": false,
+    "registry_counts": {
+      "agents": 3,
+      "chemical_space": 26,
+      "databases": 20,
+      "interface_extensions": 10,
+      "models": 13,
+      "open_ecosystem": 70,
+      "software": 28
+    },
+    "registry_files_parsed": 7,
+    "resource_records": 170,
+    "source_review": {
+      "massbank": {
+        "source": "https://github.com/MassBank/MassBank-data/releases/latest",
+        "release": "2026.11",
+        "finding": "Latest release URL redirects to 2026.11, dated Nov 9."
+      },
+      "nrc": {
+        "source": "https://doi.org/10.4224/40003458",
+        "finding": "Direct web retrieval unavailable again; primary article indexed; no unique member mapping."
+      },
+      "fame": {
+        "source": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Direct web retrieval unavailable."
+      },
+      "closed_path": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Direct web retrieval unavailable."
+      },
+      "deduplication": "HREI-MSDB 29713460, Galaxy metaMS 16538501, Open MS 21257250, NIST QC 22044257, NIST WebBook compilation 12786324, purified LC standards 15839137 and EPA mirror already reviewed; no repeat admission or scoring."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine successful run; metadata only for new artifacts. Prior byte-level verified pointer retained as historical evidence, not attributed to new run. No scientific advance or user alert. No source code, permissions or workflow changes."
   }
 }
