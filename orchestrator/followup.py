@@ -1,4 +1,4 @@
-"""One optional follow-up. The model sees counts only and cannot submit IDs, files or code."""
+"""Bounded follow-up with a deterministic default and optional local model decision."""
 import argparse
 import json
 from pathlib import Path
@@ -31,7 +31,16 @@ def qwen(model):
     return choose
 
 
-def followup(case, catalog, expanded, choose):
+def baseline_choice(facts):
+    """Deterministic comparator; no model, network, or candidate identities."""
+    if facts['unmatched_peaks'] > 0 and facts['new_compatible_references'] > 0:
+        return 'A'
+    if facts['possible_gc_coelution'] > 0:
+        return 'B'
+    return 'C'
+
+
+def followup(case, catalog, expanded=None, choose=None):
     first = analyze(case, catalog)
     cfg, paths, rows, artifacts = read_case(case, catalog)
     if artifacts != first['artifacts']:
@@ -69,9 +78,11 @@ def followup(case, catalog, expanded, choose):
     if review_ids:
         allowed.append('B')
     trace = dict(before=first['snapshot'], facts=facts, permitted=[ACTIONS[c] for c in allowed],
-                 action=ACTIONS['C'], invoked=len(allowed)>1, budget=1)
+                 action=ACTIONS['C'], invoked=len(allowed)>1, budget=1,
+                 decision_policy='deterministic' if choose is None else 'injected',
+                 tool_calls=0)
     if trace['invoked']:
-        answer = choose(facts.copy())
+        answer = (baseline_choice if choose is None else choose)(facts.copy())
         trace['proposal'] = ACTIONS.get(answer, 'invalid') if isinstance(answer,str) else 'invalid'
         if answer in allowed:
             trace['action'] = ACTIONS[answer]
@@ -92,6 +103,7 @@ def followup(case, catalog, expanded, choose):
                                               rows,origin,first['elements']) for rid in review_ids}
         if read_case(case,catalog)[3] != artifacts:
             raise ValueError('inputs changed during review')
+    trace['tool_calls'] = int(trace['action'] != ACTIONS['C'])
     trace['after'] = final['snapshot']
     return first, final, trace
 
@@ -103,7 +115,7 @@ def main():
     src.add_argument('--case',type=Path)
     parser.add_argument('--catalog',type=Path)
     parser.add_argument('--expanded',type=Path)
-    parser.add_argument('--model',type=Path,required=True)
+    parser.add_argument('--model',type=Path,help='optional verified Qwen weights; default is deterministic')
     parser.add_argument('--out',type=Path,required=True)
     args = parser.parse_args()
     if (args.demo and (args.catalog or args.expanded)) or (args.case and not args.catalog):
@@ -117,9 +129,11 @@ def main():
             args.catalog = Path(tmp)/'short.json'
             args.catalog.write_text(json.dumps(data))
         first, final, trace = followup(args.case,args.catalog,args.expanded,
-                                       lambda facts:qwen(args.model)(facts))
-        if trace['invoked']:
-            trace.update(model='Qwen2.5-0.5B-Instruct-Q4_K_M',sha256=WEIGHT_SHA256)
+                                       (lambda facts:qwen(args.model)(facts)) if args.model else None)
+        if args.model:
+            trace['decision_policy'] = 'qwen'
+            if trace['invoked']:
+                trace.update(model='Qwen2.5-0.5B-Instruct-Q4_K_M',sha256=WEIGHT_SHA256)
         args.out.mkdir(parents=True, exist_ok=False)
         write_report(first,args.out/'initial')
         write_report(final,args.out/'final')
