@@ -8652,5 +8652,63 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "New relevant publication and pinned software provenance recorded for method comparison. Not a validated PPCA tool or admitted benchmark. Retain current independent real-sample validation queue; no permissions, workflow or source-code changes."
+  },
+  "latest_runtime_integration_pr_2026_12_24": {
+    "date_utc": "2026-12-24",
+    "phase": "actual_agent_development",
+    "scope": "Civilian public/synthetic software integration only; no new scientific benchmark, no private sample access.",
+    "feature_head": "673178238969c0db4b01533f20e0acc0d6fbfd6a",
+    "feature_ci": {
+      "run_id": 51600174604,
+      "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51600174604",
+      "jobs_successful": 2,
+      "regression_job": 159486696387,
+      "regression_tests_passed": 63,
+      "skipped": 0,
+      "regression_log_read": true,
+      "new_tests": [
+        "test_deterministic_default",
+        "test_policy_priority_and_stop"
+      ],
+      "model_job": 159486696781,
+      "model_log_read": true,
+      "model_action": "expand_catalog on synthetic fixture",
+      "artifacts_listed": 0,
+      "scientific_accuracy": null
+    },
+    "main_ci": {
+      "last_known_scheduled_run": 51550673797,
+      "jobs_successful": 10,
+      "artifacts_listed": 10,
+      "artifact_bytes_redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170
+    },
+    "integration": {
+      "pr": 1,
+      "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/pull/1",
+      "draft": true,
+      "merged": false,
+      "base_at_comparison": "102b2f51ce7f975d6caacee7cb868a02ce6f2588",
+      "feature_ahead": 16,
+      "feature_behind": 85,
+      "changed_files": 22,
+      "mergeable_at_check": true,
+      "test_merge_sha": "ca5e5495006c647dac50bb01b7c360600cdfafaa",
+      "matching_blobs_at_test_merge": [
+        "operations/STATE.json",
+        "operations/LOCAL-INTEGRATION.md",
+        "orchestrator/followup.py",
+        "tests/test_followup.py",
+        ".github/workflows/qualitative.yml",
+        "orchestrator/analyze.py"
+      ],
+      "combined_regression": "not_run; no PR-triggered run found; local GitHub clone failed DNS resolution. Blob checks are not combined execution. Recheck merge ref after any main change."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "decision": "Keep PR draft, preserve main audit history, verify actual combined regression before any merge. No new concepts, external tool additions or independent scientific claims."
   }
 }
