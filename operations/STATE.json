@@ -8843,5 +8843,34 @@
     "scientific_metrics": null,
     "private_data_accessed": false,
     "permissions_changed": false
+  },
+  "development_integration_2026_12_24_legacy_ci_repair_merged": {
+    "date": "2026-12-24",
+    "scope": "Civilian software CI dependency-order repair; no scientific performance metrics",
+    "pr": 2,
+    "validated_head": "0c2e9d9c167dbd9c25a28ce0733720abfc409a3e",
+    "acceptance": {
+      "run_id": 51671094536,
+      "job_id": 159723380517,
+      "regressions_passed": 65,
+      "tests_skipped": 0,
+      "log_read": true,
+      "resource_jobs_skipped_by_design": true,
+      "artifact_id": 17802484602,
+      "artifact_digest": "sha256:92598e21e747580f05c6d8ddb348e40d6a91606b9010faa394bde5146e8d79f7",
+      "artifact_content_rechecked": false
+    },
+    "merge": {
+      "commit": "1fac4b800dfcd86f6aac5aab3f516d6bb4ebe924",
+      "merged": true,
+      "prior_main": "805dba134d35cf96182d625e546590ad97f14ff8",
+      "comparison": "Prior main added only STATE receipt since tested base; merge changes only open-integration.yml.",
+      "main_push_run": 51687161597,
+      "status_at_check": "queued"
+    },
+    "next": "Verify merged workflow regression logs; then continue runtime development on current main.",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
   }
 }
