@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from cases.synthetic import catalog_demo
-from orchestrator.followup import followup, qwen
+from orchestrator.followup import baseline_choice, followup, qwen
 
 
 class Followup(unittest.TestCase):
@@ -32,6 +32,35 @@ class Followup(unittest.TestCase):
         for run in final['runs'].values():
             self.assertEqual(run['events'][-1]['status'],'unresolved')
         self.assertIsNone(final['accuracy'])
+
+    def test_deterministic_default(self):
+        first, final, trace = followup(self.case, self.small, self.full)
+        self.assertEqual(trace['decision_policy'], 'deterministic')
+        self.assertEqual(trace['action'], 'expand_catalog')
+        self.assertEqual(trace['tool_calls'], 1)
+        self.assertEqual(trace['added_candidates'], ['A'])
+        self.assertNotEqual(first['snapshot'], final['snapshot'])
+        self.assertIsNone(final['accuracy'])
+        self.assertTrue(all(run['events'][-1]['status'] == 'unresolved'
+                            for run in final['runs'].values()))
+        _, replay, repeated = followup(self.case, self.small, self.full)
+        self.assertEqual(trace, repeated)
+        self.assertEqual(final, replay)
+
+    def test_policy_priority_and_stop(self):
+        for unmatched, extra, coelution, expected in [
+            (1, 1, 1, 'A'), (0, 1, 1, 'B'), (1, 0, 1, 'B'),
+            (1, 0, 0, 'C'), (0, 0, 0, 'C')
+        ]:
+            self.assertEqual(baseline_choice(dict(
+                unmatched_peaks=unmatched,
+                new_compatible_references=extra,
+                possible_gc_coelution=coelution)), expected)
+        first, final, trace = followup(self.case, self.full)
+        self.assertIs(first, final)
+        self.assertEqual(trace['tool_calls'], 0)
+        self.assertFalse(trace['invoked'])
+        self.assertEqual(trace['action'], 'stop_unknown')
 
     def test_no_extra_tool(self):
         _,_,trace = followup(self.case,self.full,None,lambda _: self.fail('no model needed'))
