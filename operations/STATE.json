@@ -8417,4 +8417,56 @@
     "third_party_code_executed": false,
     "decision": "Routine exclusion provenance only; no substantive scientific advance or user alert; no code, registry, workflow or permission changes."
   }
+,
+  "latest_public_plant_spectral_boundary_audit_2026_12_24": {
+    "date_utc": "2026-12-24",
+    "scope": "Public civilian analytical data provenance and routine CI audit; metadata only",
+    "main_observed": "cb2608dc88d25a43504165fd72f725991d74b62f",
+    "ci": {
+      "run_id": 51473432532,
+      "head_sha": "2b200d4bd62af5bec5912e402bfdf047c735ac93",
+      "jobs_successful": 10,
+      "artifacts_unexpired": 10,
+      "artifact_digest_metadata_matches_previous_audit": 10,
+      "artifact_bytes_redownloaded": false,
+      "current_main_schedule_runs": 0,
+      "current_main_push_runs": 0,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "regression_tests_previously_verified": 27
+    },
+    "source_review": {
+      "plant_metabolomics": {
+        "source": "https://plantmetabolomics.cfans.umn.edu/resources/datasets",
+        "finding": "University index lists two GC-MS datasets (isotope-labelled amino acids and methylation of short aliphatic carboxylic acids), both described as manuscripts in preparation; .MS and .INI vendor format described. No file-level truth, independent standard acquisition, EI energy or data licence established from index. No bytes downloaded; do not admit or score."
+      },
+      "endogenous_metabolite_library": {
+        "source": "https://zenodo.org/records/21394919",
+        "finding": "Indexed dataset metadata identifies 101 reference compounds and 2324 ESI HCD LC-MS/MS spectra, not EI-MS1; direct record retrieval failed. Exclude from EI benchmark; no acquisition."
+      },
+      "massbank": {
+        "source": "https://github.com/MassBank/MassBank-data/releases/latest",
+        "release": "2026.11",
+        "finding": "Latest release page resolves to 2026.11, published Nov 9."
+      },
+      "nrc": {
+        "source": "https://doi.org/10.4224/40003458",
+        "finding": "Primary paper indexed, DOI direct retrieval failed, no unique member-to-feed mapping."
+      },
+      "fame": {
+        "source": "https://doi.org/10.25345/C5D795Q8D",
+        "finding": "Paper indexed; direct data DOI retrieval failed."
+      },
+      "closed_path": {
+        "source": "https://zenodo.org/records/21811447",
+        "finding": "Direct record retrieval failed."
+      }
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine exclusions only; unchanged CI and scientific readiness. No alert, no new code, workflow or permission changes."
+  }
 }
