@@ -1,5 +1,7 @@
 """Control tests use injected choices. Real model execution has a separate Actions job."""
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -82,6 +84,26 @@ class Followup(unittest.TestCase):
     def test_not_superset(self):
         with self.assertRaises(ValueError):
             followup(self.case,self.full,self.small,lambda _:self.fail('unsafe catalog'))
+
+    def test_demo_cli_exports_replayable_inputs(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            demo, replay = root/'demo', root/'replay'
+            command = [sys.executable, '-m', 'orchestrator.followup']
+            subprocess.run(command + ['--demo', '--out', str(demo)],
+                           check=True, capture_output=True, text=True)
+            inputs = demo/'inputs'
+            subprocess.run(command + ['--case', str(inputs/'case.json'),
+                           '--catalog', str(inputs/'short.json'),
+                           '--expanded', str(inputs/'catalog.json'),
+                           '--out', str(replay)],
+                           check=True, capture_output=True, text=True)
+            for name in ('decision.json', 'initial/report.json', 'final/report.json',
+                         'initial/report.md', 'final/report.md',
+                         'initial/profiles.csv', 'final/profiles.csv'):
+                self.assertEqual((demo/name).read_bytes(), (replay/name).read_bytes(), name)
+            self.assertFalse((replay/'inputs').exists())
+            self.assertIsNone(json.loads((replay/'final/report.json').read_text())['accuracy'])
 
     def test_unverified_model(self):
         with self.assertRaises(ValueError):

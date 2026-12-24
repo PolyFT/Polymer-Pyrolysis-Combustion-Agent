@@ -1,6 +1,7 @@
 """Bounded follow-up with a deterministic default and optional local model decision."""
 import argparse
 import json
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -138,6 +139,9 @@ def main():
         write_report(first,args.out/'initial')
         write_report(final,args.out/'final')
         (args.out/'decision.json').write_text(json.dumps(trace,indent=2,allow_nan=False))
+        if args.demo:
+            # Preserve only generated fixture inputs for byte-for-byte replay.
+            shutil.copytree(tmp, args.out/'inputs')
         print(json.dumps({k:v for k,v in trace.items() if k!='diagnostics'}))
         if args.demo:
             assert trace['action']=='expand_catalog' and trace['added_candidates']==['A']

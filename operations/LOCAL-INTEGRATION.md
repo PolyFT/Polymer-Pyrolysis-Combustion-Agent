@@ -97,3 +97,14 @@ See [the pinned intake receipt in STATE.json](STATE.json) under `latest_public_g
 [Vottero 等公开数据](https://doi.org/10.5281/zenodo.20812847)（2026-06-23，CC BY 4.0）列有 33.9 MB 原位红外归档，发布方 MD5 为 `4a1a7305cd24b7252bad71af8376b47b`，对应[论文](https://doi.org/10.1016/j.jcat.2026.117024)及[预印本](https://doi.org/10.26434/chemrxiv.15005433/v1)。该研究同时测量气相与催化剂表面物种，归档包括实测参考谱和 MCR-ALS 分析文件。下一步仅审查气相参考谱的数据结构、条件、原始采集标识及标签来源；表面吸附谱另列，作者同谱拟合的浓度曲线不能自动作为独立真值。未取得归档字节，未验证公布 MD5 或实际文件成员。
 
 [GC-MS Screening Data](https://doi.org/10.6084/m9.figshare.28635920)（2025-04-21）虽明确 70 eV 全扫描采集，公开说明只列总离子流、保留时间与实验设计 CSV，未列逐 m/z 质谱矩阵。排除出结构鉴定评分队列，不开展仪器优化。既有 [Flow Matching IR 数据](https://doi.org/10.17632/m7d9bmgjbj.1)仍只作模拟/合成参考，重复发现不计新增。Dryad 标准混合物的原始文件仍待取得。此次未新增实测谱或科学测试；主分支最近运行仍为 [49768635364](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49768635364)，10 项作业成功，10 个产物未过期，原件核验沿用上一轮记录。详见 STATE.json 的 `latest_operando_ir_and_tic_admission_review_2026_12_16`。
+
+### 2026-12-16 · 定性解析开发分支的独立日志回读
+
+[DLR 水蒸气正样本 QC](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/49830213953) 已在开发分支实际运行，两个独立采集编号但同一公开来源；回读日志确认 479,085/584,090 个窗口波数点满足筛选条件，相关系数 0.99656。仅一个正参考和一个正查询，不能估计物质鉴定准确率、阴性误报或混合气识别能力。两个谱及对应元数据的固定成员 SHA-256 由运行代码检查；未见整档校验输出，不作整档核验声明。主分支尚未合并该开发代码。本轮只回读既有运行，不重复执行；[STATE.json](STATE.json) 中 `latest_qualitative_branch_evidence_audit_2026_12_16` 记录此结果及 61 项软件测试、库内回查和 Qwen 模拟补充分析的边界。Q2 后续优先独立阴性及有独立真值的气相混合样本；不以此水蒸气正例替代气相组分验证。NRC、Dryad 真实文件及 KCL 校准样品标签仍待核验。
+
+### 公开气相谱来源核验（2026-12-18 UTC）
+
+- **Purdue：有独立浓度读数，没有归档原始谱。** [数据档](https://doi.org/10.4231/06W5-J904)的四张工作表为浓度、方法偏差与气象等结果。图 7 工作簿重算得到 N₂O 363 对、CO₂ 326 对，相对偏差均值分别为 +1.336% 和 −0.870%；[论文](https://amt.copernicus.org/articles/12/3403/2019/)报告未过滤的 CO₂ 为 327 对，两种口径分别保留。补件所述 60 条实验室谱未在该档案找到；不得把浓度序列当作波数谱，也不把重算结果当作 PPCA 表现。
+- **PNNL SpecQuant：可作模拟数值对照，不可作实测验证。** [固定发布包](https://github.com/pnnl/SpecQuant/blob/2e9cfd64fc630bf7ddd1d9f71dec651155e8345d/SpecQuant_V00075.zip)的五个数值成员均属说明书标注的模拟输入，不能替代[论文](https://doi.org/10.1177/00037028231169304)中的 14 条实测谱。对模拟文件的普通最小二乘对照只检查读入、对齐与数值恢复。
+
+两项均未增加合格实测混合样；KCL 仍须取得原始采集记录，把具体气瓶与帧绑定，并核到独立空白。固定资产校验值见 [STATE.json](STATE.json)。
