@@ -1,0 +1,25 @@
+name: DLR gas IR source check
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/qualitative-screening]
+    paths: ['cases/dlr_water.py', '.github/workflows/dlr-water.yml']
+permissions:
+  contents: read
+jobs:
+  public-water:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check paired public water spectra and run the FTIR correlation method
+        run: |
+          python3 -m pip install --no-cache-dir numpy==2.3.5 scipy==1.17.0
+          archive="$RUNNER_TEMP/dlr-water.zip"
+          trap 'rm -f "$archive"' EXIT
+          python3 -m cases.dlr_water "$archive" "$RUNNER_TEMP/water.npz" | tee -a "$GITHUB_STEP_SUMMARY"

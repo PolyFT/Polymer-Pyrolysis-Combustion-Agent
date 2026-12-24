@@ -8756,5 +8756,23 @@
     "new_scientific_metrics": null,
     "private_data_accessed": false,
     "permissions_changed": false
+  },
+  "development_integration_2026_12_24_input_integrity": {
+    "date": "2026-12-24",
+    "scope": "Civilian synthetic software integrity only",
+    "base_main": "5b81ada528eacf63a47a63cbb861aa84cbeb7899",
+    "previous_feature": "055e9a6aa4e78f10edba3cc6e2550cae3e289570",
+    "prior_ci": {
+      "run_id": 51635738161,
+      "regression_tests": 64,
+      "skipped": 0,
+      "jobs_successful": 2,
+      "logs_read": true
+    },
+    "implementation": "Re-read bound input fingerprints before emitting a report. Add a synthetic regression that alters the manifest, reference catalog or acquisition file after numerical processing; reject stale provenance.",
+    "validation": "New test not yet executed at commit creation. Existing CI evidence belongs to prior feature head.",
+    "scientific_metrics": null,
+    "private_data_accessed": false,
+    "permissions_changed": false
   }
 }
