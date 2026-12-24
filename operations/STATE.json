@@ -8710,5 +8710,41 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "decision": "Keep PR draft, preserve main audit history, verify actual combined regression before any merge. No new concepts, external tool additions or independent scientific claims."
+  },
+  "development_integration_2026_12_24_replay": {
+    "date": "2026-12-24",
+    "development_commit": "055e9a6aa4e78f10edba3cc6e2550cae3e289570",
+    "parents": [
+      "673178238969c0db4b01533f20e0acc0d6fbfd6a",
+      "a7d03483405e3cb2ccdf36ce665acf98abd6d848"
+    ],
+    "pr": 1,
+    "pr_draft": true,
+    "merged": false,
+    "tree_verification": {
+      "previous_merge_tree": "8597a24dfffc9272b58d9010e2a344477c738315",
+      "new_tree": "979d886c02175d57b7e4f1368d6a46b1fa476229",
+      "main_state_and_local_integration_preserved": true,
+      "ahead_at_check": 17,
+      "behind_at_check": 0
+    },
+    "implementation": "Synthetic follow-up CLI archives generated inputs only; regression replays the case and compares seven outputs byte-for-byte. Authorized-public inputs are not copied.",
+    "ci": {
+      "run_id": 51635738161,
+      "status": "in_progress_at_check",
+      "new_test_result": null,
+      "prior_branch_run": 51600174604,
+      "prior_branch_jobs_passed": 2
+    },
+    "main_ci": {
+      "run_id": 51633265001,
+      "jobs_passed": 10,
+      "artifacts_listed": 10,
+      "artifact_content_rechecked": false
+    },
+    "blocker": "Direct git clone still fails DNS. Do not merge until actual combined CI passes; recheck base changes.",
+    "new_scientific_metrics": null,
+    "private_data_accessed": false,
+    "permissions_changed": false
   }
 }
