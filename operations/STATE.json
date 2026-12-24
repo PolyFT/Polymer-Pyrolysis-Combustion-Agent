@@ -8774,5 +8774,38 @@
     "scientific_metrics": null,
     "private_data_accessed": false,
     "permissions_changed": false
+  },
+  "development_integration_2026_12_24_main_merged": {
+    "date": "2026-12-24",
+    "phase": "actual_agent_development",
+    "scope": "Civilian synthetic software provenance and branch integration; no new independent sample validation",
+    "base_main": "5b81ada528eacf63a47a63cbb861aa84cbeb7899",
+    "feature_head": "735d8f83d851f46657e833bd80250b69286c93b5",
+    "pr": 1,
+    "merged": true,
+    "merge_commit": "d4271bebab6a06db89977d6c4364daf738028bd3",
+    "merge_tree_comparison": "Zero file differences versus tested head; previous main is ancestor; prior STATE entries preserved.",
+    "implementation": "Reject report if bound input hash changes during analysis; new regression mutates manifest, catalog and scan separately.",
+    "failure_and_repair": {
+      "initial_commit": "9db220d71886a572620c7e44b8783f31512db2c6",
+      "run_id": 51654002971,
+      "failure": "Synthetic mutation fixture appended literal backslash-n; JSONDecodeError instead of intended rejection.",
+      "repair": "Append actual newline byte; corrected test passed."
+    },
+    "acceptance": {
+      "run_id": 51654061839,
+      "head": "735d8f83d851f46657e833bd80250b69286c93b5",
+      "jobs_passed": 2,
+      "regressions_passed": 65,
+      "skipped": 0,
+      "regression_log_read": true,
+      "integrity_test_passed": true,
+      "local_mock_control_tests": 5,
+      "local_mock_only": true
+    },
+    "scientific_metrics": null,
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "limitations": "Hash comparison detects persistent changes at final read, not transient mutations reverted before final check. Direct local Git clone DNS unavailable. No independent measured identification accuracy."
   }
 }
