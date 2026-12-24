@@ -8378,5 +8378,43 @@
     "private_data_accessed": false,
     "third_party_code_executed": false,
     "decision": "Routine direct registry access recovery, unchanged CI and scientific admission status. No user alert. No source code, registry, permissions or workflow modifications."
+  },
+  "latest_bath_membrane_ftir_boundary_review_2026_12_24": {
+    "date_utc": "2026-12-24",
+    "scope": "Civilian public-source metadata admission audit only",
+    "main_observed": "5b62d7ec19ac5cb1acff92db6b4e56b687646a1f",
+    "ci": {
+      "run_id": 51473432532,
+      "jobs_successful": 10,
+      "artifact_digest_metadata_matches": 10,
+      "artifact_bytes_redownloaded": false,
+      "registry_files_parsed": 7,
+      "resource_records": 170,
+      "regression_tests_previously_verified": 27
+    },
+    "source_review": {
+      "bath_membrane": {
+        "data": "https://doi.org/10.15125/BATH-01709",
+        "paper": "https://doi.org/10.1016/j.memsci.2026.126184",
+        "finding": "University repository describes 860 solid ATR-FTIR spectra of 204 pure homopolymers and literature gas permeability properties. Visible CC BY 4.0 entries are Dataset.csv, graphs.csv, notebook and documentation. No individual spectral files visibly listed in rendered manifest; no bytes acquired and no inference of complete raw data rights. Exclude from independent gas-phase identification benchmark; not a gas mixture acquisition."
+      },
+      "srd35": {
+        "source": "https://www.nist.gov/srd/nist-standard-reference-database-35",
+        "finding": "Already tracked; primary catalog explicitly lists USD 150 and relative GC/IR absorbance without known concentration. Public catalog metadata does not establish free full-library access. No acquisition."
+      },
+      "massbank": {
+        "source": "https://zenodo.org/records/24082491",
+        "finding": "2026.11 release confirmed from dated repository; no newly verified later release."
+      },
+      "nrc": "Direct DOI access failed; no unique member mapping.",
+      "fame": "Direct DOI access failed.",
+      "closed_path": "Direct record access failed."
+    },
+    "new_spectra": 0,
+    "new_scientific_tests": 0,
+    "new_approved_tools": 0,
+    "private_data_accessed": false,
+    "third_party_code_executed": false,
+    "decision": "Routine exclusion provenance only; no substantive scientific advance or user alert; no code, registry, workflow or permission changes."
   }
 }
