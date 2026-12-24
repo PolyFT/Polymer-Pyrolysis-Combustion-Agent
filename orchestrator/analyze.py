@@ -87,6 +87,9 @@ def analyze(case, catalog=None):
                             limitations=['screening_only', *result['flags']],
                             evidence_ids=['scan/'+rid]))
     validate_answer_coverage(list(runs), coverage, {a['artifact_id'] for a in artifacts})
+    # Reject stale provenance if any bound input changed during the run.
+    if read_case(case, catalog)[3] != artifacts:
+        raise ValueError('inputs changed during analysis')
     return dict(scope=scope, request_id=cfg['request_id'], question=cfg['question'],
                 sample=cfg['sample'], elements=cfg.get('elements', []),
                 snapshot=snapshot_id(cfg['request_id'], artifacts), artifacts=artifacts,

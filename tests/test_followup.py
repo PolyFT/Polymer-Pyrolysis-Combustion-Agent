@@ -5,8 +5,10 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from cases.synthetic import catalog_demo
+from orchestrator.analyze import analyze, analyze_run
 from orchestrator.followup import baseline_choice, followup, qwen
 
 
@@ -104,6 +106,25 @@ class Followup(unittest.TestCase):
                 self.assertEqual((demo/name).read_bytes(), (replay/name).read_bytes(), name)
             self.assertFalse((replay/'inputs').exists())
             self.assertIsNone(json.loads((replay/'final/report.json').read_text())['accuracy'])
+
+    def test_analyze_refuses_changed_inputs(self):
+        # Run the real numerical pipeline on generated fixtures, then mutate one
+        # input before publication. A stale hash must never label a report.
+        for target in (self.case, self.full, self.case.parent/'gc.csv'):
+            original = target.read_bytes()
+            def mutate_after_run(*args, **kwargs):
+                result = analyze_run(*args, **kwargs)
+                target.write_bytes(original + b'\\n')
+                return result
+            try:
+                with patch('orchestrator.analyze.analyze_run', side_effect=mutate_after_run):
+                    with self.assertRaisesRegex(ValueError, 'inputs changed during analysis'):
+                        analyze(self.case, self.full)
+            finally:
+                target.write_bytes(original)
+        report = analyze(self.case, self.full)
+        self.assertEqual(report['scope'], 'synthetic')
+        self.assertIsNone(report['accuracy'])
 
     def test_unverified_model(self):
         with self.assertRaises(ValueError):
