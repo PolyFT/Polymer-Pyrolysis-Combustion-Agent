@@ -8807,5 +8807,41 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "limitations": "Hash comparison detects persistent changes at final read, not transient mutations reverted before final check. Direct local Git clone DNS unavailable. No independent measured identification accuracy."
+  },
+  "development_integration_2026_12_24_legacy_ci_repair": {
+    "date": "2026-12-24",
+    "phase": "actual_agent_development",
+    "scope": "Civilian software CI repair only; no new data/model/analysis capability",
+    "main_checked": "9d0302ccd18e67ae77ab416f656574805c1c6736",
+    "feature_checked": "735d8f83d851f46657e833bd80250b69286c93b5",
+    "feature_status": "0 ahead, 3 behind main; previously merged",
+    "merged_runtime_acceptance": {
+      "head": "d4271bebab6a06db89977d6c4364daf738028bd3",
+      "run_id": 51654298922,
+      "regressions_passed": 65,
+      "jobs_passed": 2,
+      "logs_read": true,
+      "artifacts": 0
+    },
+    "failure": {
+      "run_id": 51654298895,
+      "job_id": 159667732444,
+      "tests_run": 32,
+      "errors": 2,
+      "skips": 3,
+      "cause": "Legacy workflow discovered tests before installing numpy; new test_deepcpr and test_followup import failed. Other nine jobs succeeded; nine artifact entries listed, not downloaded."
+    },
+    "repair": {
+      "branch": "fix/main-regression-dependencies",
+      "commit": "0c2e9d9c167dbd9c25a28ce0733720abfc409a3e",
+      "pr": 2,
+      "run_id": 51671094536,
+      "changes": "Install existing pinned dependencies before discovery; require at least 65 tests and no skips; PR only executes regression, not resource jobs.",
+      "status": "PR regression in progress when last checked; not yet merged"
+    },
+    "local_limit": "git ls-remote failed DNS resolution; no local full suite run",
+    "scientific_metrics": null,
+    "private_data_accessed": false,
+    "permissions_changed": false
   }
 }
