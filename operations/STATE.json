@@ -8731,8 +8731,18 @@
     "implementation": "Synthetic follow-up CLI archives generated inputs only; regression replays the case and compares seven outputs byte-for-byte. Authorized-public inputs are not copied.",
     "ci": {
       "run_id": 51635738161,
-      "status": "in_progress_at_check",
-      "new_test_result": null,
+      "status": "success",
+      "new_test_result": {
+        "total": 64,
+        "passed": 64,
+        "skipped": 0,
+        "new_cli_replay": "passed; seven files compared by test",
+        "jobs_passed": 2,
+        "job_ids": [
+          159605845691,
+          159605845230
+        ]
+      },
       "prior_branch_run": 51600174604,
       "prior_branch_jobs_passed": 2
     },
@@ -8742,7 +8752,7 @@
       "artifacts_listed": 10,
       "artifact_content_rechecked": false
     },
-    "blocker": "Direct git clone still fails DNS. Do not merge until actual combined CI passes; recheck base changes.",
+    "blocker": "Direct git clone still fails DNS. Combined branch code passed CI. PR remains draft: PR merge ref base a7d0348 had not yet refreshed to current main bdd54cf at last check; refresh and verify main audit-only delta before merge.",
     "new_scientific_metrics": null,
     "private_data_accessed": false,
     "permissions_changed": false
