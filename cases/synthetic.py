@@ -5,7 +5,7 @@ import json
 import numpy as np
 
 
-def make_demo(directory):
+def make_demo(directory, *, coelution=False):
     inputs = dict(request_id='demo', question='哪些模拟组分得到谱图支持，哪些信号仍无法归属？',
                   scope='synthetic', sample='artificial', runs=[], references=[])
     provenance = dict(source='cases/synthetic.py', license='synthetic fixture')
@@ -33,6 +33,9 @@ def make_demo(directory):
         grid = wave if is_ir else mass
         head = ['rt_min' if gc else 'temp_c'] + [('wn_' if is_ir else 'mz_')+str(v) for v in grid]
         data = np.stack([bell(i,27,5), .85*bell(i,56 if gc else 42,6)], axis=1) @ refs['IR' if is_ir else 'MS']
+        # Deliberately unresolved artificial GC mixture; not a measured spectrum.
+        if gc and coelution:
+            data += .85*np.outer(bell(i,56,6), refs['MS'][0])
         unknown = bell(grid,1340,6) if is_ir else np.array([0,0,0,0,0,1,.5,0])
         data += .65*np.outer(bell(i,81,4), unknown) + .1 + rng.normal(0,.0003,data.shape)
         file = rid+'.csv'
@@ -47,9 +50,9 @@ def make_demo(directory):
     return case
 
 
-def catalog_demo(directory):
+def catalog_demo(directory, *, coelution=False):
     """Keep the query manifest independent of the screened compound list."""
-    case = make_demo(directory)
+    case = make_demo(directory, coelution=coelution)
     cfg = json.loads(case.read_text(encoding='utf8'))
     refs = cfg.pop('references')
     for r in refs:
