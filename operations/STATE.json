@@ -9153,5 +9153,57 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "scientific_metrics": null
+  },
+  "development_policy_comparison_2026_12_25_accepted": {
+    "date": "2026-12-25",
+    "scope": "Civilian synthetic control comparison; no independent chemical accuracy",
+    "pr": 6,
+    "validated_head": "95f2dfae272ecd17e3d9f0ea82765f70373f206b",
+    "validated_merge_tree": "b8d47f893d9055a37aa840f3f705f24c1d49f782",
+    "merge_commit": "fc9eb2189af163862c7f92637c19c05be1f3bac1",
+    "merged_tree_diff_files": 0,
+    "regression": {
+      "run": 51779057605,
+      "job": 160073946707,
+      "tests_passed": 89,
+      "tests_skipped": 0,
+      "log_reviewed": true,
+      "artifact_id": 17846132524,
+      "artifact_digest": "sha256:bb164410b429c616d7baf362a2c6c5588346901267854b5189378e278ffe6a57",
+      "artifact_bytes_verified": false
+    },
+    "model": {
+      "run": 51779057547,
+      "job": 160073946225,
+      "log_reviewed": true,
+      "name": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "budget": 3,
+      "actual_model_decisions": 1,
+      "fixed_decisions": 1,
+      "tool_calls_each": 1,
+      "actions_each": [
+        "expand_catalog",
+        "stop_unknown"
+      ],
+      "stop_reason_each": "no_permitted_followup",
+      "unresolved_events_each": {
+        "gc": 1,
+        "ftir": 1,
+        "tgms": 1
+      },
+      "same_final_snapshot": true,
+      "blocked_proposals_each": 0,
+      "scientific_accuracy": null
+    },
+    "limitations": [
+      "The actual Qwen comparison used one model decision, not multiple; the remaining step was automatic stop.",
+      "No demonstrated advantage over the fixed rule on this fixture.",
+      "Only artifact metadata and log digest reviewed this round; no local numerical or independent scientific validation."
+    ],
+    "feature_status": "0 ahead, 26 behind main before merge",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "next": "Add a synthetic comparison fixture requiring at least two actual policy invocations under the same budget; distinguish automatic stopping from model decisions and check retained unknowns. No assertion of model superiority or scientific accuracy."
   }
 }
