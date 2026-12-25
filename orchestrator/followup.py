@@ -14,6 +14,15 @@ WEIGHT_SHA256 = '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9d
 ACTIONS = {'A':'expand_catalog', 'B':'gc_ion_apices', 'C':'stop_unknown'}
 
 
+def allowed_choices(facts):
+    allowed = ['C']
+    if facts['new_compatible_references'] > 0:
+        allowed.append('A')
+    if facts['possible_gc_coelution'] > 0:
+        allowed.append('B')
+    return allowed
+
+
 def qwen(model):
     if digest(model) != WEIGHT_SHA256:
         raise ValueError('unverified weights')
@@ -21,14 +30,18 @@ def qwen(model):
     llm = Llama(model_path=str(model), n_ctx=1024, n_threads=2, verbose=False)
 
     def choose(facts):
-        prompt = ('<|im_start|>system\nYou select ONE next analysis tool. Reply with one letter only. '
-                  'A: Search a larger compatible library for unmatched peaks. '
-                  'B: Inspect ion apices for suspected GC coelution. '
-                  'C: Stop if evidence is insufficient and neither tool helps.<|im_end|>\n'
+        allowed = allowed_choices(facts)
+        descriptions = {'A': 'Search a larger compatible library for unmatched peaks.',
+                        'B': 'Inspect ion apices for suspected GC coelution.',
+                        'C': 'Stop if evidence is insufficient.'}
+        options = ' '.join(f'{c}: {descriptions[c]}' for c in allowed)
+        prompt = ('<|im_start|>system\nYou select ONE currently available next analysis action. '
+                  'Reply with one letter only. ' + options + '<|im_end|>\n'
                   '<|im_start|>user\n' + json.dumps(facts, sort_keys=True) +
-                  '\nWhich tool addresses this evidence gap?<|im_end|>\n<|im_start|>assistant\n')
+                  '\nWhich action addresses this evidence gap?<|im_end|>\n<|im_start|>assistant\n')
+        grammar = 'root ::= ' + ' | '.join(json.dumps(c) for c in allowed)
         result = llm(prompt, max_tokens=1, temperature=0, repeat_penalty=1,
-                     grammar=LlamaGrammar.from_string('root ::= "A" | "B" | "C"', verbose=False))
+                     grammar=LlamaGrammar.from_string(grammar, verbose=False))
         return result['choices'][0]['text'].strip()
     return choose
 
@@ -82,11 +95,7 @@ def followup(case, catalog, expanded=None, choose=None, *, budget=1):
         if budget > 1:
             facts['remaining_tool_calls'] = budget - calls
             facts['completed_gc_reviews'] = len(reviewed)
-        allowed = ['C']
-        if facts['new_compatible_references']:
-            allowed.append('A')
-        if review_ids:
-            allowed.append('B')
+        allowed = allowed_choices(facts)
         step = dict(before=final['snapshot'], facts=facts, permitted=[ACTIONS[c] for c in allowed],
                     action=ACTIONS['C'], invoked=len(allowed)>1, budget=budget,
                     decision_policy='deterministic' if choose is None else 'injected', tool_calls=0)
