@@ -151,6 +151,38 @@ class Followup(unittest.TestCase):
         self.assertEqual(report['scope'], 'synthetic')
         self.assertIsNone(report['accuracy'])
 
+    def test_failed_demo_is_not_published(self):
+        from orchestrator.followup import main
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            with patch('sys.argv', ['followup', '--demo', '--out', str(out)]), \
+                 patch('orchestrator.followup.followup',
+                       return_value=({}, {}, {'action': 'stop_unknown'})), \
+                 patch('orchestrator.followup.write_report') as writer:
+                with self.assertRaisesRegex(RuntimeError, 'no report published'):
+                    main()
+                writer.assert_not_called()
+            self.assertFalse(out.exists())
+
+    def test_failed_final_report_leaves_no_partial_bundle(self):
+        from orchestrator.followup import main
+        from orchestrator.analyze import write_report
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / 'out'
+            calls = []
+            def fail_second(report, path):
+                calls.append(path)
+                if len(calls) == 2:
+                    raise OSError('injected final report failure')
+                write_report(report, path)
+            with patch('sys.argv', ['followup', '--demo', '--out', str(out)]), \
+                 patch('orchestrator.followup.write_report', side_effect=fail_second):
+                with self.assertRaisesRegex(OSError, 'injected final report failure'):
+                    main()
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(list(root.iterdir()), [])
+
     def test_unverified_model(self):
         with self.assertRaises(ValueError):
             qwen(self.case)
