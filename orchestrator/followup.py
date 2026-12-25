@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from integrations.acquisition import digest
 from integrations.qualitative import prepare, gc_apices
 from orchestrator.analyze import analyze, read_case, write_report
+from orchestrator.report_output import publish_directory
 
 WEIGHT_SHA256 = '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db'
 ACTIONS = {'A':'expand_catalog', 'B':'gc_ion_apices', 'C':'stop_unknown'}
@@ -150,18 +151,21 @@ def main():
             trace['decision_policy'] = 'qwen'
             if trace['invoked']:
                 trace.update(model='Qwen2.5-0.5B-Instruct-Q4_K_M',sha256=WEIGHT_SHA256)
-        args.out.mkdir(parents=True, exist_ok=False)
-        write_report(first,args.out/'initial')
-        write_report(final,args.out/'final')
-        (args.out/'decision.json').write_text(json.dumps(trace,indent=2,allow_nan=False))
         if args.demo:
-            # Preserve only generated fixture inputs for byte-for-byte replay.
-            shutil.copytree(tmp, args.out/'inputs')
+            if (trace['action'] != 'expand_catalog' or trace.get('added_candidates') != ['A']
+                    or any(run['events'][-1]['status'] != 'unresolved' for run in final['runs'].values())):
+                raise RuntimeError('synthetic demo expectations not met; no report published')
+
+        def build(stage):
+            stage.mkdir()
+            write_report(first, stage/'initial')
+            write_report(final, stage/'final')
+            (stage/'decision.json').write_text(json.dumps(trace,indent=2,allow_nan=False))
+            if args.demo:
+                # Preserve only generated fixture inputs for byte-for-byte replay.
+                shutil.copytree(tmp, stage/'inputs')
+        publish_directory(args.out, build)
         print(json.dumps({k:v for k,v in trace.items() if k!='diagnostics'}))
-        if args.demo:
-            assert trace['action']=='expand_catalog' and trace['added_candidates']==['A']
-            for run in final['runs'].values():
-                assert run['events'][-1]['status']=='unresolved'
 
 
 if __name__ == '__main__':
