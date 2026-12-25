@@ -23,7 +23,7 @@
 
 ## 首轮筛查留下未知峰时
 
-[补充分析](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/main/orchestrator/followup.py)最多再执行一步。Qwen 只读取未匹配峰、可能共洗脱峰和可用新增参考谱的数量，在扩库重检、复查 GC 离子峰、停止三项中选择。程序检查工况、输入哈希和工具权限，再执行选择。模拟测试中，首轮小库缺少 A，扩库重检后找回 A，三种仪器均保留了最后一个库外峰。
+[补充分析](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/main/orchestrator/followup.py)默认再执行一步；通过 `--budget 3` 等参数可启用最多 1–8 次补充工具调用，逐轮更新可选动作，禁止重复扩库和重复复查同一 GC 采集，记录每轮依据、调用及停止原因。2026-12-25 [PR #5](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/pull/5) 的 [82 项软件回归](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/actions/runs/51764239560) 全部通过；多轮流程已完成模拟数据及注入策略的软件验证，真实多轮模型决策和独立实测验证尚未完成。Qwen 只读取未匹配峰、可能共洗脱峰和可用新增参考谱的数量，在扩库重检、复查 GC 离子峰、停止三项中选择。程序检查工况、输入哈希和工具权限，再执行选择。模拟测试中，首轮小库缺少 A，扩库重检后找回 A，三种仪器均保留了最后一个库外峰。
 
 GC 复核另有两个入口。PyMassSpec 按离子流的局部极大值查询 EI 谱。指定短色谱片段后，[DeepCPR](https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/blob/main/integrations/deepcpr.py) 可预测色谱轮廓，再由 pyMCR 估算各轮廓对应的 EI 谱并检索。两项结果都保留为同一次采集的补充解释，不能独立确认化合物。
 
