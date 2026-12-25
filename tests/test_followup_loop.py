@@ -105,3 +105,30 @@ class SyntheticIntegration(unittest.TestCase):
             self.assertEqual(report['scope'],'synthetic')
             self.assertIsNone(report['accuracy'])
             self.assertTrue(all(run['events'][-1]['status']=='unresolved' for run in report['runs'].values()))
+
+
+class TestQwenMask(unittest.TestCase):
+    def test_grammar_updates_with_evidence(self):
+        import sys
+        from types import SimpleNamespace
+        from pathlib import Path
+        backend = Mock(side_effect=[{'choices':[{'text':'A'}]}, {'choices':[{'text':'B'}]}, {'choices':[{'text':'C'}]}])
+        grammar = Mock(side_effect=lambda rule, **kw: rule)
+        module = SimpleNamespace(Llama=Mock(return_value=backend), LlamaGrammar=SimpleNamespace(from_string=grammar))
+        with patch.dict(sys.modules, {'llama_cpp':module}), patch.object(loop, 'digest', return_value=loop.WEIGHT_SHA256):
+            choose = loop.qwen(Path('mock.gguf'))
+            for facts, expected in [
+                (dict(unmatched_peaks=7, possible_gc_coelution=2, new_compatible_references=2), 'A'),
+                (dict(unmatched_peaks=0, possible_gc_coelution=1, new_compatible_references=0), 'B'),
+                (dict(unmatched_peaks=0, possible_gc_coelution=1, new_compatible_references=0), 'C')]:
+                self.assertEqual(choose(facts), expected)
+        self.assertEqual([c.args[0] for c in grammar.call_args_list], ['root ::= "C" | "A" | "B"', 'root ::= "C" | "B"', 'root ::= "C" | "B"'])
+        self.assertNotIn('A: Search', backend.call_args_list[1].args[0])
+        self.assertIn('B: Inspect', backend.call_args_list[1].args[0])
+        self.assertIn('C: Stop', backend.call_args_list[1].args[0])
+        self.assertEqual(backend.call_count, 3)
+
+    def test_allowlist_all_combinations(self):
+        for extra, mixed, expected in [(0,0,['C']), (2,0,['C','A']), (0,1,['C','B']), (2,1,['C','A','B'])]:
+            self.assertEqual(loop.allowed_choices(dict(new_compatible_references=extra, possible_gc_coelution=mixed)), expected)
+
