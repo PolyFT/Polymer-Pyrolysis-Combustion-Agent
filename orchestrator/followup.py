@@ -42,7 +42,9 @@ def baseline_choice(facts):
     return 'C'
 
 
-def followup(case, catalog, expanded=None, choose=None):
+def followup(case, catalog, expanded=None, choose=None, *, budget=1):
+    if type(budget) is not int or not 1 <= budget <= 8:
+        raise ValueError('follow-up budget must be an integer from 1 to 8')
     first = analyze(case, catalog)
     cfg, paths, rows, artifacts = read_case(case, catalog)
     if artifacts != first['artifacts']:
@@ -56,72 +58,88 @@ def followup(case, catalog, expanded=None, choose=None):
             raise ValueError('expansion must preserve all original records')
         keys = {(r['kind'],r['id']) for r in rows}
         extra = [r for k,r in index.items() if k not in keys]
-    facts = dict(unmatched_peaks=0, possible_gc_coelution=0, new_compatible_references=0)
-    review_ids = []
-    compatible_ids = set()
-    for rid, run in first['runs'].items():
-        unresolved = [e for e in run['events'] if e['status']=='unresolved']
-        gaps = [e for e in unresolved if len(e['observed']) >= 2 and
-                set(e['flags']).intersection({'no_overlap','no_compatible_reference','large_residual'})]
-        if gaps and extra:
-            compatible = prepare(paths[rid],run['metadata'],extra,origin)[4]
-            if compatible:
-                compatible_ids.update((r['kind'],r['id']) for r in compatible)
-                facts['unmatched_peaks'] += len(gaps)
-        if run['method']=='Py-GC/MS':
-            mixed = [e for e in unresolved if 'low_similarity_or_coelution' in e['flags']]
-            if mixed:
-                facts['possible_gc_coelution'] += len(mixed)
-                review_ids.append(rid)
-    facts['new_compatible_references'] = len(compatible_ids)
-    allowed = ['C']
-    if facts['new_compatible_references']:
-        allowed.append('A')
-    if review_ids:
-        allowed.append('B')
-    trace = dict(before=first['snapshot'], facts=facts, permitted=[ACTIONS[c] for c in allowed],
-                 action=ACTIONS['C'], invoked=len(allowed)>1, budget=1,
-                 decision_policy='deterministic' if choose is None else 'injected',
-                 tool_calls=0)
-    if trace['invoked']:
-        answer = (baseline_choice if choose is None else choose)(facts.copy())
-        trace['proposal'] = ACTIONS.get(answer, 'invalid') if isinstance(answer,str) else 'invalid'
-        if answer in allowed:
-            trace['action'] = ACTIONS[answer]
-        else:
-            trace['blocked'] = True
-    if read_case(case,catalog)[3] != artifacts:
-        raise ValueError('inputs changed during decision')
-    final = first
-    if trace['action']=='expand_catalog':
-        final = analyze(case, expanded)
-        if final['artifacts'] != bound or any(a not in bound for a in artifacts
-                if a['artifact_id'] not in ('references','catalog')):
-            raise ValueError('sample or expansion changed')
-        trace['added_candidates'] = sorted(set(final['candidate_index'])-set(first['candidate_index']))
-        trace['lost_candidates'] = sorted(set(first['candidate_index'])-set(final['candidate_index']))
-    elif trace['action']=='gc_ion_apices':
-        # A decision can target several runs, but the budget is for actual
-        # supplementary invocations, not the number of policy decisions.
-        selected = review_ids[:trace['budget']]
-        trace['deferred_review_ids'] = review_ids[len(selected):]
-        trace['diagnostics'] = {rid:gc_apices(paths[rid],first['runs'][rid]['metadata'],
-                                              rows,origin,first['elements']) for rid in selected}
-        if read_case(case,catalog)[3] != artifacts:
-            raise ValueError('inputs changed during review')
-    if trace['action']=='gc_ion_apices':
-        trace['tool_calls'] = len(trace['diagnostics'])
-    elif trace['action']=='expand_catalog':
-        trace['tool_calls'] = 1
-    if trace['tool_calls'] >= trace['budget']:
-        trace['stop_reason'] = 'budget_exhausted'
-    elif trace.get('blocked'):
-        trace['stop_reason'] = 'invalid_or_disallowed_choice'
-    elif not trace['invoked']:
-        trace['stop_reason'] = 'no_permitted_followup'
-    else:
-        trace['stop_reason'] = 'policy_stop'
-    trace['after'] = final['snapshot']
+    final, active_catalog, active_artifacts = first, catalog, artifacts
+    calls, rounds, diagnostics = 0, [], {}
+    reviewed = set()
+    while calls < budget:
+        facts = dict(unmatched_peaks=0, possible_gc_coelution=0, new_compatible_references=0)
+        review_ids, compatible_ids = [], set()
+        for rid, run in final['runs'].items():
+            unresolved = [e for e in run['events'] if e['status']=='unresolved']
+            gaps = [e for e in unresolved if len(e['observed']) >= 2 and
+                    set(e['flags']).intersection({'no_overlap','no_compatible_reference','large_residual'})]
+            if gaps and extra:
+                compatible = prepare(paths[rid],run['metadata'],extra,origin)[4]
+                if compatible:
+                    compatible_ids.update((r['kind'],r['id']) for r in compatible)
+                    facts['unmatched_peaks'] += len(gaps)
+            if run['method']=='Py-GC/MS' and rid not in reviewed:
+                mixed = [e for e in unresolved if 'low_similarity_or_coelution' in e['flags']]
+                if mixed:
+                    facts['possible_gc_coelution'] += len(mixed)
+                    review_ids.append(rid)
+        facts['new_compatible_references'] = len(compatible_ids)
+        if budget > 1:
+            facts['remaining_tool_calls'] = budget - calls
+            facts['completed_gc_reviews'] = len(reviewed)
+        allowed = ['C']
+        if facts['new_compatible_references']:
+            allowed.append('A')
+        if review_ids:
+            allowed.append('B')
+        step = dict(before=final['snapshot'], facts=facts, permitted=[ACTIONS[c] for c in allowed],
+                    action=ACTIONS['C'], invoked=len(allowed)>1, budget=budget,
+                    decision_policy='deterministic' if choose is None else 'injected', tool_calls=0)
+        if step['invoked']:
+            answer = (baseline_choice if choose is None else choose)(facts.copy())
+            step['proposal'] = ACTIONS.get(answer, 'invalid') if isinstance(answer,str) else 'invalid'
+            if answer in allowed:
+                step['action'] = ACTIONS[answer]
+            else:
+                step['blocked'] = True
+        if read_case(case,active_catalog)[3] != active_artifacts:
+            raise ValueError('inputs changed during decision')
+        if step['action']=='expand_catalog':
+            previous = final
+            final = analyze(case, expanded)
+            if final['artifacts'] != bound or any(a not in bound for a in artifacts
+                    if a['artifact_id'] not in ('references','catalog')):
+                raise ValueError('sample or expansion changed')
+            step['added_candidates'] = sorted(set(final['candidate_index'])-set(previous['candidate_index']))
+            step['lost_candidates'] = sorted(set(previous['candidate_index'])-set(final['candidate_index']))
+            active_catalog, active_artifacts, rows, extra = expanded, bound, larger, []
+            step['tool_calls'] = 1
+        elif step['action']=='gc_ion_apices':
+            rid = review_ids[0]
+            step['deferred_review_ids'] = review_ids[1:]
+            result = gc_apices(paths[rid],final['runs'][rid]['metadata'],rows,origin,final['elements'])
+            if read_case(case,active_catalog)[3] != active_artifacts:
+                raise ValueError('inputs changed during review')
+            reviewed.add(rid)
+            diagnostics[rid] = result
+            step['diagnostics'] = {rid:result}
+            step['tool_calls'] = 1
+        calls += step['tool_calls']
+        if calls >= budget:
+            step['stop_reason'] = 'budget_exhausted'
+        elif step.get('blocked'):
+            step['stop_reason'] = 'invalid_or_disallowed_choice'
+        elif not step['invoked']:
+            step['stop_reason'] = 'no_permitted_followup'
+        elif step['action']=='stop_unknown':
+            step['stop_reason'] = 'policy_stop'
+        step['after'] = final['snapshot']
+        rounds.append(step)
+        if 'stop_reason' in step:
+            break
+    if budget == 1:
+        return first, final, rounds[0]
+    trace = dict(before=first['snapshot'], after=final['snapshot'], budget=budget,
+                 tool_calls=calls, invoked=any(s['invoked'] for s in rounds),
+                 decision_policy=rounds[0]['decision_policy'], action=rounds[-1]['action'],
+                 stop_reason=rounds[-1]['stop_reason'], rounds=rounds,
+                 diagnostics=diagnostics, added_candidates=sorted(set(final['candidate_index'])-set(first['candidate_index'])),
+                 lost_candidates=sorted(set(first['candidate_index'])-set(final['candidate_index'])))
     return first, final, trace
 
 
@@ -133,6 +151,8 @@ def main():
     parser.add_argument('--catalog',type=Path)
     parser.add_argument('--expanded',type=Path)
     parser.add_argument('--model',type=Path,help='optional verified Qwen weights; default is deterministic')
+    parser.add_argument('--budget',type=int,choices=range(1,9),default=1,
+                        help='maximum supplementary tool calls (default: 1)')
     parser.add_argument('--out',type=Path,required=True)
     args = parser.parse_args()
     if (args.demo and (args.catalog or args.expanded)) or (args.case and not args.catalog):
@@ -145,14 +165,20 @@ def main():
             data['records'] = [r for r in data['records'] if r['id']!='A']
             args.catalog = Path(tmp)/'short.json'
             args.catalog.write_text(json.dumps(data))
+        chooser = None
+        def decide(facts):
+            nonlocal chooser
+            if chooser is None:
+                chooser = qwen(args.model)
+            return chooser(facts)
         first, final, trace = followup(args.case,args.catalog,args.expanded,
-                                       (lambda facts:qwen(args.model)(facts)) if args.model else None)
+                                       decide if args.model else None,budget=args.budget)
         if args.model:
             trace['decision_policy'] = 'qwen'
             if trace['invoked']:
                 trace.update(model='Qwen2.5-0.5B-Instruct-Q4_K_M',sha256=WEIGHT_SHA256)
         if args.demo:
-            if (trace['action'] != 'expand_catalog' or trace.get('added_candidates') != ['A']
+            if (trace.get('added_candidates') != ['A']
                     or any(run['events'][-1]['status'] != 'unresolved' for run in final['runs'].values())):
                 raise RuntimeError('synthetic demo expectations not met; no report published')
 
