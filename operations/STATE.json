@@ -8995,5 +8995,56 @@
     "permissions_changed": false,
     "scientific_metrics": null,
     "next": "Read PR #4 full regression log and verify exact tested head/base before merging. Preserve report schema and evidence boundaries."
+  },
+  "development_integration_2026_12_25_report_publication_merged": {
+    "date": "2026-12-25",
+    "scope": "Civilian software publication integrity acceptance; no numerical or chemical-analysis change",
+    "pr": 4,
+    "validated_head": "d657636d42ed9c63b35e3fa62da571fc3a7b27df",
+    "validated_ci_merge": "af68cdc02b45fb70dd5f071ef597b388bb6773f9",
+    "acceptance": {
+      "run_id": 51733186477,
+      "job_id": 159926717720,
+      "regressions_passed": 74,
+      "tests_skipped": 0,
+      "seconds": 7.959,
+      "log_read": true,
+      "resource_jobs_skipped_by_design": true,
+      "artifact_id": 17827133632,
+      "artifact_size_bytes": 407,
+      "artifact_sha256": "0f2b29cfc935a25079499debf0712e795c75701934d0db71b1f325134fa72b3c",
+      "artifact_crc_verified": true,
+      "artifact_digest_matches_api": true,
+      "artifact_scope": "baseline.json synthetic_only=true; not an independent measured sample"
+    },
+    "prior_main_ci": {
+      "run_id": 51739243062,
+      "regressions_passed": 66,
+      "log_read": true,
+      "artifact_entries": 10,
+      "artifact_content_not_rechecked": true
+    },
+    "merge": {
+      "merged": true,
+      "commit": "cb8e92d99619720211dce934d6da3a6bc3224294",
+      "prior_main": "5367675de52f8519c1b90704fe461524eeb27885",
+      "comparison": "Prior main added only STATE history since tested base; all five changed file blob hashes match tested merge; PR closed as merged.",
+      "post_merge_runs": [
+        51748349035,
+        51748348994
+      ],
+      "post_merge_status_at_check": "queued"
+    },
+    "feature_before_merge": {
+      "head": "735d8f83d851f46657e833bd80250b69286c93b5",
+      "ahead": 0,
+      "behind": 14
+    },
+    "registry_files_read": 7,
+    "limits": "Local direct git ls-remote still DNS failure; no local full suite. Ordinary exception rollback, not crash-atomic or recovery. Full multiround autonomy and independent measured validation remain unimplemented.",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null,
+    "next": "Read post-merge CI logs, then implement bounded multi-round decision feedback with duplicate suppression and fixed-policy comparison on existing safe synthetic fixtures."
   }
 }
