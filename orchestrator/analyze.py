@@ -11,6 +11,7 @@ from integrations.qualitative import analyze_run, LIMITS
 from integrations.paper_methods import METHODS
 from integrations.catalog import candidate_evidence, read_catalog
 from orchestrator.control import fingerprint, snapshot_id, validate_answer_coverage
+from orchestrator.report_output import publish_directory
 
 
 def read_case(case, catalog=None):
@@ -197,6 +198,10 @@ def render(report):
 
 
 def write_report(report, out):
+    publish_directory(out, lambda stage: _write_report(report, stage))
+
+
+def _write_report(report, out):
     out.mkdir(parents=True, exist_ok=False)
     (out/'report.json').write_text(json.dumps(report, ensure_ascii=False, allow_nan=False,
                                               indent=2), encoding='utf-8')
@@ -226,8 +231,10 @@ def main():
             with tempfile.TemporaryDirectory() as tmp:
                 case, catalog = catalog_demo(Path(tmp))
                 report = analyze(case, catalog)
-                write_report(report, args.out)
-                shutil.copytree(tmp, args.out/'inputs')
+                def build(stage):
+                    _write_report(report, stage)
+                    shutil.copytree(tmp, stage/'inputs')
+                publish_directory(args.out, build)
         else:
             report = analyze(args.case, args.catalog)
             write_report(report, args.out)
