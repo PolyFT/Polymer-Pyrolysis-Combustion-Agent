@@ -9330,5 +9330,69 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "scientific_metrics": null
+  },
+  "development_multiround_acceptance_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Civilian artificial software control only",
+    "pr": 7,
+    "accepted_head": "7994d8202ca7ecd717324bce07094e3db545fd6c",
+    "tested_base": "f19832839339eecadc873f0d92370774c1b806a8",
+    "tested_merge": "d4b89f7f359aedbdabdde6b26d48ac6b0ff7cd89",
+    "merged": "9bbf8ecc8452e13785426fb87f47d6122aa0c5b7",
+    "merge_compare_files": [],
+    "regression": {
+      "run": 51822917020,
+      "job": 160214095752,
+      "passed": 93,
+      "skipped": 0,
+      "log_read": true,
+      "artifact_id": 17863655179,
+      "artifact_digest": "sha256:fd11d46392c9bf256e1c6c968637ca558ea9a525c25fb722c971de8b40a92dc4",
+      "artifact_metadata_only": true
+    },
+    "model": {
+      "run": 51822917093,
+      "job": 160213795781,
+      "log_read": true,
+      "name": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+      "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "fixture": "coelution",
+      "budget": 3,
+      "fixed_decisions": 2,
+      "model_decisions": 2,
+      "fixed_tool_calls": 2,
+      "model_tool_calls": 2,
+      "blocked_proposals": 0,
+      "actions": [
+        "expand_catalog",
+        "gc_ion_apices",
+        "stop_unknown"
+      ],
+      "stop_reason": "no_permitted_followup",
+      "same_final_snapshot": true,
+      "unknowns_retained": true,
+      "unresolved_events": {
+        "gc": 2,
+        "ftir": 1,
+        "tgms": 1
+      },
+      "diagnostic_scope": "diagnostic_only_same_acquisition",
+      "interpretation": "Dynamic constrained decoding resolved the prior invalid second action in this one fixture; no model advantage shown."
+    },
+    "post_merge_ci": {
+      "run": 51837239627,
+      "status": "queued"
+    },
+    "original_feature_status_before_merge": "0 ahead, 32 behind main",
+    "limitations": [
+      "No new local full regression performed in this run.",
+      "Regression artifact metadata and logged hash inspected, not downloaded bytes.",
+      "Registry directory fetch failed.",
+      "Independent measured scientific performance not established."
+    ],
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null,
+    "next": "Prioritize independently labeled public civilian measurement intake and fail-closed label/condition validation; retain fixed policy as baseline. Do not expand model complexity without evidence."
   }
 }
