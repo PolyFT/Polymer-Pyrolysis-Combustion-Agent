@@ -100,11 +100,26 @@ def followup(case, catalog, expanded=None, choose=None):
         trace['added_candidates'] = sorted(set(final['candidate_index'])-set(first['candidate_index']))
         trace['lost_candidates'] = sorted(set(first['candidate_index'])-set(final['candidate_index']))
     elif trace['action']=='gc_ion_apices':
+        # A decision can target several runs, but the budget is for actual
+        # supplementary invocations, not the number of policy decisions.
+        selected = review_ids[:trace['budget']]
+        trace['deferred_review_ids'] = review_ids[len(selected):]
         trace['diagnostics'] = {rid:gc_apices(paths[rid],first['runs'][rid]['metadata'],
-                                              rows,origin,first['elements']) for rid in review_ids}
+                                              rows,origin,first['elements']) for rid in selected}
         if read_case(case,catalog)[3] != artifacts:
             raise ValueError('inputs changed during review')
-    trace['tool_calls'] = int(trace['action'] != ACTIONS['C'])
+    if trace['action']=='gc_ion_apices':
+        trace['tool_calls'] = len(trace['diagnostics'])
+    elif trace['action']=='expand_catalog':
+        trace['tool_calls'] = 1
+    if trace['tool_calls'] >= trace['budget']:
+        trace['stop_reason'] = 'budget_exhausted'
+    elif trace.get('blocked'):
+        trace['stop_reason'] = 'invalid_or_disallowed_choice'
+    elif not trace['invoked']:
+        trace['stop_reason'] = 'no_permitted_followup'
+    else:
+        trace['stop_reason'] = 'policy_stop'
     trace['after'] = final['snapshot']
     return first, final, trace
 

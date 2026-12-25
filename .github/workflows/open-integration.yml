@@ -4,7 +4,16 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'automation/**'
+      - 'integrations/**'
+      - 'orchestrator/**'
+      - 'agents/**'
+      - 'cases/**'
+      - 'tool_registry/**'
+      - 'tests/**'
+      - 'requirements-baseline.txt'
       - '.github/workflows/open-integration.yml'
+      - '.github/workflows/qualitative.yml'
   push:
     branches: [main]
     paths:
@@ -116,7 +125,7 @@ jobs:
           python - <<'PY'
           import unittest
           result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('tests'))
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 65:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 66:
               raise SystemExit('Incomplete regression suite')
           PY
       - run: |
