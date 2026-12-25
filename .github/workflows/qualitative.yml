@@ -118,5 +118,6 @@ jobs:
           curl -fsSL --max-time 150 --retry 2 --max-filesize 510000000 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$model"
           python -m orchestrator.followup --demo --model "$model" --out local_data/decision
           python -m orchestrator.compare_policies --model "$model" --budget 3
+          python -m orchestrator.compare_policies --model "$model" --budget 3 --coelution
           echo 'Qwen2.5 CPU · synthetic search expansion · unknown peaks retained · bounded policy comparison in job log' >> "$GITHUB_STEP_SUMMARY"
           cat local_data/decision/final/report.md >> "$GITHUB_STEP_SUMMARY"

@@ -9205,5 +9205,130 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "next": "Add a synthetic comparison fixture requiring at least two actual policy invocations under the same budget; distinguish automatic stopping from model decisions and check retained unknowns. No assertion of model superiority or scientific accuracy."
+  },
+  "development_multiround_fixture_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Civilian synthetic software control only; artificial GC signal fixture, no measured samples",
+    "base": "f19832839339eecadc873f0d92370774c1b806a8",
+    "branch": "feature/multiround-policy-fixture-20261225",
+    "previous_feature_status": "0 ahead, 32 behind main",
+    "prior_main_acceptance": {
+      "regression_run": 51793137360,
+      "job": 160118921994,
+      "tests_passed": 89,
+      "log_read": true,
+      "model_run": 51793137358,
+      "model_job": 160118921673,
+      "actual_model_decisions": 1,
+      "artifact_metadata_only": true
+    },
+    "commits": [
+      "ee73f5df978f98416b39ea6f573e0dbdd70329b4",
+      "1275ec833395afd0315529a7243bd7e3db434144",
+      "7a5e03a172077f854189defad8994cc45827a1e6",
+      "b30ab781354c74de9550905610f966758d744343"
+    ],
+    "changes": [
+      "Opt-in artificial overlapping GC signals leave a second evidence gap after catalog expansion; existing default fixture unchanged.",
+      "Two numerical-pipeline integration tests require fixed-policy expansion then GC diagnostic, and distinguish early abstention from multiple actual policy invocations.",
+      "Existing verified CPU Qwen job evaluates both fixtures; no additional service or weights download."
+    ],
+    "local_fixture_check": {
+      "passed": 4,
+      "scope": "Isolated NumPy/SciPy reconstruction of generated GC input and peak/score gates; not execution of full repository",
+      "peak_indices": [
+        27,
+        56,
+        81
+      ],
+      "mixed_max_cosine": 0.81446232,
+      "unknown_max_cosine": 0
+    },
+    "limits": [
+      "Direct Git DNS resolution failed; local PyMassSpec and llama_cpp unavailable. No full local regression or actual new model run.",
+      "Registry directory and README listing unavailable via connector; CI artifacts metadata only."
+    ],
+    "acceptance": "Pending full regression and real CPU model job. Report actual number of model invocations; early abstention is not successful multi-round acceptance. Do not merge before logs and exact head/base checks.",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
+  },
+  "development_model_action_mask_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Civilian generated synthetic controller fixture only; no private data or independent chemical validation",
+    "pr": 7,
+    "previous_head": "944d3750d13aec1de21051d9657d9a3f6df8536c",
+    "previous_tested_merge": "0eaec6749de7ab8195d6eb480505bcc0ed95d575",
+    "previous_regression": {
+      "run": 51808155425,
+      "job": 160166697370,
+      "tests_passed": 91,
+      "log_reviewed": true,
+      "artifact_id": 17857725217,
+      "artifact_sha256": "2fbae05ff36b54879bf91420721b522bbd0e359f503bddbed45d8b5a992e5d53",
+      "artifact_bytes_verified": true,
+      "zip_crc_verified": true
+    },
+    "previous_real_model": {
+      "run": 51808155577,
+      "job": 160166697349,
+      "log_reviewed": true,
+      "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+      "budget": 3,
+      "fixture": "coelution",
+      "fixed": {
+        "decisions": 2,
+        "tool_calls": 2,
+        "actions": [
+          "expand_catalog",
+          "gc_ion_apices",
+          "stop_unknown"
+        ],
+        "blocked": 0
+      },
+      "model_result": {
+        "decisions": 2,
+        "tool_calls": 1,
+        "proposals": [
+          "expand_catalog",
+          "expand_catalog"
+        ],
+        "blocked": 1,
+        "stop_reason": "invalid_or_disallowed_choice"
+      },
+      "same_final_snapshot": true,
+      "unresolved_events_each": {
+        "gc": 2,
+        "ftir": 1,
+        "tgms": 1
+      },
+      "unknowns_retained": true,
+      "diagnostics_equal": false,
+      "scientific_accuracy": null,
+      "interpretation": "Model invoked twice but second proposal was forbidden; guard correctly stopped. No successful second tool invocation or demonstrated model advantage."
+    },
+    "fix": {
+      "source_commit": "06f3c811decf7e5a7ed6093d011057eb51464681",
+      "test_commit": "259f60fda6fe59e21560d65787a8573d0a291048",
+      "source_blob": "2e623132dd9903e4eefedd288f97e634aa2fac65",
+      "test_blob": "b9ad54aa9d32aab0191ec18475bf0746d6e402e7",
+      "description": "Reuse controller allowlist in per-round Qwen prompt and grammar; retain explicit stop and independent runtime guard; no deterministic fallback on model error.",
+      "local_checks": 2,
+      "local_scope": "Isolated copied helper and mocked Llama API tests passed, not full repository or real decoding.",
+      "runs": [
+        51822811199,
+        51822811212
+      ]
+    },
+    "original_feature_status": "0 ahead, 32 behind main; no unmerged changes",
+    "limitations": [
+      "Direct git DNS failed; local pyms and llama_cpp unavailable.",
+      "Previous model CI process succeeded but scientific decision criterion failed. Updated head still awaiting actual full regression and CPU model replay.",
+      "No independently labeled measured sample; no scientific accuracy."
+    ],
+    "acceptance": "Do not merge until latest exact head regression and real model log reviewed. Count actual valid tool calls separately from model invocations; preserve stop as a legal option; do not claim superiority from identical report hashes.",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
   }
 }
