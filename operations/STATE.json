@@ -9105,5 +9105,53 @@
     ],
     "private_data_accessed": false,
     "next": "Evaluate a fixed workflow against real bounded multi-round model decisions on identical public-authorized or synthetic cases, verify abstention and evidence-use constraints before scientific validation."
+  },
+  "development_policy_comparison_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Synthetic software control comparison only; generated fixtures, no private or experimental samples.",
+    "base": "5a220389ec68391a61556190558db418733b8954",
+    "branch": "feature/policy-comparison-20261225",
+    "previous_development_branch": {
+      "head": "735d8f83d851f46657e833bd80250b69286c93b5",
+      "ahead": 0,
+      "behind": 26,
+      "ci_run": 51654061839
+    },
+    "prior_main_acceptance": {
+      "regression_run": 51764454381,
+      "job": 160027008904,
+      "tests": 82,
+      "log_reviewed": true,
+      "artifact_id": 17840117388,
+      "artifact_sha256": "dd61ca02eb836bc02fe2fb89eba3167c72079f0a33af61e5f0974425804cdef7",
+      "crc_verified": true,
+      "synthetic_only": true,
+      "qualitative_run": 51764454353,
+      "model_job": 160027008810,
+      "model_calls_in_logged_trace": 1
+    },
+    "changes": [
+      "Generated fixture comparison between fixed-priority deterministic and injected policies; same initial report, same budget, compare tool calls and stop reasons, enforce unknown retention and trace consistency.",
+      "Existing pinned Qwen CPU job also runs comparison with budget 3; narrow PR path trigger, no new service, no additional weights download."
+    ],
+    "local_tests": {
+      "passed": 5,
+      "scope": "Isolated summary and invalid-budget tests; no numerical pipeline or real model run locally.",
+      "code_blob": "08e2ebe16647699cc0ba7febe58121c9835e03c9",
+      "test_blob": "413d32ec2396ca8b393132bcde365776f83cb664"
+    },
+    "commits": [
+      "e1ed180283bbeef87619bff951e5b6fa889fefe5",
+      "17135967d477800feba08bf37ce7742b6037668c",
+      "6dfef7df60b4b8282fc44e394b344ee2072fbeb9"
+    ],
+    "acceptance": "Pending PR regression and real CPU model job; do not merge before both pass and logs inspected. The number of actual model decisions may be less than the budget; report observed count, never infer multi-round from configuration.",
+    "limits": [
+      "Direct git ls-remote DNS failed; existing model weights unavailable locally.",
+      "Fixed priority is rule-based, not a scientific performance baseline. No independent measured data or scientific metrics."
+    ],
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
   }
 }
