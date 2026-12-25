@@ -8872,5 +8872,46 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "scientific_metrics": null
+  },
+  "development_integration_2026_12_24_followup_budget": {
+    "date": "2026-12-24",
+    "scope": "Civilian software control budget and PR regression trigger repair; no new scientific capabilities or data",
+    "main_checked": "b3908e06ed838b845678ca813dd8eb393368a5db",
+    "feature_checked": "735d8f83d851f46657e833bd80250b69286c93b5",
+    "feature_status": "0 ahead, 7 behind main",
+    "prior_main_ci": {
+      "run_id": 51687161597,
+      "jobs_successful": 10,
+      "regressions_passed": 65,
+      "log_read": true,
+      "artifacts_listed": 10,
+      "artifact_bytes_not_rechecked": true
+    },
+    "registry_files_read": 7,
+    "defect": "For 2 eligible GC runs the old followup invoked gc_apices twice but reported one call under budget=1.",
+    "repair": {
+      "pr": 3,
+      "branch": "fix/followup-execution-budget",
+      "commits": [
+        "b01ea576b81479cad42bcf000f3ec87c4efdbb88",
+        "96e273fc35af0a4198f67a8664e12844e05f086c",
+        "b6812782ce79ebda5d706d5f28952a1562ae3dac"
+      ],
+      "head": "b6812782ce79ebda5d706d5f28952a1562ae3dac",
+      "changes": "Cap supplementary GC invocations; record deferred run IDs and stop reason; test actual call count with mock fixture; expand PR workflow path filters and require at least 66 regressions. PR resource jobs remain excluded.",
+      "status": "PR open and mergeable; no CI run returned for new head at check; not merged"
+    },
+    "local_control_tests": {
+      "old_blob": "bc30ac039fdaf93054d3b2d72f59baec47bb0853",
+      "new_blob": "e83edaf210afde494e8182b7c3ed1e45af6311ef",
+      "both_blob_hashes_verified": true,
+      "old_defect_reproduced": true,
+      "isolated_mock_tests_passed": 5,
+      "scope": "Actual control source executed with mock analysis and diagnostic functions; not full repo numerical suite."
+    },
+    "limits": "Local direct git access DNS failure; new PR full CI not yet verified. Single supplementary action remains; no independent measured verification.",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
   }
 }
