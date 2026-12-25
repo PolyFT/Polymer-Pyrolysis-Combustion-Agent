@@ -9205,5 +9205,52 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "next": "Add a synthetic comparison fixture requiring at least two actual policy invocations under the same budget; distinguish automatic stopping from model decisions and check retained unknowns. No assertion of model superiority or scientific accuracy."
+  },
+  "development_multiround_fixture_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Civilian synthetic software control only; artificial GC signal fixture, no measured samples",
+    "base": "f19832839339eecadc873f0d92370774c1b806a8",
+    "branch": "feature/multiround-policy-fixture-20261225",
+    "previous_feature_status": "0 ahead, 32 behind main",
+    "prior_main_acceptance": {
+      "regression_run": 51793137360,
+      "job": 160118921994,
+      "tests_passed": 89,
+      "log_read": true,
+      "model_run": 51793137358,
+      "model_job": 160118921673,
+      "actual_model_decisions": 1,
+      "artifact_metadata_only": true
+    },
+    "commits": [
+      "ee73f5df978f98416b39ea6f573e0dbdd70329b4",
+      "1275ec833395afd0315529a7243bd7e3db434144",
+      "7a5e03a172077f854189defad8994cc45827a1e6",
+      "b30ab781354c74de9550905610f966758d744343"
+    ],
+    "changes": [
+      "Opt-in artificial overlapping GC signals leave a second evidence gap after catalog expansion; existing default fixture unchanged.",
+      "Two numerical-pipeline integration tests require fixed-policy expansion then GC diagnostic, and distinguish early abstention from multiple actual policy invocations.",
+      "Existing verified CPU Qwen job evaluates both fixtures; no additional service or weights download."
+    ],
+    "local_fixture_check": {
+      "passed": 4,
+      "scope": "Isolated NumPy/SciPy reconstruction of generated GC input and peak/score gates; not execution of full repository",
+      "peak_indices": [
+        27,
+        56,
+        81
+      ],
+      "mixed_max_cosine": 0.81446232,
+      "unknown_max_cosine": 0
+    },
+    "limits": [
+      "Direct Git DNS resolution failed; local PyMassSpec and llama_cpp unavailable. No full local regression or actual new model run.",
+      "Registry directory and README listing unavailable via connector; CI artifacts metadata only."
+    ],
+    "acceptance": "Pending full regression and real CPU model job. Report actual number of model invocations; early abstention is not successful multi-round acceptance. Do not merge before logs and exact head/base checks.",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
   }
 }
