@@ -9394,5 +9394,40 @@
     "permissions_changed": false,
     "scientific_metrics": null,
     "next": "Prioritize independently labeled public civilian measurement intake and fail-closed label/condition validation; retain fixed policy as baseline. Do not expand model complexity without evidence."
+  },
+  "development_nrc_partial_frame_provenance_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Civilian public-data input provenance controls; synthetic test files only",
+    "base": "70742faf3171fcfae4a52fd83abc3db1b58785e3",
+    "original_feature_status": "0 ahead, 42 behind main",
+    "post_merge_ci": {
+      "regression_run": 51837239627,
+      "regression_job": 160259495774,
+      "tests_passed": 93,
+      "log_read": true,
+      "qualitative_run": 51837239622,
+      "followup_job": 160259496029,
+      "model_log_read": true,
+      "artifact_metadata_only": true
+    },
+    "source_commit": "a3c85961675474694811997bde6824bff26ac9dc",
+    "test_commit": "774627f2dd251b4fe68d3c8c09c83ff379505995",
+    "source_blob": "83bb404b7417f606c27e1af09aa87fb51a0d1273",
+    "test_blob": "7e8cdbfdfa99ed25e4b2fcabd2956076e6aa58c2",
+    "change": "Reuse existing NRC preflight to flag exact partial overlap of nonzero numeric frames on identical grids, excluding zero frames and counting distinct frame hashes only. Overlap triggers provenance review, not proof of same source. Absence of overlap is not evidence of independence. No identification or performance score is emitted.",
+    "local_tests": {
+      "baseline": 3,
+      "red": "1 failure and 1 error with new tests on original source",
+      "green": 5,
+      "scope": "Exact source/test blobs copied from GitHub, verified by git hash-object; standard-library unittest run in isolation; no full repository run"
+    },
+    "limits": [
+      "Direct Git DNS failed; registry directory/README unavailable; no new measured samples or unique source labels admitted.",
+      "Exact duplicates only; transformed or noisy copies and common acquisition metadata still require review.",
+      "Full CI on this new branch pending; do not merge without exact-head acceptance."
+    ],
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
   }
 }
