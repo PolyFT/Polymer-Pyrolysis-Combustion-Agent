@@ -8949,5 +8949,51 @@
     "permissions_changed": false,
     "scientific_metrics": null,
     "next": "Verify post-merge runs; continue bounded execution control, with no claim of multiround completion."
+  },
+  "development_integration_2026_12_24_report_publication": {
+    "date": "2026-12-24",
+    "scope": "Civilian software report publication integrity; no analysis algorithm, data, or scientific metric changes",
+    "main_checked": "dc8fb8c8099afd818b6d520351ad3fd0857d57bb",
+    "feature_checked": "735d8f83d851f46657e833bd80250b69286c93b5",
+    "feature_status_at_check": "0 ahead, 13 behind main",
+    "registry_files_read": 7,
+    "post_merge_ci": {
+      "accepted_merge": "abe89c7768ee349b631fb713c19382d667e2c81b",
+      "qualitative_run": 51717941485,
+      "qualitative_jobs_successful": 2,
+      "resource_run": 51717941491,
+      "resource_jobs_successful": 10,
+      "regressions_each": 66,
+      "log_jobs_read": [
+        159877396793,
+        159877396421,
+        159877397289
+      ],
+      "artifacts_listed": 10,
+      "artifact_bytes_rechecked": false
+    },
+    "defect": "Both CLI paths could leave a partial report directory after serialization/export failure; the demo checked its expectations only after publication.",
+    "pr": {
+      "number": 4,
+      "head": "d657636d42ed9c63b35e3fa62da571fc3a7b27df",
+      "branch": "fix/report-bundle-publication",
+      "url": "https://github.com/PolyFT/Polymer-Pyrolysis-Combustion-Agent/pull/4",
+      "status": "open; not merged",
+      "files_changed": 5,
+      "ci_run": 51733186477,
+      "ci_status_at_check": "in_progress; three non-regression jobs skipped by design"
+    },
+    "local_tests": {
+      "passed": 6,
+      "scope": "Standard-library filesystem unit tests with artificial text; tested helper and test files match Git blob hashes",
+      "source_blob": "f76a45dc6c50d9ce48d05a5ce5f1f0258279aee3",
+      "test_blob": "eebec5e880050df022787e51e3979dd8003f7023",
+      "additional_cli_tests_committed": 2
+    },
+    "limits": "Local git ls-remote failed DNS; full PR suite not yet verified. Publication stages writes and rolls back ordinary exceptions; not crash-atomic or a crash recovery protocol. No multiround or scientific performance claim.",
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null,
+    "next": "Read PR #4 full regression log and verify exact tested head/base before merging. Preserve report schema and evidence boundaries."
   }
 }
