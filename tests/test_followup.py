@@ -65,6 +65,7 @@ class Followup(unittest.TestCase):
         self.assertEqual(trace['tool_calls'], 0)
         self.assertFalse(trace['invoked'])
         self.assertEqual(trace['action'], 'stop_unknown')
+        self.assertEqual(trace['stop_reason'], 'no_permitted_followup')
 
     def test_no_extra_tool(self):
         _,_,trace = followup(self.case,self.full,None,lambda _: self.fail('no model needed'))
@@ -74,7 +75,31 @@ class Followup(unittest.TestCase):
         for bad in ['A; rm', ['A'], 'Z', None]:
             first, final, trace = self.execute(lambda _:bad)
             self.assertTrue(trace['blocked'])
+            self.assertEqual(trace['stop_reason'], 'invalid_or_disallowed_choice')
             self.assertIs(first,final)
+
+    def test_gc_review_budget_counts_actual_invocations(self):
+        # Control-only fixture: two unresolved GC runs, no spectral calculations.
+        # The second run must remain explicitly deferred, not silently analyzed.
+        event = dict(status='unresolved', observed=[1, 2],
+                     flags=['low_similarity_or_coelution'])
+        artifacts = []
+        first = dict(snapshot='fixture', artifacts=artifacts, elements=[],
+                     runs={rid: dict(method='Py-GC/MS', metadata={}, events=[event])
+                           for rid in ('gc1', 'gc2')})
+        paths = {'gc1': Path('fixture1'), 'gc2': Path('fixture2')}
+        with patch('orchestrator.followup.analyze', return_value=first), \
+             patch('orchestrator.followup.read_case',
+                   return_value=({'scope': 'synthetic'}, paths, [], artifacts)), \
+             patch('orchestrator.followup.gc_apices', return_value={}) as call:
+            initial, final, trace = followup(self.case, self.small)
+            self.assertIs(initial, final)
+            self.assertEqual(trace['action'], 'gc_ion_apices')
+            self.assertEqual(trace['tool_calls'], 1)
+            self.assertEqual(trace['stop_reason'], 'budget_exhausted')
+            self.assertEqual(list(trace['diagnostics']), ['gc1'])
+            self.assertEqual(trace['deferred_review_ids'], ['gc2'])
+            call.assert_called_once_with(paths['gc1'], {}, [], 'synthetic', [])
 
     def test_mutation(self):
         def choose(_):
