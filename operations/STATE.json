@@ -9429,5 +9429,56 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "scientific_metrics": null
+  },
+  "development_nrc_partial_frame_acceptance_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Civilian public-data provenance guard software acceptance only",
+    "pr": 8,
+    "accepted_head": "c474e10ed15e46079cff2a2cf482a3318f111e92",
+    "tested_merge": "a0d678607dcb710d9ed96d29511e3a8a14785fb8",
+    "base": "70742faf3171fcfae4a52fd83abc3db1b58785e3",
+    "merged_main": "afcc9a8deb2fb1abbb47b7c1ce19c8373a6dca02",
+    "regression": {
+      "run": 51851535386,
+      "job": 160305306935,
+      "passed": 95,
+      "skipped_tests": 0,
+      "log_read": true,
+      "checked_out_tested_merge": true,
+      "new_tests_passed": 2
+    },
+    "artifact": {
+      "id": 17872784936,
+      "sha256": "73112e8e9f5d735deeff7da8d01c33ca84a93c16b9ed21bb47270c848ea4d5c5",
+      "digest_verified": true,
+      "zip_crc_verified": true,
+      "baseline_json_read": true,
+      "synthetic_only": true
+    },
+    "merge_verification": {
+      "compare_no_files": true,
+      "all_three_changed_blobs_equal": true,
+      "original_feature_ahead": 0,
+      "original_feature_behind_before_merge": 42
+    },
+    "post_merge_runs": [
+      {
+        "id": 51864976222,
+        "status": "queued"
+      },
+      {
+        "id": 51864976200,
+        "status": "queued"
+      }
+    ],
+    "limits": [
+      "Exact nonzero frame overlap only; absence of overlap cannot establish independence.",
+      "No new measured sample admitted or scientific performance metric.",
+      "Direct Git DNS failed; tool_registry directory read failed; no local full rerun."
+    ],
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null,
+    "next": "Use existing public-data intake to validate independently documented sample and reference provenance and comparability before any score; no additional model complexity."
   }
 }
