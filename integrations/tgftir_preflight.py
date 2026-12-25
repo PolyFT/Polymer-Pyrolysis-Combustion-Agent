@@ -16,7 +16,7 @@ PREFIX = ['Temp', 'Gram-Schmidt', 'TG', 'DTG']
 MAX_BYTES = 25_000_000
 
 
-def read_nrc(path):
+def read_nrc(path, *, frame_hashes=None):
     with path.open('rb') as f:
         body = f.read(MAX_BYTES + 1)
     if len(body) > MAX_BYTES:
@@ -43,8 +43,12 @@ def read_nrc(path):
         if temperatures and values[0] <= temperatures[-1]:
             raise ValueError('temperature axis is not strictly ascending')
         temperatures.append(values[0])
-        nonzero_frames += any(values[4:])
-        spectral_digest.update(struct.pack(f'>{len(wave)}d', *(x or 0.0 for x in values[4:])))
+        nonzero = any(values[4:])
+        nonzero_frames += nonzero
+        packed = struct.pack(f'>{len(wave)}d', *(x or 0.0 for x in values[4:]))
+        spectral_digest.update(packed)
+        if frame_hashes is not None and nonzero:
+            frame_hashes.add(hashlib.sha256(packed).digest())
     if not temperatures or not nonzero_frames:
         raise ValueError('empty or wholly zero acquisition')
     return ({'sha256': hashlib.sha256(body).hexdigest(),
@@ -56,12 +60,14 @@ def read_nrc(path):
 
 
 def preflight(observed, reference=None):
-    measured, grid = read_nrc(observed)
+    observed_frames = set() if reference is not None else None
+    measured, grid = read_nrc(observed, frame_hashes=observed_frames)
     report = dict(observed=measured, identification_performed=False,
                   validation_kind='measured_input_preflight', performance_metrics=None)
     if reference is None:
         return report | dict(status='unresolved', reason='missing_reference')
-    ref, ref_grid = read_nrc(reference)
+    reference_frames = set()
+    ref, ref_grid = read_nrc(reference, frame_hashes=reference_frames)
     report['reference'] = ref
     if grid != ref_grid:
         return report | dict(status='unresolved', reason='incompatible_wavenumber_grid')
@@ -69,6 +75,12 @@ def preflight(observed, reference=None):
         return report | dict(status='unresolved', reason='identical_acquisition_not_independent')
     if measured['spectral_series_sha256'] == ref['spectral_series_sha256']:
         return report | dict(status='unresolved', reason='identical_spectral_series_not_independent')
+    # An exact shared nonzero frame is a provenance warning, not proof of
+    # common acquisition; no overlap is likewise not proof of independence.
+    shared = len(observed_frames & reference_frames)
+    report['shared_unique_nonzero_frames'] = shared
+    if shared:
+        return report | dict(status='unresolved', reason='overlapping_nonzero_frames_require_provenance_review')
     return report | dict(status='unresolved', reason='no_validated_component_identity_and_condition_contract',
                          grid_agreement='exact_exported_wavenumber_coordinates_only')
 

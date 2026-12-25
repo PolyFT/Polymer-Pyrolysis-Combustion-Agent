@@ -53,3 +53,27 @@ class NRCContractTests(unittest.TestCase):
                     p.write_text('Temp,Gram-Schmidt,TG,DTG,800,900\n'+line+'\n', encoding='utf-8')
                     with self.assertRaisesRegex(ValueError, reason):
                         preflight(p)
+
+    def test_partial_numeric_frame_overlap_requires_review(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / 'a.csv', Path(d) / 'b.csv'
+            a.write_text('Temp,Gram-Schmidt,TG,DTG,800,900\n150,0,0,0,1,0\n151,0,0,0,0,2\n')
+            b.write_text('Temp,Gram-Schmidt,TG,DTG,800.0,9e2\n160,5,7,8,0,3\n161,5,7,8,1.0,-0.0\n162,5,7,8,1e0,0\n')
+            r = preflight(a, b)
+            self.assertEqual(r['reason'], 'overlapping_nonzero_frames_require_provenance_review')
+            self.assertEqual(r['shared_unique_nonzero_frames'], 1)
+            self.assertEqual(r['status'], 'unresolved')
+            self.assertFalse(r['identification_performed'])
+            self.assertIsNone(r['performance_metrics'])
+
+    def test_shared_zero_frame_is_not_overlap_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / 'a.csv', Path(d) / 'b.csv'
+            header = 'Temp,Gram-Schmidt,TG,DTG,800,900\n150,0,0,0,0,0\n'
+            a.write_text(header + '151,0,0,0,1,0\n')
+            b.write_text(header + '151,0,0,0,2,0\n')
+            r = preflight(a, b)
+            self.assertEqual(r['shared_unique_nonzero_frames'], 0)
+            self.assertEqual(r['reason'], 'no_validated_component_identity_and_condition_contract')
+            self.assertFalse(r['identification_performed'])
+            self.assertIsNone(r['performance_metrics'])
