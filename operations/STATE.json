@@ -8913,5 +8913,41 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "scientific_metrics": null
+  },
+  "development_integration_2026_12_24_followup_budget_merged": {
+    "date": "2026-12-24",
+    "scope": "Civilian software execution control acceptance; no new chemical analysis or scientific metrics",
+    "pr": 3,
+    "validated_head": "b6812782ce79ebda5d706d5f28952a1562ae3dac",
+    "acceptance": {
+      "run_id": 51702970059,
+      "job_id": 159828557207,
+      "regressions_passed": 66,
+      "tests_skipped": 0,
+      "log_read": true,
+      "resource_jobs_skipped_by_design": true,
+      "artifact_id": 17815094133,
+      "artifact_sha256": "35de9300e42a5c1ced961e635381d5a9d8bb5674bbcf3fa011a5f21f42cd1bfd",
+      "artifact_crc_verified": true,
+      "artifact_digest_matches_api": true,
+      "artifact_scope": "baseline.json synthetic-only smoke test; not independent sample evaluation"
+    },
+    "merge": {
+      "merged": true,
+      "commit": "abe89c7768ee349b631fb713c19382d667e2c81b",
+      "prior_main": "057b96f5043325a3ab15cca826d93504a2e2c6f5",
+      "comparison": "Only STATE.json differs from accepted head; prior main history retained.",
+      "post_merge_runs": [
+        51717941491,
+        51717941485
+      ],
+      "post_merge_status": "queued/in progress at check"
+    },
+    "feature_status_before_merge": "0 ahead, 8 behind main",
+    "registry_files_read": 4,
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null,
+    "next": "Verify post-merge runs; continue bounded execution control, with no claim of multiround completion."
   }
 }
