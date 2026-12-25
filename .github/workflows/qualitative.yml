@@ -1,6 +1,12 @@
 name: PPCA qualitative screening
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'orchestrator/compare_policies.py'
+      - 'tests/test_policy_comparison.py'
+      - '.github/workflows/qualitative.yml'
   push:
     branches: [feature/qualitative-screening, main]
     paths:
@@ -15,6 +21,7 @@ permissions:
   contents: read
 jobs:
   synthetic:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -103,12 +110,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run one CPU model decision with synthetic evidence only
+      - name: Run CPU model decisions and fixed-policy comparison on synthetic inputs only
         run: |
           python -m pip install numpy==2.3.5 scipy==1.17.0 pymassspec==2.7.0.post1 'https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=9a27213ff2b65614f3a25d87cf1721829588ed475650e84ded16a8dedb033426'
           model="$RUNNER_TEMP/qwen.gguf"
           trap 'rm -f "$model"' EXIT
           curl -fsSL --max-time 150 --retry 2 --max-filesize 510000000 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$model"
           python -m orchestrator.followup --demo --model "$model" --out local_data/decision
-          echo 'Qwen2.5 CPU · synthetic search expansion · unknown peaks retained' >> "$GITHUB_STEP_SUMMARY"
+          python -m orchestrator.compare_policies --model "$model" --budget 3
+          echo 'Qwen2.5 CPU · synthetic search expansion · unknown peaks retained · bounded policy comparison in job log' >> "$GITHUB_STEP_SUMMARY"
           cat local_data/decision/final/report.md >> "$GITHUB_STEP_SUMMARY"
