@@ -49,3 +49,26 @@ GitHub Actions 使用临时运行器。当前仅使用模拟数据及经授权�
 | 长期研究设计 | [角色与职责](agents/README.md) · [任务调度](architecture/TASK-ORCHESTRATION.md) · [综合科学研判](architecture/SCIENTIFIC-ASSESSMENT.md) |
 
 资源登记、接口可用、软件测试通过和独立科学验证分别记录。数据库与预训练模型保留原许可和适用范围。
+
+## 本地定性解析工作台
+
+在仓库根目录使用 Python 3.12。基础计算使用 NumPy 和 SciPy。另装 PyMassSpec 可复查疑似共洗脱的离子峰，缺少时保留未归属和缺件记录。默认不下载模型。网页仅监听本机。
+
+```bash
+python -m pip install numpy==2.3.5 scipy==1.17.0
+python -m orchestrator.workbench
+```
+
+打开 http://127.0.0.1:8765/ ，可直接运行三仪器模拟案例。选择本地文件时，查库只需 catalog.json，筛查同时选择 case.json 和其中引用的 CSV、CDF 或 NC，可附加 expanded.json。网页只接受同一层级的文件与内含谱图的参考库，合计至多 17 MiB。仅使用模拟和已授权的公开材料。使用可信本机环境，结果保存在 local_data/ppca-history，网页显示最近 30 次记录。退出服务按 Ctrl+C。
+
+命令行可以独立运行，以下各命令使用不同输出目录。
+
+```bash
+python -m orchestrator.agent --demo --ask "分析 TG-FTIR 和 TG-MS 未归属峰" --out local_data/first
+python -m cases.empa_extended --out local_data/empa37/catalog.json
+python -m orchestrator.agent --ask "查分子式 C2H2Cl2" --catalog local_data/empa37/catalog.json --out local_data/query
+```
+
+第二条命令联网获取带有作者与许可信息的 MassBank 2026.11 Empa 实测参考谱。若已备有原始文件可加 --offline 目录。原 27 条基线保持不变，扩展快照另加 10 条，含同分异构体。输入参考谱不能代替独立样品。查库按指定字段精确匹配，返回每条记录及来源，同分子式不合并。单个样品的筛查可将 --demo 替换为 --case、--catalog 和可选的 --expanded，--budget 取 1 至 8，--model 可绑定已核验的本地 Qwen 权重。
+
+当前通过规则识别仪器名称、定性筛查、未归属信号与查库请求。只执行受支持的谱学流程。task.json 中 plan 是规划模板，execution 记录实际覆盖范围，跳过的文献检索、未完成的科学审查和未知峰均须保留。自动核对扫描位置、证据索引和参考记录，未对样品作独立确证。适用格式和实验条件见 [数据接口](architecture/QUALITATIVE-RUNTIME.md)。
