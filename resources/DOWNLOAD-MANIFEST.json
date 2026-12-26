@@ -578,6 +578,18 @@
       "execution": "python -m cases.public_gc 17B INPUT NEW_DIRECTORY",
       "verification": "Source digest, scan count, time and total ion current. No verified peak identities.",
       "interface": "interface_tested"
+    },
+    {
+      "id": "massbank-jp-2026-11-cross-source",
+      "name": "Fac_Eng_Univ_Tokyo deposited EI queries",
+      "kind": "external evaluation only",
+      "landing_url": "https://github.com/MassBank/MassBank-data/tree/2026.11/Fac_Eng_Univ_Tokyo",
+      "filename": "See cases/jp-ei-2026.11.json",
+      "subset": "cases/jp-ei-2026.11.json",
+      "terms": "CC BY-NC-SA in source records. Noncommercial research. Keep record-level author credits and license. No spectrum redistribution.",
+      "execution": "python -m cases.cross_source_ei JP_DIRECTORY EMPA_CATALOG",
+      "verification": "155 SHA256-pinned records, 118 eligible. Different depositors from Empa. Not raw pyrolysis samples.",
+      "interface": "interface_tested, offline single-spectrum screening only"
     }
   ]
 }
