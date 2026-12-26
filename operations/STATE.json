@@ -9480,5 +9480,47 @@
     "permissions_changed": false,
     "scientific_metrics": null,
     "next": "Use existing public-data intake to validate independently documented sample and reference provenance and comparability before any score; no additional model complexity."
+  },
+  "development_tgftir_pair_manifest_2026_12_25": {
+    "date": "2026-12-25",
+    "scope": "Civilian public data intake; synthetic metadata controls only",
+    "base": "f35aada390b0ce094f684f30d206b01e1c17cfed",
+    "original_feature": {
+      "ahead": 0,
+      "behind": 47
+    },
+    "prior_main_regression": {
+      "run": 51864976222,
+      "job": 160348466153,
+      "passed": 95,
+      "log_read": true,
+      "artifact_metadata_only": true
+    },
+    "prior_main_model": {
+      "run": 51864976200,
+      "job": 160348465384,
+      "log_read": true,
+      "coelution_valid_calls": 2,
+      "same_final_snapshot": true,
+      "scientific_accuracy": null
+    },
+    "source_commit": "659370ac3606290d9b088f70a2be843ae5cf3128",
+    "test_commit": "5d0daf5caca3c8ce66ca14e9d896b575361818d6",
+    "source_blob": "389a069a45763a13443c59bed9a199a7e7a1cb2a",
+    "test_blob": "f1b558d1a15c3d2ad3ce01baf598e813e8213a01",
+    "local_tests": {
+      "red": "7 errors: unexpected manifest keyword on original verified source blob",
+      "green": 7,
+      "scope": "Isolated standard-library synthetic tests; matching remote source and test blob hashes"
+    },
+    "change": "Optional --manifest checks exact file hashes, explicit gas-component label scope, declared acquisition/member identity and evidence fields, finite positive conditions; differences are flagged, identical/overlapping spectra still blocked. No declaration can authorize scoring or certify provenance.",
+    "limitations": [
+      "Declared values and evidence pointers are not externally verified; same declared conditions do not establish comparability.",
+      "Direct Git DNS failed; registry read failed; NRC DOI could not be opened in web lookup.",
+      "No new public independently labeled gas measurements admitted; full remote regression pending."
+    ],
+    "private_data_accessed": false,
+    "permissions_changed": false,
+    "scientific_metrics": null
   }
 }
