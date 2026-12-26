@@ -16,6 +16,11 @@ LIMITS = dict(prominence_fraction=.04, support_fraction=.08, max_residual=.25,
 
 def compatible(mode, run, library, grid, origin):
     kind = 'IR' if mode == 'TG-FTIR' else 'MS'
+    if run.get('peaks_only') is True:
+        if mode != 'Py-GC/MS':
+            raise ValueError('peaks_only currently requires a GC retention axis')
+        return [], np.empty((0, len(grid))), [dict(id=r['id'], reason='peaks_only')
+                                              for r in library if r['kind'] == kind]
     setting = conditions(mode, run)
     excluded, selected, profiles = [], [], []
     for r in library:
@@ -166,6 +171,21 @@ def prepare(path, run, library, origin):
     return mode, t, grid, x, refs, s, excluded
 
 
+def review_gc_repeats(events):
+    """Retain scores but flag nonunique assignments across local GC maxima in a run."""
+    by_id = {}
+    for event in events:
+        if event['status']=='candidate':
+            for hit in event['candidates']:
+                by_id.setdefault(hit['id'], []).append(event)
+    for group in by_id.values():
+        if len({e['scan'] for e in group})>1:
+            for e in group:
+                e['status']='unresolved'
+                if 'repeated_gc_reference' not in e['flags']:
+                    e['flags'].append('repeated_gc_reference')
+
+
 def analyze_run(path, run, library, origin, elements):
     mode, t, grid, x, refs, s, excluded = prepare(path, run, library, origin)
     gc = mode == 'Py-GC/MS'
@@ -199,6 +219,12 @@ def analyze_run(path, run, library, origin, elements):
         else:
             event['scans'] = [int(pos)]
         events.append(event)
+    if gc:
+        review_gc_repeats(events)
+        if isinstance(run.get('source_qc'), dict) and run['source_qc'].get('above_one_pct'):
+            flags.append('source_tic_disagreement')
+        if run.get('peaks_only') is True:
+            flags.append('peaks_only')
     if not events:
         flags.append('no_resolved_peak')
     profiles, series_fit = {}, None

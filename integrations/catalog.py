@@ -10,7 +10,7 @@ from integrations.open_spectra import massbank
 
 FIELDS = ('id','kind','name','aliases','formula','smiles','inchikey','inchi','cid',
           'record_id','source','release','license','authors','sha256','acquisition',
-          'energy_ev','cell_temp_c','resolution_cm1','origin','pubchem_status')
+          'energy_ev','cell_temp_c','resolution_cm1','origin','pubchem_status','inchikey_source','acquisition_source')
 
 
 def metadata(record):
@@ -37,6 +37,10 @@ def read_catalog(path, scope):
 
 
 def lookup(records, field, value):
+    return [metadata(r) for r in matching_records(records, field, value)]
+
+
+def matching_records(records, field, value):
     """Exact identity search only. Preserve all isomers and source rows."""
     if field not in ('id','name','formula','inchikey','cid','record_id','smiles'):
         raise ValueError('unsupported identity field')
@@ -50,7 +54,7 @@ def lookup(records, field, value):
         else:
             found = r.get(field) is not None and str(r[field]) == value
         if found:
-            matches.append(metadata(r))
+            matches.append(r)
     return matches
 
 

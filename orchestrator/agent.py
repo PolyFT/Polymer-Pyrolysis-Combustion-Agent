@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from integrations.acquisition import digest, read_run
-from integrations.catalog import candidate_evidence, lookup, read_catalog
+from integrations.catalog import candidate_evidence, matching_records, metadata, read_catalog
 from orchestrator.analyze import read_case, write_report, reasons
 from orchestrator.control import decide, fingerprint, snapshot_id
 from orchestrator.followup import followup, qwen
@@ -41,6 +41,7 @@ def route(question):
 def search(question, request, catalogs):
     """Exact lookup across versioned snapshots. Preserve all provenance and isomers."""
     sources, results, scope = [], [], None
+    indexed = {}
     for path in catalogs:
         sha = digest(path)
         kind = json.loads(path.read_text(encoding='utf8'))['scope']
@@ -48,13 +49,35 @@ def search(question, request, catalogs):
             raise ValueError('cannot mix synthetic and measured catalogs')
         scope = kind
         rows = read_catalog(path, scope)
-        found = lookup(rows, request['field'], request['value'])
+        found = matching_records(rows, request['field'], request['value'])
         if digest(path) != sha:
             raise ValueError('catalog changed during lookup')
         if sha in sources:
             continue
         sources.append(sha)
-        results.extend(dict(catalog_sha256=sha, **row) for row in found)
+        for record in found:
+            row = metadata(record)
+            # A compound, formula or acquisition alone does not identify a spectrum.
+            key = tuple(row.get(k) for k in ('source','release','kind','record_id','acquisition','sha256'))
+            trusted = (scope == 'authorized_public' and all(isinstance(v,str) and v for v in key)
+                       and re.fullmatch('[a-fA-F0-9]{64}',key[-1]))
+            if trusted and key in indexed:
+                previous, original = indexed[key]
+                # Compare the actual profile and experimental fields as well as
+                # the supplied raw hash. Annotations may be absent on older rows.
+                for field in original.keys() & record.keys():
+                    if original[field] != record[field] and field not in ('pubchem_status','inchikey_source'):
+                        raise ValueError('conflicting reference: '+row['record_id'])
+                original.update(record)
+                for field, value in row.items():
+                    previous.setdefault(field, value)
+                if sha not in previous['catalog_sha256s']:
+                    previous['catalog_sha256s'].append(sha)
+                continue
+            item = dict(catalog_sha256=sha, catalog_sha256s=[sha], **row)
+            results.append(item)
+            if trusted:
+                indexed[key] = (item, record.copy())
     if not sources:
         raise ValueError('查询需要参考库')
     return dict(question=question, scope=scope, route=request, catalogs=sources,
@@ -115,7 +138,7 @@ def check(report, assessment, rows):
                 scope='automated_consistency_only', scientific_review='not_performed')
 
 
-def execute(question, case, catalog, expanded=None, budget=1, model=None):
+def execute(question, case, catalog, expanded=None, budget=1, model=None, *, deepseek=False):
     request = route(question)
     if request['intent']=='lookup':
         return search(question, request, [p for p in (catalog, expanded) if p is not None])
@@ -145,11 +168,21 @@ def execute(question, case, catalog, expanded=None, budget=1, model=None):
         bound = temp/'case.json'
         bound.write_text(json.dumps(dict(cfg, runs=subset, question=question),
                                     ensure_ascii=False), encoding='utf8')
-        chooser = qwen(model) if model else None
+        if model and deepseek:
+            raise ValueError('select only one model')
+        if deepseek:
+            from orchestrator.deepseek_policy import choose as chooser
+        else:
+            chooser = qwen(model) if model else None
         first, final, trace = followup(bound, catalog, expanded, chooser, budget=budget,
                                        gc_available=find_spec("pyms") is not None)
-        if model:
-            trace['decision_policy'] = 'qwen'
+        if model or deepseek:
+            provider = 'deepseek' if deepseek else 'qwen'
+            trace['requested_policy'] = provider
+            if trace['invoked']:
+                trace['decision_policy'] = provider
+            for step in trace.get('rounds', [trace]):
+                step['decision_policy'] = provider if step['invoked'] else 'not_invoked'
         active = expanded if any(s['action']=='expand_catalog' for s in trace.get('rounds',[trace])) else catalog
         _, _, rows, artifacts = read_case(bound, active)
         if (artifacts != final['artifacts'] or read_case(case, catalog)[3] != original
@@ -228,6 +261,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for flag in ('case','catalog','expanded','model'):
         p.add_argument('--'+flag, type=Path)
+    p.add_argument('--deepseek', action='store_true', help='Opt in to sending decision counts only to DeepSeek')
     p.add_argument('--ask', default='分析所有组分和未归属信号')
     p.add_argument('--demo', action='store_true')
     p.add_argument('--budget', type=int, choices=range(1,9), default=1)
@@ -238,7 +272,7 @@ def main():
     try:
         with TemporaryDirectory() as d:
             files = demo(Path(d)) if args.demo else (args.case,args.catalog,args.expanded)
-            result = execute(args.ask,*files,budget=args.budget,model=args.model)
+            result = execute(args.ask,*files,budget=args.budget,model=args.model,deepseek=args.deepseek)
             save(result,args.out)
             print(summary(result))
     except (ValueError, KeyError, OSError, TypeError, RuntimeError, ImportError, IndexError) as exc:
