@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPCA · 逸出气体定性解析</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#15343b;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:28px}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:24px}strong{font-size:21px}strong b{color:#007265;margin-right:14px;letter-spacing:1px}
+article,form{background:white;border:1px solid #d9e3e4;border-radius:12px;padding:22px;margin-bottom:16px}
+button,a,select,input{font:inherit;border-radius:7px;border:1px solid #cddbdc;background:white;color:inherit;padding:8px 12px;max-width:100%}
+button,select,a{cursor:pointer}a{text-decoration:none}button:hover,a:hover{border-color:#0a786b}button:disabled{opacity:.6}
+.primary{background:#006b61;color:white;border-color:#006b61;padding:10px 26px}
+#question{width:100%;font-size:17px;padding:12px;margin:12px 0}p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+small,summary,footer,label{color:#526e75;font-size:14px}#status{color:#985021}h2{font-size:18px;margin:0}
+.chart{display:block;width:100%;height:150px;margin:14px 0 4px}.spread{justify-content:space-between}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid #e4ebec;white-space:nowrap}
+th{background:#f5f8f8;color:#4b686c;font-weight:500}.unknown{color:#a54a15}.scroll{overflow:auto}
+summary{cursor:pointer}details{margin-top:12px}#files{margin-top:12px}footer{margin-top:18px}
+@media(max-width:650px){main{padding:14px}form,article{padding:14px}header{gap:6px}strong{font-size:18px}}
+</style>
+<main>
+<header><strong><b>PPCA</b>逸出气体定性解析</strong><select id="history" aria-label="历史任务"><option value="">最近任务</option></select></header>
+<form id="form">
+<div class="row spread"><select id="mode" aria-label="数据来源"><option value="demo">三仪器模拟案例</option><option value="files">本地文件</option></select>
+<label>最多补充调用 <select id="budget"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select> 次</label></div>
+<div id="inputs" hidden><input id="files" type="file" multiple accept=".csv,.nc,.cdf,.json"><p><small>查库选择 catalog.json。筛查另选 case.json 及其引用的采集文件，可加 expanded.json。仅限模拟或获授权的公开数据。</small></p></div>
+<input id="question" required maxlength="500" aria-label="分析问题" value="筛查所有组分，列出未归属信号">
+<div class="row spread"><small>试试“分析 TG-FTIR 未归属峰”或“查分子式 C2H2Cl2”</small><button class="primary" id="submit">开始分析</button></div>
+<p id="status" role="status"></p></form>
+<section id="result"></section>
+<footer>仅在本机处理。报告与任务记录保存在本地历史目录。定性候选尚需科学复核。</footer>
+</main><script src="/app.js"></script></html>
