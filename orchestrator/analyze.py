@@ -101,6 +101,10 @@ def analyze(case, catalog=None):
 
 
 MESSAGES = {
+    'weak_ei_weighted_match': 'EI 加权匹配得分偏低，需核对高质量数碎片和同系物',
+    'source_tic_disagreement': '原始总离子流与谱图加和存在超过 1% 的偏差，需复核峰数',
+    'peaks_only': '仅提取保留时间与离子信号，未执行物质归属',
+    'repeated_gc_reference': '同次色谱中多个峰匹配同一参考谱，需核对保留信息和共洗脱',
     'rank_conflict': '谱图排序有分歧或出现并列，保留备选',
     'undefined_secondary_metric': '复核指标无有效值',
     'no_resolved_peak': '未检出可解析峰', 'signal_at_boundary': '记录边界存在信号',
