@@ -9522,5 +9522,66 @@
     "private_data_accessed": false,
     "permissions_changed": false,
     "scientific_metrics": null
+  },
+  "development_public_reference_transport_2026_12_26": {
+    "date": "2026-12-26",
+    "scope": "Civilian public reference transport and generic EI record intake only",
+    "base": "98a1e928b7c7bf99eda5efef94101c8fe51e5b95",
+    "pr10": {
+      "merged": true,
+      "pre_merge_run": 51883146061,
+      "pre_merge_job": 160407773700,
+      "post_merge_run": 51883569116,
+      "post_merge_job": 160408393940,
+      "passed": 113,
+      "log_read": true
+    },
+    "post_merge_qualitative": {
+      "run": 51883569132,
+      "failed_job": 160408393562,
+      "followup_job": 160408393808,
+      "followup_conclusion": "success",
+      "failed_step": "Check 27 pinned MassBank sources and query PubChem by public CID",
+      "error": "HTTP 503 Backend.max_conn reached; no catalog generated",
+      "log_read": true
+    },
+    "change": "Reuse pinned public-record fetch for both Empa snapshots. On transient raw host failure, try the official Contents API once. Verify SHA256 on either response; validate base64 envelope if returned. Do not retry denied, missing, or rate-limited requests, or try another copy after integrity failure.",
+    "local_tests": {
+      "passed": 9,
+      "scope": "Isolated copy of two transport functions with synthetic mocked endpoint responses, exact test blob matches remote; not full repository or real network fallback",
+      "test_blob": "93611add950aa89fcadbde7f359e195f2dfd20fd",
+      "source_blob": "77968447e1daf8b26996a28b7fc20bff18fe4927"
+    },
+    "public_data_intake": {
+      "release": "MassBank 2026.11",
+      "record_id": "MSBNK-NILU-NL000518",
+      "compound": "acetone",
+      "cid": 180,
+      "source": "https://github.com/MassBank/MassBank-data/blob/2026.11/NILU/MSBNK-NILU-NL000518.txt",
+      "record_date": "2025-09-03",
+      "authors": "MILK, NILU",
+      "license": "CC BY",
+      "git_blob": "565400718a7785f939eae5f4191888e4e12dbb71",
+      "sha256": "6275b5593d8ccda8a641153eb781e8244a5971bf2cac89bfbb66dba85429f916",
+      "bytes": 1129,
+      "peak_count": 7,
+      "raw_bytes_retrieved": true,
+      "import_check": "Generic massbank_text/peaks functions copied from current main; explicit EI MS and declared peak count checked, reference_type=unreviewed.",
+      "instrument": "Agilent 7250 GC/QTOF",
+      "energy_metadata": "COLLISION_ENERGY 70 V, no explicit IONIZATION_ENERGY",
+      "status": "staged reference only; not admitted to 70 eV reference catalog",
+      "independent_sample": false,
+      "raw_committed": false
+    },
+    "other_source": {
+      "doi": "10.5281/zenodo.18608659",
+      "status": "publication identifies calibration mixtures and experiment dataset; record/API inaccessible this run, no raw data or independent truth admitted"
+    },
+    "limitations": [
+      "No new independent measured sample and no scientific performance metric.",
+      "Full remote regression on new branch pending; no claim of restored live download until separately tested.",
+      "Direct git DNS failure prevents local full checkout/browser test in this run."
+    ],
+    "next": "Check PR head and full CI; verify actual MassBank online retrieval before claiming restored operation. Continue independent public measurement intake and browser E2E."
   }
 }
