@@ -55,7 +55,7 @@ def baseline_choice(facts):
     return 'C'
 
 
-def followup(case, catalog, expanded=None, choose=None, *, budget=1):
+def followup(case, catalog, expanded=None, choose=None, *, budget=1, gc_available=True):
     if type(budget) is not int or not 1 <= budget <= 8:
         raise ValueError('follow-up budget must be an integer from 1 to 8')
     first = analyze(case, catalog)
@@ -95,10 +95,17 @@ def followup(case, catalog, expanded=None, choose=None, *, budget=1):
         if budget > 1:
             facts['remaining_tool_calls'] = budget - calls
             facts['completed_gc_reviews'] = len(reviewed)
+        unavailable = []
+        if review_ids and not gc_available:
+            unavailable = list(review_ids)
+            facts['possible_gc_coelution'] = 0
+            review_ids.clear()
         allowed = allowed_choices(facts)
         step = dict(before=final['snapshot'], facts=facts, permitted=[ACTIONS[c] for c in allowed],
                     action=ACTIONS['C'], invoked=len(allowed)>1, budget=budget,
                     decision_policy='deterministic' if choose is None else 'injected', tool_calls=0)
+        if unavailable:
+            step['unavailable_gc_reviews'] = unavailable
         if step['invoked']:
             answer = (baseline_choice if choose is None else choose)(facts.copy())
             step['proposal'] = ACTIONS.get(answer, 'invalid') if isinstance(answer,str) else 'invalid'
