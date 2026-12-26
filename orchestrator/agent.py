@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from integrations.acquisition import digest, read_run
-from integrations.catalog import candidate_evidence, lookup, read_catalog
+from integrations.catalog import candidate_evidence, matching_records, metadata, read_catalog
 from orchestrator.analyze import read_case, write_report, reasons
 from orchestrator.control import decide, fingerprint, snapshot_id
 from orchestrator.followup import followup, qwen
@@ -41,6 +41,7 @@ def route(question):
 def search(question, request, catalogs):
     """Exact lookup across versioned snapshots. Preserve all provenance and isomers."""
     sources, results, scope = [], [], None
+    indexed = {}
     for path in catalogs:
         sha = digest(path)
         kind = json.loads(path.read_text(encoding='utf8'))['scope']
@@ -48,13 +49,35 @@ def search(question, request, catalogs):
             raise ValueError('cannot mix synthetic and measured catalogs')
         scope = kind
         rows = read_catalog(path, scope)
-        found = lookup(rows, request['field'], request['value'])
+        found = matching_records(rows, request['field'], request['value'])
         if digest(path) != sha:
             raise ValueError('catalog changed during lookup')
         if sha in sources:
             continue
         sources.append(sha)
-        results.extend(dict(catalog_sha256=sha, **row) for row in found)
+        for record in found:
+            row = metadata(record)
+            # A compound, formula or acquisition alone does not identify a spectrum.
+            key = tuple(row.get(k) for k in ('source','release','kind','record_id','acquisition','sha256'))
+            trusted = (scope == 'authorized_public' and all(isinstance(v,str) and v for v in key)
+                       and re.fullmatch('[a-fA-F0-9]{64}',key[-1]))
+            if trusted and key in indexed:
+                previous, original = indexed[key]
+                # Compare the actual profile and experimental fields as well as
+                # the supplied raw hash. Annotations may be absent on older rows.
+                for field in original.keys() & record.keys():
+                    if original[field] != record[field] and field not in ('pubchem_status','inchikey_source'):
+                        raise ValueError('conflicting reference: '+row['record_id'])
+                original.update(record)
+                for field, value in row.items():
+                    previous.setdefault(field, value)
+                if sha not in previous['catalog_sha256s']:
+                    previous['catalog_sha256s'].append(sha)
+                continue
+            item = dict(catalog_sha256=sha, catalog_sha256s=[sha], **row)
+            results.append(item)
+            if trusted:
+                indexed[key] = (item, record.copy())
     if not sources:
         raise ValueError('查询需要参考库')
     return dict(question=question, scope=scope, route=request, catalogs=sources,

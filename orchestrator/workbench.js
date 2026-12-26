@@ -37,6 +37,7 @@ function draw({id,answer,result:r}){
   if(r.records){
     for(const rec of r.records){
       const item=add(main,'details');add(item,'summary',rec.name+' · '+rec.id+' · 参考信息');
+      if(rec.catalog_sha256s?.length>1)add(item,'p','同一条参考谱，收录于 '+rec.catalog_sha256s.length+' 个谱库快照');
       add(item,'p',[rec.source,rec.license,...(rec.authors||[]),rec.sha256].join('\n'));
     }
     return;
