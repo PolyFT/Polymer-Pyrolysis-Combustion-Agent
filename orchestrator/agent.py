@@ -138,7 +138,7 @@ def check(report, assessment, rows):
                 scope='automated_consistency_only', scientific_review='not_performed')
 
 
-def execute(question, case, catalog, expanded=None, budget=1, model=None):
+def execute(question, case, catalog, expanded=None, budget=1, model=None, *, deepseek=False):
     request = route(question)
     if request['intent']=='lookup':
         return search(question, request, [p for p in (catalog, expanded) if p is not None])
@@ -168,11 +168,21 @@ def execute(question, case, catalog, expanded=None, budget=1, model=None):
         bound = temp/'case.json'
         bound.write_text(json.dumps(dict(cfg, runs=subset, question=question),
                                     ensure_ascii=False), encoding='utf8')
-        chooser = qwen(model) if model else None
+        if model and deepseek:
+            raise ValueError('select only one model')
+        if deepseek:
+            from orchestrator.deepseek_policy import choose as chooser
+        else:
+            chooser = qwen(model) if model else None
         first, final, trace = followup(bound, catalog, expanded, chooser, budget=budget,
                                        gc_available=find_spec("pyms") is not None)
-        if model:
-            trace['decision_policy'] = 'qwen'
+        if model or deepseek:
+            provider = 'deepseek' if deepseek else 'qwen'
+            trace['requested_policy'] = provider
+            if trace['invoked']:
+                trace['decision_policy'] = provider
+            for step in trace.get('rounds', [trace]):
+                step['decision_policy'] = provider if step['invoked'] else 'not_invoked'
         active = expanded if any(s['action']=='expand_catalog' for s in trace.get('rounds',[trace])) else catalog
         _, _, rows, artifacts = read_case(bound, active)
         if (artifacts != final['artifacts'] or read_case(case, catalog)[3] != original
@@ -251,6 +261,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for flag in ('case','catalog','expanded','model'):
         p.add_argument('--'+flag, type=Path)
+    p.add_argument('--deepseek', action='store_true', help='Opt in to sending decision counts only to DeepSeek')
     p.add_argument('--ask', default='分析所有组分和未归属信号')
     p.add_argument('--demo', action='store_true')
     p.add_argument('--budget', type=int, choices=range(1,9), default=1)
@@ -261,7 +272,7 @@ def main():
     try:
         with TemporaryDirectory() as d:
             files = demo(Path(d)) if args.demo else (args.case,args.catalog,args.expanded)
-            result = execute(args.ask,*files,budget=args.budget,model=args.model)
+            result = execute(args.ask,*files,budget=args.budget,model=args.model,deepseek=args.deepseek)
             save(result,args.out)
             print(summary(result))
     except (ValueError, KeyError, OSError, TypeError, RuntimeError, ImportError, IndexError) as exc:
