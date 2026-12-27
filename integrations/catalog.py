@@ -10,7 +10,7 @@ from integrations.open_spectra import massbank
 
 FIELDS = ('id','kind','name','aliases','formula','smiles','inchikey','inchi','cid',
           'record_id','source','release','license','authors','sha256','acquisition',
-          'energy_ev','cell_temp_c','resolution_cm1','origin','pubchem_status')
+          'energy_ev','cell_temp_c','resolution_cm1','origin','pubchem_status','inchikey_source','acquisition_source')
 
 
 def metadata(record):
@@ -37,6 +37,10 @@ def read_catalog(path, scope):
 
 
 def lookup(records, field, value):
+    return [metadata(r) for r in matching_records(records, field, value)]
+
+
+def matching_records(records, field, value):
     """Exact identity search only. Preserve all isomers and source rows."""
     if field not in ('id','name','formula','inchikey','cid','record_id','smiles'):
         raise ValueError('unsupported identity field')
@@ -50,7 +54,7 @@ def lookup(records, field, value):
         else:
             found = r.get(field) is not None and str(r[field]) == value
         if found:
-            matches.append(metadata(r))
+            matches.append(r)
     return matches
 
 
@@ -102,7 +106,7 @@ def empa_record(path, sha):
 
 
 def candidate_evidence(records, method, run, candidate_id):
-    """Attach the actual matched row. Chromatography never changes a spectral call."""
+    """Attach library metadata. Per-apex conflicts are reviewed before indexing."""
     kind = 'IR' if method == 'TG-FTIR' else 'MS'
     matches = [r for r in lookup(records, 'id', candidate_id) if r['kind'] == kind]
     if len(matches) != 1:
@@ -124,3 +128,82 @@ def candidate_evidence(records, method, run, candidate_id):
             status = 'conditions_match' if row['conditions_match'] else 'conditions_differ'
         evidence['retention'] = dict(status=status, reference_index=row['ri'])
     return evidence
+
+
+def peak_indices(run, events):
+    """Bind supplied indices to detected GC apex scans without deriving them from time."""
+    config = run.get('chromatography', {})
+    if not isinstance(config, dict):
+        raise ValueError('invalid chromatography metadata')
+    if 'observations' not in config:
+        return {}
+    observations = config['observations']
+    if not isinstance(observations, list):
+        raise ValueError('expected a list of retention observations')
+    def number(v):
+        return type(v) in (int, float) and math.isfinite(v)
+    def label(v):
+        return isinstance(v, str) and bool(v.strip())
+    if 'tolerance' in config and (not number(config['tolerance']) or config['tolerance'] <= 0
+                                  or not label(config.get('tolerance_source'))):
+        raise ValueError('positive RI tolerance and its source required')
+    for key in ('column', 'index_type'):
+        if config.get(key) is not None and not label(config[key]):
+            raise ValueError('invalid RI condition')
+    if config.get('temperature_c') is not None and not number(config['temperature_c']):
+        raise ValueError('invalid RI temperature')
+    scans = {e['scan'] for e in events}
+    result = {}
+    for obs in observations:
+        if not isinstance(obs, dict) or type(obs.get('scan')) is not int:
+            raise ValueError('integer RI scan required')
+        if obs['scan'] not in scans or obs['scan'] in result:
+            raise ValueError('missing or duplicate RI apex')
+        if not number(obs.get('index')) or not label(obs.get('source')):
+            raise ValueError('finite RI observation and its source required')
+        result[obs['scan']] = obs
+    return result
+
+
+def compare_index(obs, config, ref):
+    """Only apply a supplied method-specific conflict limit to comparable indices."""
+    ri = ref.get('ri')
+    check = dict(candidate=ref['id'], reference=ref.get('record_id', ref['id']),
+                 observed=obs['index'], source=obs['source'])
+    if not ri:
+        return dict(check, status='no_record')
+    conditions = (config.get('column'), config.get('temperature_c'), config.get('index_type'))
+    if None in conditions:
+        return dict(check, status='missing_conditions')
+    if not retention([ref], ref['id'], *conditions)[0]['conditions_match']:
+        return dict(check, status='conditions_differ')
+    value = ri.get('index')
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError('invalid reference index')
+    delta = abs(obs['index']-value)
+    check.update(reference_index=value, absolute_difference=delta)
+    if 'tolerance' not in config:
+        return dict(check, status='no_tolerance')
+    return dict(check, tolerance=config['tolerance'], tolerance_source=config['tolerance_source'],
+                status='conflict' if delta > config['tolerance'] else 'within_tolerance')
+
+
+def review_indices(events, run, records):
+    observations = peak_indices(run, events)
+    if not observations:
+        return
+    refs = {r['id']:r for r in records if r['kind']=='MS'}
+    for event in events:
+        obs = observations.get(event['scan'])
+        if obs is None:
+            continue
+        if not event['candidates']:
+            event['ri_check'] = dict(status='no_spectral_candidate', observed=obs['index'],
+                                     source=obs['source'])
+            continue
+        candidate, = event['candidates']
+        check = compare_index(obs, run['chromatography'], refs[candidate['id']])
+        event['ri_check'] = check
+        if check['status']=='conflict':
+            event['status'] = 'unresolved'
+            event['flags'].append('retention_conflict')

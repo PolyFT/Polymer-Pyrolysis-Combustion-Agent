@@ -1,12 +1,13 @@
 """Bounded CC BY MassBank adapter. Fetch only listed references, never upload a query spectrum."""
 import argparse
+import base64
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import tempfile
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -16,19 +17,61 @@ from integrations.catalog import candidate_evidence, empa_record, lookup, read_c
 from integrations.qualitative import compatible, screen
 
 
-def fetch(url):
-    req = Request(url, headers={'User-Agent':'PPCA-reference-check/1.0'})
-    for attempt in range(3):
+def fetch(url, *, attempts=3, accept=None):
+    headers = {'User-Agent':'PPCA-reference-check/1.0'}
+    if accept:
+        headers['Accept'] = accept
+    req = Request(url, headers=headers)
+    for attempt in range(attempts):
         try:
             with urlopen(req, timeout=20) as response:
                 data = response.read(500001)
                 if len(data) > 500000:
                     raise ValueError('unexpected response size')
                 return data
-        except (TimeoutError, URLError):
-            if attempt == 2:
+        except HTTPError as exc:
+            # Do not retry a rate limit, denial, missing file or malformed request.
+            if exc.code not in (500, 502, 503, 504) or attempt == attempts - 1:
                 raise
-            time.sleep(2**attempt)
+        except (TimeoutError, URLError):
+            if attempt == attempts - 1:
+                raise
+        time.sleep(2**attempt)
+
+
+def fetch_empa(name, checksum):
+    """Read one pinned public record; use the official Contents API on raw transport failure."""
+    if not re.fullmatch(r'MSBNK-Empa_Air_Pollution-EAP__[A-Z_0-9]+\.txt', name):
+        raise ValueError('unknown source')
+    if not re.fullmatch(r'[0-9a-f]{64}', checksum):
+        raise ValueError('missing pinned SHA256')
+    path = 'Empa_Air_Pollution/' + name
+    raw_url = 'https://raw.githubusercontent.com/MassBank/MassBank-data/2026.11/' + path
+    try:
+        data = fetch(raw_url, attempts=1)
+    except HTTPError as exc:
+        if exc.code not in (500, 502, 503, 504):
+            raise
+        data = None
+    except (TimeoutError, URLError):
+        data = None
+    if data is None:
+        api = 'https://api.github.com/repos/MassBank/MassBank-data/contents/' + path + '?ref=2026.11'
+        data = fetch(api, attempts=1, accept='application/vnd.github.raw+json')
+        # GitHub may return standard Contents JSON instead of raw bytes.
+        if data.lstrip().startswith(b'{'):
+            payload = json.loads(data)
+            if (payload.get('encoding') != 'base64' or payload.get('path') != path
+                    or payload.get('name') != name or type(payload.get('size')) is not int
+                    or not 0 < payload['size'] <= 500000):
+                raise ValueError('invalid Contents API record envelope')
+            data = base64.b64decode(''.join(payload['content'].split()), validate=True)
+            if len(data) != payload['size']:
+                raise ValueError('Contents API record size mismatch')
+    # Never use an alternate copy to bypass a failed integrity check.
+    if sha256(data).hexdigest() != checksum:
+        raise ValueError('public record hash mismatch: ' + name)
+    return data
 
 
 def pubchem(records):
@@ -65,8 +108,7 @@ def build(out, offline=None):
                 raise ValueError('unknown source')
             path = (offline or Path(tmp))/name
             if not offline:
-                path.write_bytes(fetch('https://raw.githubusercontent.com/MassBank/'
-                                       'MassBank-data/2026.11/Empa_Air_Pollution/'+name))
+                path.write_bytes(fetch_empa(name, checksum))
             records.append(empa_record(path, checksum))
     if not offline:
         pubchem(records)

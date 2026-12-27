@@ -101,6 +101,11 @@ def analyze(case, catalog=None):
 
 
 MESSAGES = {
+    'retention_conflict': '实测保留指数与参考值之差超过所给容差，保留未知',
+    'weak_ei_weighted_match': 'EI 加权匹配得分偏低，需核对高质量数碎片和同系物',
+    'source_tic_disagreement': '原始总离子流与谱图加和存在超过 1% 的偏差，需复核峰数',
+    'peaks_only': '仅提取保留时间与离子信号，未执行物质归属',
+    'repeated_gc_reference': '同次色谱中多个峰匹配同一参考谱，需核对保留信息和共洗脱',
     'rank_conflict': '谱图排序有分歧或出现并列，保留备选',
     'undefined_secondary_metric': '复核指标无有效值',
     'no_resolved_peak': '未检出可解析峰', 'signal_at_boundary': '记录边界存在信号',
@@ -116,6 +121,21 @@ MESSAGES = {
 
 def reasons(flags):
     return '、'.join(MESSAGES.get(x, x) for x in flags)
+
+
+def ri_note(check):
+    if not check:
+        return ''
+    labels = {'no_record':'参考谱无保留指数', 'missing_conditions':'缺少比较条件',
+              'conditions_differ':'条件不符，跳过比较', 'no_tolerance':'未提供容差，仅列出差值',
+              'no_spectral_candidate':'无可复核的谱图候选', 'conflict':'超出容差',
+              'within_tolerance':'在容差内，仍需谱图支持'}
+    msg = f"，保留指数 {check['observed']:g}"
+    if 'reference_index' in check:
+        msg += f"，库值 {check['reference_index']:g}，绝对差 {check['absolute_difference']:g}"
+    if 'tolerance' in check:
+        msg += f"，容差 {check['tolerance']:g}"
+    return msg+'，'+labels[check['status']]
 
 
 def evidence_table(report):
@@ -138,7 +158,7 @@ def evidence_table(report):
                      'unavailable':'未连接'}.get(row.get('pubchem_status'), '未核对')
             lines.append(f"| {rid} | {cid} | {row.get('record_id',cid)} | "
                          f"{row.get('formula') or '—'} | {row.get('cid') or '—'} | {check} | {label} |")
-    return lines + ['', '保留指数仅列出可比的参考库值。未用保留时间推算样品指数，也未据此确认结构。']
+    return lines + ['', '仅比较条件一致的实测保留指数与库值。未用保留时间推算指数，也未据此确认结构。']
 
 
 def render(report):
@@ -184,7 +204,7 @@ def render(report):
             if 'no_overlap' in e['flags']:
                 base, other = '—', '—'
             lines.append(f"| {e['position']:.4g} | {signals} | {label} | {base} | {other} | {value} | "
-                         + reasons(e['flags']) + ' |')
+                         + (reasons(e['flags']) + ri_note(e.get('ri_check'))).lstrip('，') + ' |')
     lines.extend(evidence_table(report))
     if used:
         lines += ['', '## 采用的论文方法', '']

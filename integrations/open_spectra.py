@@ -28,7 +28,7 @@ def peaks(lines):
     return result
 
 
-def massbank_text(text, source_file=""):
+def massbank_text(text, source_file="", *, allow_ei_b=False):
     fields={}
     peak_lines=[]
     in_peaks=False
@@ -48,6 +48,16 @@ def massbank_text(text, source_file=""):
     # Require the exact MassBank subtags, not IONIZATION_ENERGY or inferred GC.
     modes = [v.split(maxsplit=1)[1].strip().upper() for v in fields.get("AC$MASS_SPECTROMETRY",[]) if len(v.split(maxsplit=1)) == 2 and v.split()[0].upper() == "IONIZATION"]
     levels = [v.split(maxsplit=1)[1].strip().upper() for v in fields.get("AC$MASS_SPECTROMETRY",[]) if len(v.split(maxsplit=1)) == 2 and v.split()[0].upper() == "MS_TYPE"]
+    # Some older MassBank records declare EI only in the controlled instrument type.
+    # Keep this opt-in and never override contradictory or malformed explicit tags.
+    if allow_ei_b:
+        tags = fields.get("AC$MASS_SPECTROMETRY", [])
+        explicit = [v for v in tags if v.upper().split()[:1] == ["IONIZATION"]]
+        if (fields.get("AC$INSTRUMENT_TYPE") != ["EI-B"] or
+                (explicit and explicit != ["IONIZATION EI"])):
+            return None
+        if not explicit and not modes:
+            modes = ["EI"]
     if set(modes) != {"EI"} or set(levels) != {"MS"}:
         return None
     p=peaks(peak_lines)

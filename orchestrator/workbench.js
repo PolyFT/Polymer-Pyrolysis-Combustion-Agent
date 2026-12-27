@@ -37,6 +37,7 @@ function draw({id,answer,result:r}){
   if(r.records){
     for(const rec of r.records){
       const item=add(main,'details');add(item,'summary',rec.name+' · '+rec.id+' · 参考信息');
+      if(rec.catalog_sha256s?.length>1)add(item,'p','同一条参考谱，收录于 '+rec.catalog_sha256s.length+' 个谱库快照');
       add(item,'p',[rec.source,rec.license,...(rec.authors||[]),rec.sha256].join('\n'));
     }
     return;
@@ -59,17 +60,38 @@ function draw({id,answer,result:r}){
     }
   }
 }
+let historyRevision=0;
+async function readJSON(response, fallback){
+  let data;
+  try{data=await response.json()}catch{throw Error(fallback)}
+  if(!response.ok)throw Error(typeof data?.error==='string'?data.error:fallback);
+  return data;
+}
 async function refresh(){
-  const ids=await (await fetch('/history')).json(),list=get('history');
+  const ids=await readJSON(await fetch('/history'),'无法读取历史任务列表');
+  if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string'||!/^[0-9a-f]{20}$/.test(id)))throw Error('历史任务列表格式不受支持');
+  const list=get('history');
   list.replaceChildren();add(list,'option','最近任务').value='';
   ids.forEach(id=>add(list,'option',id.slice(0,10)).value=id);
 }
 get('mode').onchange=()=>get('inputs').hidden=get('mode').value==='demo';
 get('history').onchange=async e=>{
-  if(e.target.value){const entry=await (await fetch('/task/'+e.target.value)).json();draw(entry);get('status').textContent='';}
+  const revision=++historyRevision,id=e.target.value;
+  get('result').replaceChildren();get('status').textContent='';
+  if(!id)return;
+  get('status').textContent='读取历史任务…';
+  try{
+    const entry=await readJSON(await fetch('/task/'+id),'无法读取历史任务');
+    if(revision!==historyRevision)return;
+    if(entry?.id!==id||typeof entry.answer!=='string'||!entry.result)throw Error('历史任务格式不受支持');
+    draw(entry);get('status').textContent='';
+  }catch(err){
+    if(revision!==historyRevision)return;
+    get('result').replaceChildren();get('status').textContent='读取历史任务失败：'+err.message;
+  }
 };
 get('form').onsubmit=async e=>{
-  e.preventDefault();get('submit').disabled=true;get('status').textContent='分析中…';get('result').replaceChildren();
+  e.preventDefault();++historyRevision;get('history').value='';get('history').disabled=true;get('submit').disabled=true;get('status').textContent='分析中…';get('result').replaceChildren();
   try{
     const demo=get('mode').value==='demo',files=[];
     if(!demo){
@@ -83,8 +105,9 @@ get('form').onsubmit=async e=>{
     }
     const response=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({demo,files,question:get('question').value,budget:Number(get('budget').value)})});
-    const result=await response.json();if(!response.ok)throw Error(result.error);
-    draw(result);get('status').textContent='';await refresh();
-  }catch(err){get('status').textContent=err.message}finally{get('submit').disabled=false}
+    const result=await readJSON(response,'分析请求失败');
+    draw(result);get('status').textContent='';
+    try{await refresh()}catch(err){get('status').textContent='分析已完成，但历史列表更新失败：'+err.message}
+  }catch(err){get('status').textContent=err.message}finally{get('submit').disabled=false;get('history').disabled=false}
 };
-refresh();
+refresh().catch(err=>{get('status').textContent='历史列表读取失败：'+err.message});

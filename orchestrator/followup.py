@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from integrations.acquisition import digest
+from integrations.catalog import compare_index, peak_indices
 from integrations.qualitative import prepare, gc_apices
 from orchestrator.analyze import analyze, read_case, write_report
 from orchestrator.report_output import publish_directory
@@ -81,11 +82,21 @@ def followup(case, catalog, expanded=None, choose=None, *, budget=1, gc_availabl
             unresolved = [e for e in run['events'] if e['status']=='unresolved']
             gaps = [e for e in unresolved if len(e['observed']) >= 2 and
                     set(e['flags']).intersection({'no_overlap','no_compatible_reference','large_residual'})]
-            if gaps and extra:
-                compatible = prepare(paths[rid],run['metadata'],extra,origin)[4]
-                if compatible:
+            conflicts = [e for e in unresolved if 'retention_conflict' in e['flags'] and e not in gaps]
+            if (gaps or conflicts) and extra:
+                meta = run['metadata']
+                compatible = prepare(paths[rid],meta,extra,origin)[4]
+                if compatible and gaps:
                     compatible_ids.update((r['kind'],r['id']) for r in compatible)
                     facts['unmatched_peaks'] += len(gaps)
+                if compatible and conflicts:
+                    obs = peak_indices(meta, run['events'])
+                    for event in conflicts:
+                        possible = [r for r in compatible if compare_index(
+                            obs[event['scan']], meta['chromatography'], r)['status']=='within_tolerance']
+                        if possible:
+                            compatible_ids.update((r['kind'],r['id']) for r in possible)
+                            facts['unmatched_peaks'] += 1
             if run['method']=='Py-GC/MS' and rid not in reviewed:
                 mixed = [e for e in unresolved if 'low_similarity_or_coelution' in e['flags']]
                 if mixed:

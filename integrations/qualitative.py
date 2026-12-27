@@ -6,16 +6,22 @@ import numpy as np
 from scipy.signal import find_peaks
 
 from integrations.acquisition import conditions, project, read_run
+from integrations.catalog import review_indices
 from integrations.baseline import fit_reference
 from integrations.paper_methods import rank, resolve
 
 LIMITS = dict(prominence_fraction=.04, support_fraction=.08, max_residual=.25,
-              min_gc_cosine=.90, gc_margin=.04, near_parallel=.985,
+              min_gc_cosine=.90, gc_margin=.04, min_gc_weighted=.50, near_parallel=.985,
               min_component=.08, min_screen_cosine=.08, max_active=24)
 
 
 def compatible(mode, run, library, grid, origin):
     kind = 'IR' if mode == 'TG-FTIR' else 'MS'
+    if run.get('peaks_only') is True:
+        if mode != 'Py-GC/MS':
+            raise ValueError('peaks_only currently requires a GC retention axis')
+        return [], np.empty((0, len(grid))), [dict(id=r['id'], reason='peaks_only')
+                                              for r in library if r['kind'] == kind]
     setting = conditions(mode, run)
     excluded, selected, profiles = [], [], []
     for r in library:
@@ -140,6 +146,10 @@ def screen(y, grid, refs, s, mode, run, elements):
         elif hits[0]['id'] != result['candidates'][0]['id'] or (
                 len(hits) > 1 and np.isclose(hits[0]['score'], hits[1]['score'])):
             result['flags'].append('rank_conflict')
+        elif gc and hits[0]['score'] < LIMITS['min_gc_weighted']:
+            # Winning the ranking is insufficient when less than half the
+            # transformed squared norm projects onto the leading EI reference.
+            result['flags'].append('weak_ei_weighted_match')
     if result['candidates'] and not result['flags']:
         result['status'] = 'candidate'
     if not result['candidates'] and not result['flags']:
@@ -166,9 +176,28 @@ def prepare(path, run, library, origin):
     return mode, t, grid, x, refs, s, excluded
 
 
+def review_gc_repeats(events):
+    """Retain scores but flag nonunique assignments across local GC maxima in a run."""
+    by_id = {}
+    for event in events:
+        # Preserve the existing repeat veto when one of the original
+        # candidates is now suppressed solely by the weighted-score check.
+        if event['status']=='candidate' or event['flags']==['weak_ei_weighted_match']:
+            for hit in event['candidates']:
+                by_id.setdefault(hit['id'], []).append(event)
+    for group in by_id.values():
+        if len({e['scan'] for e in group})>1:
+            for e in group:
+                e['status']='unresolved'
+                if 'repeated_gc_reference' not in e['flags']:
+                    e['flags'].append('repeated_gc_reference')
+
+
 def analyze_run(path, run, library, origin, elements):
     mode, t, grid, x, refs, s, excluded = prepare(path, run, library, origin)
     gc = mode == 'Py-GC/MS'
+    if not gc and 'observations' in (run.get('chromatography') or {}):
+        raise ValueError('retention observations require a GC run')
     trace = x.sum(axis=1) if gc else np.linalg.norm(x, axis=1)
     indices = set()
     flags = []
@@ -199,6 +228,13 @@ def analyze_run(path, run, library, origin, elements):
         else:
             event['scans'] = [int(pos)]
         events.append(event)
+    if gc:
+        review_gc_repeats(events)
+        review_indices(events, run, refs)
+        if isinstance(run.get('source_qc'), dict) and run['source_qc'].get('above_one_pct'):
+            flags.append('source_tic_disagreement')
+        if run.get('peaks_only') is True:
+            flags.append('peaks_only')
     if not events:
         flags.append('no_resolved_peak')
     profiles, series_fit = {}, None

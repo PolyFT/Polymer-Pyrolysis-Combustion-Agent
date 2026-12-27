@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from cases.public_catalog import build, fetch
+from cases.public_catalog import build, fetch_empa
 from integrations.catalog import empa_record, read_catalog
 
 # Release 2026.11, Empa Air Pollution (CC BY). Keep original authors on every row.
@@ -30,8 +30,7 @@ def collect(out, offline=None):
             name = 'MSBNK-Empa_Air_Pollution-EAP__' + suffix + '.txt'
             src = (offline or root) / name
             if offline is None:
-                src.write_bytes(fetch('https://raw.githubusercontent.com/MassBank/'
-                                      'MassBank-data/2026.11/Empa_Air_Pollution/' + name))
+                src.write_bytes(fetch_empa(name, sha))
             rows.append(empa_record(src, sha))
         if len({r['id'] for r in rows}) != len(rows) or len({r['sha256'] for r in rows}) != len(rows):
             raise ValueError('duplicate reference')

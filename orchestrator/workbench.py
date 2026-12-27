@@ -55,6 +55,19 @@ def run_request(data, history):
         return dict(id=key, answer=summary(result), result=result)
 
 
+def history_record(root, folder):
+    """Only serve ordinary task files within the selected history directory."""
+    path = folder / 'task.json'
+    try:
+        if (folder.is_symlink() or folder.parent != root or not folder.is_dir()
+                or path.is_symlink() or not path.is_file()
+                or path.resolve().parent != folder):
+            return None
+    except (OSError, RuntimeError):
+        return None
+    return path
+
+
 class Handler(BaseHTTPRequestHandler):
     def address_ok(self):
         return self.headers.get('Host') == self.server.address
@@ -79,14 +92,15 @@ class Handler(BaseHTTPRequestHandler):
         root = self.server.history
         if self.path=='/history':
             entries = sorted((d for d in root.iterdir() if re.fullmatch('[0-9a-f]{20}', d.name)
-                              and d.is_dir() and not d.is_symlink() and (d/'task.json').is_file()),
+                              and history_record(root, d) is not None),
                              key=lambda d:d.stat().st_mtime, reverse=True)
             return self.reply(200, json.dumps([d.name for d in entries[:30]]).encode())
         match = re.fullmatch(r'/task/([0-9a-f]{20})(\.zip)?',self.path)
         if not match:
             return self.send_error(404)
         folder = root/match[1]
-        if folder.is_symlink() or not (folder/'task.json').is_file():
+        record = history_record(root, folder)
+        if record is None:
             return self.send_error(404)
         if match[2]:
             buf = BytesIO()
@@ -97,8 +111,13 @@ class Handler(BaseHTTPRequestHandler):
                     if p.is_file() and p.resolve().is_relative_to(folder):
                         archive.write(p,name)
             return self.reply(200,buf.getvalue(),'application/zip')
-        result = json.loads((folder/'task.json').read_text(encoding='utf8'))
-        self.reply(200,json.dumps(dict(id=match[1],answer=summary(result),result=result)).encode())
+        try:
+            result = json.loads(record.read_text(encoding='utf8'))
+            content = json.dumps(dict(id=match[1],answer=summary(result),result=result),
+                                 allow_nan=False).encode()
+        except (OSError, ValueError, KeyError, TypeError, IndexError):
+            return self.reply(422, json.dumps(dict(error='历史任务损坏或格式不受支持')).encode())
+        self.reply(200, content)
 
     def do_POST(self):
         if (not self.address_ok() or self.path!='/run' or
