@@ -8,8 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from integrations.acquisition import digest, read_run
-from integrations.catalog import candidate_evidence, matching_records, metadata, read_catalog
-from orchestrator.analyze import read_case, write_report, reasons
+from integrations.catalog import review_indices, candidate_evidence, matching_records, metadata, read_catalog
+from orchestrator.analyze import read_case, write_report, reasons, ri_note
 from orchestrator.control import decide, fingerprint, snapshot_id
 from orchestrator.followup import followup, qwen
 from orchestrator.planner import build_plan
@@ -93,6 +93,8 @@ def assess(report):
             src = dict(run=rid, scan=e['scan'], method=run['method'], position=e['position'],
                        axis=run['axis'], acquisition=run['metadata']['acquisition'],
                        artifact_id='scan/'+rid)
+            if 'ri_check' in e:
+                src['ri_check'] = e['ri_check']
             if e['status'] == 'unresolved':
                 unknowns.append(dict(**src, flags=e['flags'], observed=e['observed']))
                 continue
@@ -115,6 +117,13 @@ def check(report, assessment, rows):
         raise ValueError('stale assessment or unsupported metric')
     expected = {}
     for rid, run in report['runs'].items():
+        if run['method']=='Py-GC/MS':
+            replay = [dict(scan=e['scan'], candidates=e['candidates'], flags=[]) for e in run['events']]
+            review_indices(replay, run['metadata'], rows)
+            for event, expected_event in zip(run['events'], replay):
+                if (event.get('ri_check') != expected_event.get('ri_check')
+                        or ('retention_conflict' in event['flags']) != bool(expected_event['flags'])):
+                    raise ValueError('retention review mismatch')
         for e in run['events']:
             if e['position'] != run['positions'][e['scan']]:
                 raise ValueError('event position mismatch')
@@ -222,7 +231,7 @@ def summary(result):
     for item in a['unresolved']:
         unit = 'min' if item['axis']=='rt_min' else '℃'
         unknown.append(f"- {item['method']}（{item['run']}）{item['position']:g} {unit}，"
-                       f"扫描 {item['scan']}，{reasons(item['flags'])}")
+                       f"扫描 {item['scan']}，{reasons(item['flags'])}"+ri_note(item.get('ri_check')))
     lines += unknown + ['',candidates] if result['route']['focus']=='unknowns' else [candidates,''] + unknown
     for alert in a['alerts']:
         lines.append(alert['run']+' · '+reasons([alert['reason']]))

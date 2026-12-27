@@ -6,6 +6,7 @@ import numpy as np
 from scipy.signal import find_peaks
 
 from integrations.acquisition import conditions, project, read_run
+from integrations.catalog import review_indices
 from integrations.baseline import fit_reference
 from integrations.paper_methods import rank, resolve
 
@@ -195,6 +196,8 @@ def review_gc_repeats(events):
 def analyze_run(path, run, library, origin, elements):
     mode, t, grid, x, refs, s, excluded = prepare(path, run, library, origin)
     gc = mode == 'Py-GC/MS'
+    if not gc and 'observations' in (run.get('chromatography') or {}):
+        raise ValueError('retention observations require a GC run')
     trace = x.sum(axis=1) if gc else np.linalg.norm(x, axis=1)
     indices = set()
     flags = []
@@ -227,6 +230,7 @@ def analyze_run(path, run, library, origin, elements):
         events.append(event)
     if gc:
         review_gc_repeats(events)
+        review_indices(events, run, refs)
         if isinstance(run.get('source_qc'), dict) and run['source_qc'].get('above_one_pct'):
             flags.append('source_tic_disagreement')
         if run.get('peaks_only') is True:

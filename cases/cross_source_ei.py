@@ -94,8 +94,10 @@ def run(root, catalog):
     # Ignore only the RDKit version string when comparing release snapshots.
     frozen = [{k:v for k,v in r.items() if k!='inchikey_source'} for r in refs]
     fingerprint = hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()
-    if fingerprint != '696aa4c29104ecca1e5f0b3b2a434c7dce517d6d83a0da9af732684af318e2cb':
-        raise ValueError('expected reviewed Empa 53-record snapshot')
+    if fingerprint not in {
+            '696aa4c29104ecca1e5f0b3b2a434c7dce517d6d83a0da9af732684af318e2cb',
+            'ad4d22575276757067ba31b0e3bafbd274374139a414382e2763f07e878bb8aa'}:
+        raise ValueError('expected reviewed Empa 53 or 103 snapshot')
     pins = json.loads(Path(__file__).with_name('jp-ei-2026.11.json').read_text())
     seen, identities = set(), set()
     result = {}
